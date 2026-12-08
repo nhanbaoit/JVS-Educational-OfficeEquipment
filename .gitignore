@@ -1,0 +1,57 @@
+# ==========================================
+# Environment & Secrets (NEVER commit these)
+# ==========================================
+.env
+.env.local
+.env.*.local
+wp-config.php
+*.pem
+*.key
+*.crt
+
+# ==========================================
+# WordPress Uploads, Backups & Temp Files
+# ==========================================
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/cache/
+wp-content/wflogs/
+wp-content/backups/
+wp-content/ai1wm-backups/
+wp-content/updraft/
+wp-content/debug.log
+
+# Database dumps & archives
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.zip
+*.tar.gz
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+logs/
+
+# ==========================================
+# Dependencies & Build Outputs (themes/plugins)
+# ==========================================
+node_modules/
+vendor/
+dist/
+build/
+
+# ==========================================
+# OS & IDE Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
