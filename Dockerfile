@@ -1,4 +1,4 @@
-FROM wordpress:php8.3-apache
+FROM wordpress:7.1.5-php8.3-apache
 
 # Set Apache ServerName
 RUN echo "ServerName wordpress.local" >> /etc/apache2/apache2.conf

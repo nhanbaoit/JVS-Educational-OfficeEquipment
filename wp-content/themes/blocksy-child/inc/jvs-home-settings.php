@@ -1,0 +1,547 @@
+<?php
+/**
+ * JVS Trang chủ - Admin Settings Page (Non-Tech Friendly Form UI).
+ * Stores all editable homepage sections and contact info in wp_options ('jvs_home_settings' & 'jvs_hotline' / 'jvs_email' / 'jvs_address').
+ *
+ * @package Blocksy_Child
+ */
+
+if (!defined('ABSPATH')) {
+	exit;
+}
+
+/**
+ * Default values for all editable JVS homepage sections.
+ * Uses only verified local assets in /wp-content/uploads/2026/12/.
+ */
+function jvs_get_home_defaults()
+{
+	$home = rtrim(home_url('/'), '/');
+	$up   = content_url('/uploads/2026/12');
+
+	return array(
+		'hero' => array(
+			'title'       => 'Thiết bị công nghệ cho trường học và doanh nghiệp',
+			'desc'        => 'Tư vấn, cung cấp, lắp đặt và hỗ trợ kỹ thuật đồng bộ thiết bị trình chiếu, tương tác và văn phòng.',
+			'btn_text'    => 'Khám phá sản phẩm',
+			'btn_url'     => $home . '/san-pham/',
+			'image'       => $up . '/Ricoh-A6510.jpg',
+			'side1_title' => 'Giải pháp giáo dục',
+			'side1_url'   => $home . '/giai-phap/',
+			'side1_image' => $up . '/ricoh-he-sinh-thai-van-phong-thong-minh.webp',
+			'side2_title' => 'Giải pháp phòng họp',
+			'side2_url'   => $home . '/giai-phap/',
+			'side2_image' => $up . '/ricoh-im-series-van-phong-so.webp',
+		),
+		'commitments' => array(
+			array('title' => 'Phân phối chính hãng', 'desc' => 'Đầy đủ chứng từ CO/CQ'),
+			array('title' => 'Giải pháp trọn gói',    'desc' => 'Tư vấn đến lắp đặt'),
+			array('title' => 'Kinh nghiệm triển khai', 'desc' => 'Triển khai thực tế B2B'),
+			array('title' => 'Hỗ trợ kỹ thuật',      'desc' => 'Bảo hành & bảo trì tận nơi'),
+		),
+		'solutions' => array(
+			'heading' => 'Giải pháp theo nhu cầu',
+			'items'   => array(
+				array(
+					'title' => 'Giáo dục',
+					'desc'  => 'Phòng học tương tác thông minh và hệ thống STEM đồng bộ.',
+					'url'   => $home . '/giai-phap/',
+					'image' => $up . '/ricoh-always-current-technology.webp',
+				),
+				array(
+					'title' => 'Phòng họp',
+					'desc'  => 'Hội nghị truyền hình trực tuyến và trình chiếu không dây.',
+					'url'   => $home . '/giai-phap/',
+					'image' => $up . '/ricoh-im-series-van-phong-so.webp',
+				),
+				array(
+					'title' => 'Số hóa tài liệu',
+					'desc'  => 'Scan tốc độ cao và quản lý lưu trữ dữ liệu số.',
+					'url'   => $home . '/giai-phap/',
+					'image' => $up . '/ricoh-so-hoa-ho-so-hanh-chinh.webp',
+				),
+				array(
+					'title' => 'Camera giám sát',
+					'desc'  => 'An ninh tập trung cho trường học và tòa nhà.',
+					'url'   => $home . '/giai-phap/',
+					'image' => $up . '/camera-grundig-dome.png',
+				),
+			),
+		),
+		'process' => array(
+			'heading' => 'Năng lực triển khai và dịch vụ',
+			'steps'   => array(
+				array('title' => 'Tư vấn',            'desc' => 'Đề xuất cấu hình phù hợp'),
+				array('title' => 'Khảo sát',          'desc' => 'Đo đạc mặt bằng, hạ tầng'),
+				array('title' => 'Cung cấp thiết bị', 'desc' => 'Chính hãng, đúng tiến độ'),
+				array('title' => 'Thi công lắp đặt',  'desc' => 'An toàn, gọn gàng, thẩm mỹ'),
+				array('title' => 'Bàn giao và hỗ trợ','desc' => 'Vận hành ổn định và bảo hành'),
+			),
+		),
+		'projects' => array(
+			'heading' => 'Dự án tiêu biểu',
+			'items'   => array(
+				array(
+					'title' => 'Hệ sinh thái phòng học & giảng đường thông minh',
+					'url'   => $home . '/du-an/',
+					'image' => $up . '/ricoh-he-sinh-thai-van-phong-thong-minh.webp',
+				),
+				array(
+					'title' => 'Triển khai thiết bị in ấn & văn phòng số doanh nghiệp',
+					'url'   => $home . '/du-an/',
+					'image' => $up . '/ricoh-im-series-van-phong-so.webp',
+				),
+				array(
+					'title' => 'Giải pháp số hóa hồ sơ & lưu trữ hành chính tập trung',
+					'url'   => $home . '/du-an/',
+					'image' => $up . '/ricoh-so-hoa-ho-so-hanh-chinh.webp',
+				),
+			),
+		),
+		'brands' => array(
+			'heading' => 'Thương hiệu phân phối',
+			'items'   => array(
+				array('name' => 'Ricoh',    'logo' => $up . '/Ricoh.png'),
+				array('name' => 'Boxlight', 'logo' => $up . '/boxlight.png'),
+				array('name' => 'Eiki',     'logo' => $up . '/eiki-1.png'),
+				array('name' => 'Plustek',  'logo' => $up . '/plustek.png'),
+			),
+		),
+		'cta' => array(
+			'title'    => 'Bạn cần tư vấn thiết bị hoặc giải pháp phù hợp?',
+			'desc'     => 'Đội ngũ kỹ thuật JVS sẵn sàng khảo sát và báo giá chi tiết cho dự án của bạn.',
+			'btn_text' => 'Yêu cầu báo giá',
+			'btn_url'  => $home . '/lien-he/',
+		),
+	);
+}
+
+/**
+ * Retrieve merged settings (saved values + defaults).
+ */
+function jvs_get_home_settings()
+{
+	$defaults = jvs_get_home_defaults();
+	$saved    = get_option('jvs_home_settings', array());
+	if (!is_array($saved)) {
+		$saved = array();
+	}
+	return array_replace_recursive($defaults, $saved);
+}
+
+/**
+ * Register WP Admin menu "JVS Trang chủ".
+ */
+add_action('admin_menu', function () {
+	add_menu_page(
+		'Cấu hình Trang chủ JVS',
+		'JVS Trang chủ',
+		'manage_options',
+		'jvs-home-settings',
+		'jvs_render_home_settings_page',
+		'dashicons-layout',
+		3
+	);
+});
+
+/**
+ * Enqueue WP Media Library & small picker script only on our settings page.
+ */
+add_action('admin_enqueue_scripts', function ($hook) {
+	if ($hook !== 'toplevel_page_jvs-home-settings') {
+		return;
+	}
+	wp_enqueue_media();
+	wp_enqueue_script(
+		'jvs-admin-media',
+		get_stylesheet_directory_uri() . '/assets/js/jvs-admin-media.js',
+		array('jquery'),
+		filemtime(get_stylesheet_directory() . '/assets/js/jvs-admin-media.js'),
+		true
+	);
+});
+
+/**
+ * Helper: render a clean image picker field for non-tech editors.
+ */
+function jvs_admin_media_field($name, $value, $label)
+{
+	$val = esc_url($value);
+	?>
+	<tr>
+		<th scope="row"><label><?php echo esc_html($label); ?></label></th>
+		<td>
+			<div class="jvs-media-field" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+				<img class="jvs-media-preview" src="<?php echo $val; ?>" alt="" style="width:72px;height:54px;object-fit:contain;border:1px solid #dcdcde;border-radius:4px;background:#f6f7f7;<?php echo $val ? '' : 'display:none;'; ?>">
+				<input type="url" class="regular-text jvs-media-url" name="<?php echo esc_attr($name); ?>" value="<?php echo $val; ?>" placeholder="Chọn ảnh từ thư viện...">
+				<button type="button" class="button jvs-media-pick">Chọn ảnh</button>
+				<button type="button" class="button jvs-media-clear">Xóa</button>
+			</div>
+		</td>
+	</tr>
+	<?php
+}
+
+/**
+ * Handle save & render the tabbed settings page.
+ */
+function jvs_render_home_settings_page()
+{
+	if (!current_user_can('manage_options')) {
+		return;
+	}
+
+	$tabs = array(
+		'hero'        => '1. Banner Bento',
+		'commitments' => '2. 4 Cam kết',
+		'solutions'   => '3. Giải pháp',
+		'process'     => '4. Năng lực triển khai',
+		'projects'    => '5. Dự án & Thương hiệu',
+		'contact'     => '6. Liên hệ & Hotline',
+	);
+
+	$requested_tab = isset($_REQUEST['jvs_active_tab']) ? sanitize_key(wp_unslash($_REQUEST['jvs_active_tab'])) : (isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'hero');
+	$active_tab    = isset($tabs[$requested_tab]) ? $requested_tab : 'hero';
+	$saved_notice = false;
+
+	if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['jvs_save_home_settings'])) {
+		check_admin_referer('jvs_home_settings_nonce');
+		$current = jvs_get_home_settings();
+		$post    = wp_unslash($_POST);
+
+		if (isset($post['hero'])) {
+			$h = $post['hero'];
+			$current['hero'] = array(
+				'title'       => sanitize_text_field($h['title'] ?? ''),
+				'desc'        => sanitize_textarea_field($h['desc'] ?? ''),
+				'btn_text'    => sanitize_text_field($h['btn_text'] ?? ''),
+				'btn_url'     => esc_url_raw($h['btn_url'] ?? ''),
+				'image'       => esc_url_raw($h['image'] ?? ''),
+				'side1_title' => sanitize_text_field($h['side1_title'] ?? ''),
+				'side1_url'   => esc_url_raw($h['side1_url'] ?? ''),
+				'side1_image' => esc_url_raw($h['side1_image'] ?? ''),
+				'side2_title' => sanitize_text_field($h['side2_title'] ?? ''),
+				'side2_url'   => esc_url_raw($h['side2_url'] ?? ''),
+				'side2_image' => esc_url_raw($h['side2_image'] ?? ''),
+			);
+		}
+		if (isset($post['commitments'])) {
+			$items = array();
+			for ($i = 0; $i < 4; $i++) {
+				$items[] = array(
+					'title' => sanitize_text_field($post['commitments'][$i]['title'] ?? ''),
+					'desc'  => sanitize_text_field($post['commitments'][$i]['desc'] ?? ''),
+				);
+			}
+			$current['commitments'] = $items;
+		}
+		if (isset($post['solutions'])) {
+			$s = $post['solutions'];
+			$items = array();
+			for ($i = 0; $i < 4; $i++) {
+				$items[] = array(
+					'title' => sanitize_text_field($s['items'][$i]['title'] ?? ''),
+					'desc'  => sanitize_textarea_field($s['items'][$i]['desc'] ?? ''),
+					'url'   => esc_url_raw($s['items'][$i]['url'] ?? ''),
+					'image' => esc_url_raw($s['items'][$i]['image'] ?? ''),
+				);
+			}
+			$current['solutions'] = array(
+				'heading' => sanitize_text_field($s['heading'] ?? ''),
+				'items'   => $items,
+			);
+		}
+		if (isset($post['process'])) {
+			$p = $post['process'];
+			$steps = array();
+			for ($i = 0; $i < 5; $i++) {
+				$steps[] = array(
+					'title' => sanitize_text_field($p['steps'][$i]['title'] ?? ''),
+					'desc'  => sanitize_text_field($p['steps'][$i]['desc'] ?? ''),
+				);
+			}
+			$current['process'] = array(
+				'heading' => sanitize_text_field($p['heading'] ?? ''),
+				'steps'   => $steps,
+			);
+		}
+		if (isset($post['projects']) || isset($post['brands'])) {
+			if (isset($post['projects'])) {
+				$pr = $post['projects'];
+				$items = array();
+				for ($i = 0; $i < 3; $i++) {
+					$items[] = array(
+						'title' => sanitize_text_field($pr['items'][$i]['title'] ?? ''),
+						'url'   => esc_url_raw($pr['items'][$i]['url'] ?? ''),
+						'image' => esc_url_raw($pr['items'][$i]['image'] ?? ''),
+					);
+				}
+				$current['projects'] = array(
+					'heading' => sanitize_text_field($pr['heading'] ?? ''),
+					'items'   => $items,
+				);
+			}
+			if (isset($post['brands'])) {
+				$br = $post['brands'];
+				$items = array();
+				for ($i = 0; $i < 4; $i++) {
+					$items[] = array(
+						'name' => sanitize_text_field($br['items'][$i]['name'] ?? ''),
+						'logo' => esc_url_raw($br['items'][$i]['logo'] ?? ''),
+					);
+				}
+				$current['brands'] = array(
+					'heading' => sanitize_text_field($br['heading'] ?? ''),
+					'items'   => $items,
+				);
+			}
+		}
+		if (isset($post['cta']) || isset($post['jvs_hotline'])) {
+			if (isset($post['cta'])) {
+				$c = $post['cta'];
+				$current['cta'] = array(
+					'title'    => sanitize_text_field($c['title'] ?? ''),
+					'desc'     => sanitize_textarea_field($c['desc'] ?? ''),
+					'btn_text' => sanitize_text_field($c['btn_text'] ?? ''),
+					'btn_url'  => esc_url_raw($c['btn_url'] ?? ''),
+				);
+			}
+			update_option('jvs_hotline', sanitize_text_field($post['jvs_hotline'] ?? ''));
+			update_option('jvs_email', sanitize_email($post['jvs_email'] ?? ''));
+			update_option('jvs_address', sanitize_text_field($post['jvs_address'] ?? ''));
+		}
+
+		update_option('jvs_home_settings', $current);
+		$saved_notice = true;
+	}
+
+	$data = jvs_get_home_settings();
+	?>
+	<div class="wrap">
+		<h1>Cấu hình Trang chủ JVS</h1>
+		<p class="description">Chỉnh sửa trực tiếp nội dung, hình ảnh và thông tin liên hệ trên trang chủ mà không cần chạm vào HTML/CSS. (Sản phẩm, Danh mục và Tin tức được lấy tự động từ WooCommerce &amp; Bài viết.)</p>
+
+		<?php if ($saved_notice) : ?>
+			<div class="notice notice-success is-dismissible"><p><strong>Đã lưu thay đổi trang chủ!</strong></p></div>
+		<?php endif; ?>
+
+		<nav class="nav-tab-wrapper" style="margin-top:16px;">
+			<?php foreach ($tabs as $slug => $label) : ?>
+				<a href="#jvs-tab-<?php echo esc_attr($slug); ?>" data-tab="<?php echo esc_attr($slug); ?>" class="nav-tab jvs-tab-link <?php echo $active_tab === $slug ? 'nav-tab-active' : ''; ?>">
+					<?php echo esc_html($label); ?>
+				</a>
+			<?php endforeach; ?>
+		</nav>
+
+		<form method="post" action="">
+			<?php wp_nonce_field('jvs_home_settings_nonce'); ?>
+			<input type="hidden" name="jvs_save_home_settings" value="1">
+
+			<div class="jvs-tab-panel<?php echo $active_tab === 'hero' ? ' is-active' : ''; ?>" data-tab="hero"><?php if (true) : $h = $data['hero']; ?>
+				<h2>Banner chính (Bên trái)</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label for="hero_title">Tiêu đề chính (H1)</label></th>
+						<td><input id="hero_title" type="text" class="large-text" name="hero[title]" value="<?php echo esc_attr($h['title']); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="hero_desc">Mô tả ngắn</label></th>
+						<td><textarea id="hero_desc" class="large-text" rows="3" name="hero[desc]"><?php echo esc_textarea($h['desc']); ?></textarea></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="hero_btn_text">Chữ trên nút</label></th>
+						<td><input id="hero_btn_text" type="text" class="regular-text" name="hero[btn_text]" value="<?php echo esc_attr($h['btn_text']); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="hero_btn_url">Đường dẫn nút</label></th>
+						<td><input id="hero_btn_url" type="url" class="regular-text" name="hero[btn_url]" value="<?php echo esc_url($h['btn_url']); ?>"></td>
+					</tr>
+					<?php jvs_admin_media_field('hero[image]', $h['image'], 'Ảnh thiết bị nổi bật'); ?>
+				</table>
+
+				<h2>2 Thẻ giải pháp bên phải</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label>Thẻ 1 - Tiêu đề</label></th>
+						<td><input type="text" class="regular-text" name="hero[side1_title]" value="<?php echo esc_attr($h['side1_title']); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label>Thẻ 1 - Đường dẫn</label></th>
+						<td><input type="url" class="regular-text" name="hero[side1_url]" value="<?php echo esc_url($h['side1_url']); ?>"></td>
+					</tr>
+					<?php jvs_admin_media_field('hero[side1_image]', $h['side1_image'], 'Thẻ 1 - Ảnh'); ?>
+					<tr>
+						<th scope="row"><label>Thẻ 2 - Tiêu đề</label></th>
+						<td><input type="text" class="regular-text" name="hero[side2_title]" value="<?php echo esc_attr($h['side2_title']); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label>Thẻ 2 - Đường dẫn</label></th>
+						<td><input type="url" class="regular-text" name="hero[side2_url]" value="<?php echo esc_url($h['side2_url']); ?>"></td>
+					</tr>
+					<?php jvs_admin_media_field('hero[side2_image]', $h['side2_image'], 'Thẻ 2 - Ảnh'); ?>
+				</table>
+
+			<?php endif; ?></div><div class="jvs-tab-panel<?php echo $active_tab === 'commitments' ? ' is-active' : ''; ?>" data-tab="commitments"><?php if (true) : ?>
+				<h2>Dải 4 cam kết dịch vụ</h2>
+				<table class="form-table">
+					<?php foreach ($data['commitments'] as $i => $item) : ?>
+						<tr>
+							<th scope="row">Cam kết <?php echo (int) ($i + 1); ?></th>
+							<td>
+								<input type="text" class="regular-text" name="commitments[<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr($item['title']); ?>" placeholder="Tiêu đề" style="margin-bottom:6px;display:block;">
+								<input type="text" class="regular-text" name="commitments[<?php echo (int) $i; ?>][desc]" value="<?php echo esc_attr($item['desc']); ?>" placeholder="Mô tả ngắn">
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</table>
+
+			<?php endif; ?></div><div class="jvs-tab-panel<?php echo $active_tab === 'solutions' ? ' is-active' : ''; ?>" data-tab="solutions"><?php if (true) : $s = $data['solutions']; ?>
+				<h2>Giải pháp theo nhu cầu</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label>Tiêu đề mục</label></th>
+						<td><input type="text" class="regular-text" name="solutions[heading]" value="<?php echo esc_attr($s['heading']); ?>"></td>
+					</tr>
+					<?php foreach ($s['items'] as $i => $item) : ?>
+						<tr><th colspan="2"><h3 style="margin:8px 0 0;">Thẻ giải pháp <?php echo (int) ($i + 1); ?></h3></th></tr>
+						<tr>
+							<th scope="row"><label>Tiêu đề</label></th>
+							<td><input type="text" class="regular-text" name="solutions[items][<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr($item['title']); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label>Mô tả</label></th>
+							<td><textarea class="large-text" rows="2" name="solutions[items][<?php echo (int) $i; ?>][desc]"><?php echo esc_textarea($item['desc']); ?></textarea></td>
+						</tr>
+						<tr>
+							<th scope="row"><label>Đường dẫn</label></th>
+							<td><input type="url" class="regular-text" name="solutions[items][<?php echo (int) $i; ?>][url]" value="<?php echo esc_url($item['url']); ?>"></td>
+						</tr>
+						<?php jvs_admin_media_field('solutions[items][' . $i . '][image]', $item['image'], 'Ảnh minh họa'); ?>
+					<?php endforeach; ?>
+				</table>
+
+			<?php endif; ?></div><div class="jvs-tab-panel<?php echo $active_tab === 'process' ? ' is-active' : ''; ?>" data-tab="process"><?php if (true) : $p = $data['process']; ?>
+				<h2>Năng lực triển khai (5 bước)</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label>Tiêu đề mục</label></th>
+						<td><input type="text" class="regular-text" name="process[heading]" value="<?php echo esc_attr($p['heading']); ?>"></td>
+					</tr>
+					<?php foreach ($p['steps'] as $i => $step) : ?>
+						<tr>
+							<th scope="row">Bước <?php echo (int) ($i + 1); ?></th>
+							<td>
+								<input type="text" class="regular-text" name="process[steps][<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr($step['title']); ?>" placeholder="Tên bước" style="margin-bottom:6px;display:block;">
+								<input type="text" class="regular-text" name="process[steps][<?php echo (int) $i; ?>][desc]" value="<?php echo esc_attr($step['desc']); ?>" placeholder="Mô tả ngắn">
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</table>
+
+			<?php endif; ?></div><div class="jvs-tab-panel<?php echo $active_tab === 'projects' ? ' is-active' : ''; ?>" data-tab="projects"><?php if (true) : $pr = $data['projects']; $br = $data['brands']; ?>
+				<h2>Dự án tiêu biểu (3 thẻ)</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label>Tiêu đề mục</label></th>
+						<td><input type="text" class="regular-text" name="projects[heading]" value="<?php echo esc_attr($pr['heading']); ?>"></td>
+					</tr>
+					<?php foreach ($pr['items'] as $i => $item) : ?>
+						<tr>
+							<th scope="row"><label>Dự án <?php echo (int) ($i + 1); ?> - Tên</label></th>
+							<td><input type="text" class="large-text" name="projects[items][<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr($item['title']); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label>Dự án <?php echo (int) $i + 1; ?> - Đường dẫn</label></th>
+							<td><input type="url" class="regular-text" name="projects[items][<?php echo (int) $i; ?>][url]" value="<?php echo esc_url($item['url']); ?>"></td>
+						</tr>
+						<?php jvs_admin_media_field('projects[items][' . $i . '][image]', $item['image'], 'Dự án ' . ($i + 1) . ' - Ảnh'); ?>
+					<?php endforeach; ?>
+				</table>
+
+				<h2>Thương hiệu phân phối (4 logo)</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label>Tiêu đề mục</label></th>
+						<td><input type="text" class="regular-text" name="brands[heading]" value="<?php echo esc_attr($br['heading']); ?>"></td>
+					</tr>
+					<?php foreach ($br['items'] as $i => $item) : ?>
+						<tr>
+							<th scope="row"><label>Thương hiệu <?php echo (int) ($i + 1); ?></label></th>
+							<td><input type="text" class="regular-text" name="brands[items][<?php echo (int) $i; ?>][name]" value="<?php echo esc_attr($item['name']); ?>"></td>
+						</tr>
+						<?php jvs_admin_media_field('brands[items][' . $i . '][logo]', $item['logo'], 'Logo ' . ($i + 1)); ?>
+					<?php endforeach; ?>
+				</table>
+
+			<?php endif; ?></div><div class="jvs-tab-panel<?php echo $active_tab === 'contact' ? ' is-active' : ''; ?>" data-tab="contact"><?php if (true) : $c = $data['cta']; ?>
+				<h2>Dải liên hệ nền đỏ (Cuối trang chủ)</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label>Tiêu đề</label></th>
+						<td><input type="text" class="large-text" name="cta[title]" value="<?php echo esc_attr($c['title']); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label>Mô tả ngắn</label></th>
+						<td><textarea class="large-text" rows="2" name="cta[desc]"><?php echo esc_textarea($c['desc']); ?></textarea></td>
+					</tr>
+					<tr>
+						<th scope="row"><label>Chữ trên nút chính</label></th>
+						<td><input type="text" class="regular-text" name="cta[btn_text]" value="<?php echo esc_attr($c['btn_text']); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label>Đường dẫn nút chính</label></th>
+						<td><input type="url" class="regular-text" name="cta[btn_url]" value="<?php echo esc_url($c['btn_url']); ?>"></td>
+					</tr>
+				</table>
+
+				<h2>Thông tin liên hệ chung (Header, CTA &amp; Footer)</h2>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label for="jvs_hotline">Hotline</label></th>
+						<td><input id="jvs_hotline" type="text" class="regular-text" name="jvs_hotline" value="<?php echo esc_attr(get_option('jvs_hotline', '')); ?>" placeholder="Để trống nếu chưa công bố"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="jvs_email">Email liên hệ</label></th>
+						<td><input id="jvs_email" type="email" class="regular-text" name="jvs_email" value="<?php echo esc_attr(get_option('jvs_email', '')); ?>" placeholder="Ví dụ: contact@jvs.vn"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="jvs_address">Địa chỉ</label></th>
+						<td><input id="jvs_address" type="text" class="large-text" name="jvs_address" value="<?php echo esc_attr(get_option('jvs_address', '')); ?>"></td>
+					</tr>
+				</table>
+			<?php endif; ?>
+
+			</div>
+			<input type="hidden" name="jvs_active_tab" id="jvs-active-tab" value="<?php echo esc_attr($active_tab); ?>">
+			<?php submit_button('Lưu tất cả thay đổi'); ?>
+		</form>
+	</div>
+	<?php
+}
+
+/**
+ * Instant client-side tab switching for the JVS settings page (no page reload).
+ */
+add_action('admin_footer-toplevel_page_jvs-home-settings', function () {
+	?>
+	<style>
+		.jvs-tab-panel { display: none; }
+		.jvs-tab-panel.is-active { display: block; }
+	</style>
+	<script>
+		(function () {
+			var links = document.querySelectorAll('.jvs-tab-link');
+			var panels = document.querySelectorAll('.jvs-tab-panel');
+			var hidden = document.getElementById('jvs-active-tab');
+			function show(tab) {
+				links.forEach(function (l) { l.classList.toggle('nav-tab-active', l.dataset.tab === tab); });
+				panels.forEach(function (p) { p.classList.toggle('is-active', p.dataset.tab === tab); });
+				if (hidden) { hidden.value = tab; }
+			}
+			links.forEach(function (l) {
+				l.addEventListener('click', function (e) { e.preventDefault(); show(l.dataset.tab); });
+			});
+		})();
+	</script>
+	<?php
+});
