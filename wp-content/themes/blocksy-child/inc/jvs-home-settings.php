@@ -110,6 +110,17 @@ function jvs_get_home_defaults()
 				array('name' => 'Summy',    'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/summy.png'),
 			),
 		),
+		'footer' => array(
+			'contact_heading' => 'Liên hệ',
+			'links_heading' => 'Danh mục và hỗ trợ',
+			'social_heading' => 'Kênh kết nối',
+			'positions' => array('brand' => 1, 'contact' => 2, 'links' => 3, 'social' => 4),
+
+			'logo' => $up . '/LOGO-2025-thiet-bi-giao-duc-van-phong-nen-trang-1.png',
+			'description' => 'Phân phối thiết bị giáo dục, thiết bị văn phòng và giải pháp công nghệ B2B cho trường học, cơ quan và doanh nghiệp.',
+			'copyright' => 'JVS. Thiết bị giáo dục & văn phòng.',
+		),
+
 		'cta' => array(
 			'title'    => 'Bạn cần tư vấn thiết bị hoặc giải pháp phù hợp?',
 			'desc'     => 'Đội ngũ kỹ thuật JVS sẵn sàng khảo sát và báo giá chi tiết cho dự án của bạn.',
@@ -201,6 +212,7 @@ function jvs_render_home_settings_page()
 		'process'     => '4. Năng lực triển khai',
 		'projects'    => '5. Dự án & Thương hiệu',
 		'contact'     => '6. Liên hệ & Hotline',
+		'footer'      => '7. Footer',
 	);
 
 	$requested_tab = isset($_REQUEST['jvs_active_tab']) ? sanitize_key(wp_unslash($_REQUEST['jvs_active_tab'])) : (isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'hero');
@@ -312,6 +324,26 @@ function jvs_render_home_settings_page()
 			update_option('jvs_hotline', sanitize_text_field($post['jvs_hotline'] ?? ''));
 			update_option('jvs_email', sanitize_email($post['jvs_email'] ?? ''));
 			update_option('jvs_address', sanitize_text_field($post['jvs_address'] ?? ''));
+		}
+
+		if (isset($post['footer']) && is_array($post['footer'])) {
+			$footer = $post['footer'];
+			$current['footer'] = array(
+				'contact_heading' => sanitize_text_field($footer['contact_heading'] ?? $current['footer']['contact_heading']),
+				'links_heading' => sanitize_text_field($footer['links_heading'] ?? $current['footer']['links_heading']),
+				'social_heading' => sanitize_text_field($footer['social_heading'] ?? $current['footer']['social_heading']),
+				'positions' => $current['footer']['positions'],
+
+				'logo' => esc_url_raw($footer['logo'] ?? ''),
+				'description' => sanitize_textarea_field($footer['description'] ?? ''),
+				'copyright' => sanitize_text_field($footer['copyright'] ?? ''),
+			);
+			foreach ($current['footer']['positions'] as $group => $position) {
+				if (isset($footer['positions'][$group])) {
+					$current['footer']['positions'][$group] = max(1, min(4, absint($footer['positions'][$group])));
+				}
+			}
+
 		}
 
 		update_option('jvs_home_settings', $current);
@@ -515,6 +547,49 @@ function jvs_render_home_settings_page()
 			<?php endif; ?>
 
 			</div>
+			<div class="jvs-tab-panel<?php echo $active_tab === 'footer' ? ' is-active' : ''; ?>" data-tab="footer">
+				<h2>Footer toàn website</h2>
+				<p class="description">Số nhỏ xuất hiện trước, từ trái sang phải trên desktop và từ trên xuống dưới trên điện thoại. Khi trùng số, dùng thứ tự mặc định trong bảng.</p>
+				<table class="form-table">
+					<?php foreach (array('brand' => 'Nhận diện JVS', 'contact' => 'Thông tin liên hệ', 'links' => 'Danh mục và hỗ trợ', 'social' => 'Kênh kết nối') as $group => $label) : ?>
+						<tr>
+							<th scope="row"><label for="jvs-footer-order-<?php echo esc_attr($group); ?>"><?php echo esc_html($label); ?></label></th>
+							<td><input type="number" min="1" max="4" step="1" id="jvs-footer-order-<?php echo esc_attr($group); ?>" name="footer[positions][<?php echo esc_attr($group); ?>]" value="<?php echo esc_attr($data['footer']['positions'][$group]); ?>"></td>
+						</tr>
+					<?php endforeach; ?>
+				</table>
+				<h3>Nhận diện JVS</h3>
+				<table class="form-table">
+					<?php jvs_admin_media_field('footer[logo]', $data['footer']['logo'], 'Logo Footer'); ?>
+					<tr>
+						<th scope="row"><label for="jvs-footer-description">Giới thiệu ngắn</label></th>
+						<td><textarea id="jvs-footer-description" name="footer[description]" class="large-text" rows="3"><?php echo esc_textarea($data['footer']['description']); ?></textarea></td>
+					</tr>
+				</table>
+				<h3>Tiêu đề các nhóm</h3>
+				<table class="form-table">
+					<?php foreach (array('contact_heading' => 'Thông tin liên hệ', 'links_heading' => 'Danh mục và hỗ trợ', 'social_heading' => 'Kênh kết nối') as $field => $label) : ?>
+						<tr>
+							<th scope="row"><label for="jvs-footer-<?php echo esc_attr($field); ?>"><?php echo esc_html($label); ?></label></th>
+							<td><input id="jvs-footer-<?php echo esc_attr($field); ?>" name="footer[<?php echo esc_attr($field); ?>]" class="regular-text" value="<?php echo esc_attr($data['footer'][$field]); ?>"></td>
+						</tr>
+					<?php endforeach; ?>
+				</table>
+				<p><a href="<?php echo esc_url(admin_url('admin.php?page=jvs-home-settings&tab=contact')); ?>">Sửa hotline, email, địa chỉ và nút báo giá</a></p>
+				<p><a href="<?php echo esc_url(admin_url('nav-menus.php?action=locations')); ?>">Gán menu liên kết và kênh kết nối cho Footer</a></p>
+				<h3>Bản quyền</h3>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label for="jvs-footer-copyright">Nội dung bản quyền</label></th>
+						<td>
+							<input id="jvs-footer-copyright" name="footer[copyright]" class="large-text" value="<?php echo esc_attr($data['footer']['copyright']); ?>">
+							<p class="description">Năm được cập nhật tự động.</p>
+						</td>
+					</tr>
+				</table>
+
+			</div>
+
 			<input type="hidden" name="jvs_active_tab" id="jvs-active-tab" value="<?php echo esc_attr($active_tab); ?>">
 			<?php submit_button('Lưu tất cả thay đổi'); ?>
 		</form>
@@ -547,4 +622,11 @@ add_action('admin_footer-toplevel_page_jvs-home-settings', function () {
 		})();
 	</script>
 	<?php
+});
+
+add_action('after_setup_theme', function () {
+	register_nav_menus(array(
+		'jvs-footer-links' => 'JVS Footer — Danh mục và hỗ trợ',
+		'jvs-footer-social' => 'JVS Footer — Kênh kết nối',
+	));
 });
