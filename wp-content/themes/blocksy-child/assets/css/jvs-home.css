@@ -1,24 +1,15 @@
 /*
- * JVS Homepage Stylesheet - Blocksy Modern Shop Style
- * Scoped under .jvs-home and loaded only on is_front_page().
+ * JVS Homepage Stylesheet - Pure CSS (12-Block B2B Layout)
+ * Scoped under .jvs-home and enqueued only on is_front_page().
  */
 
 .jvs-home {
-	--jvs-red: #D71920;
-	--jvs-red-hover: #B01218;
-	--jvs-heading: #0F172A;
-	--jvs-body: #475569;
-	--jvs-muted: #64748B;
-	--jvs-surface: #F5F5F7;
-	--jvs-border: #E5E7EB;
-	--jvs-radius: 14px;
-	--jvs-radius-sm: 10px;
-
 	font-family: 'Be Vietnam Pro', var(--theme-font-family, system-ui, -apple-system, sans-serif);
-	color: var(--jvs-body);
+	color: var(--jvs-body, #374151);
 	background-color: #FFFFFF;
-	line-height: 1.6;
+	line-height: 1.55;
 	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
 }
 
 .jvs-home *,
@@ -27,18 +18,27 @@
 	box-sizing: border-box;
 }
 
-.jvs-home .jvs-container {
+/* Reset Blocksy page content wrapper spacing on homepage */
+body.home #main .ct-container,
+body.home .entry-content {
+	max-width: 100%;
 	width: 100%;
-	max-width: 1240px;
-	margin-left: auto;
-	margin-right: auto;
-	padding-left: 24px;
-	padding-right: 24px;
+	padding-left: 0;
+	padding-right: 0;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+body.home [data-vertical-spacing] {
+	--content-vertical-spacing: 0px;
 }
 
 .jvs-home .jvs-section {
-	padding-top: 56px;
-	padding-bottom: 56px;
+	padding: 36px 0;
+}
+
+.jvs-home .jvs-section--tight {
+	padding: 24px 0;
 }
 
 /* Section Heading */
@@ -47,32 +47,37 @@
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 16px;
-	margin-bottom: 28px;
+	margin-bottom: 20px;
 }
 
 .jvs-home .jvs-section-title {
 	margin: 0;
-	font-size: clamp(22px, 2.4vw, 28px);
+	font-size: clamp(20px, 2.2vw, 24px);
 	font-weight: 700;
 	letter-spacing: -0.02em;
-	color: var(--jvs-heading);
+	color: var(--jvs-ink, #111827);
 	line-height: 1.25;
+}
+
+.jvs-home .jvs-section-title--center {
+	text-align: center;
+	margin-bottom: 22px;
 }
 
 .jvs-home .jvs-link-more {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	font-size: 14px;
+	gap: 4px;
+	font-size: 13px;
 	font-weight: 600;
-	color: var(--jvs-heading);
+	color: var(--jvs-red, #D71920);
 	text-decoration: none;
 	white-space: nowrap;
-	transition: color 0.2s ease;
+	transition: opacity 0.2s ease;
 }
 
 .jvs-home .jvs-link-more:hover {
-	color: var(--jvs-red);
+	opacity: 0.8;
 }
 
 /* Buttons */
@@ -81,505 +86,744 @@
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	padding: 12px 22px;
-	border-radius: 999px;
-	font-size: 14.5px;
+	padding: 11px 20px;
+	border-radius: 6px;
+	font-size: 13.5px;
 	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
-	border: 1.5px solid transparent;
-	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.jvs-home .jvs-btn:active {
-	transform: translateY(1px);
-}
-
-.jvs-home .jvs-btn-primary {
-	background-color: var(--jvs-red);
-	border-color: var(--jvs-red);
+.jvs-home .jvs-btn--primary {
+	background-color: var(--jvs-red, #D71920);
+	border-color: var(--jvs-red, #D71920);
 	color: #FFFFFF;
 }
 
-.jvs-home .jvs-btn-primary:hover {
-	background-color: var(--jvs-red-hover);
-	border-color: var(--jvs-red-hover);
+.jvs-home .jvs-btn--primary:hover {
+	background-color: var(--jvs-red-hover, #B01218);
+	border-color: var(--jvs-red-hover, #B01218);
 	color: #FFFFFF;
 }
 
-.jvs-home .jvs-btn-ghost {
-	background-color: #FFFFFF;
-	border-color: var(--jvs-border);
-	color: var(--jvs-heading);
-}
-
-.jvs-home .jvs-btn-ghost:hover {
-	border-color: var(--jvs-heading);
-	color: var(--jvs-heading);
-}
-
-.jvs-home .jvs-btn-white {
+.jvs-home .jvs-btn--white {
 	background-color: #FFFFFF;
 	border-color: #FFFFFF;
-	color: var(--jvs-red);
+	color: var(--jvs-red, #D71920);
 }
 
-.jvs-home .jvs-btn-white:hover {
-	background-color: #F8FAFC;
-	color: var(--jvs-red-hover);
+.jvs-home .jvs-btn--white:hover {
+	background-color: #F9FAFB;
+	color: var(--jvs-red-hover, #B01218);
 }
 
-.jvs-home .jvs-btn-white-outline {
+.jvs-home .jvs-btn--white-outline {
 	background-color: transparent;
-	border-color: rgba(255, 255, 255, 0.55);
+	border-color: rgba(255, 255, 255, 0.7);
 	color: #FFFFFF;
 }
 
-.jvs-home .jvs-btn-white-outline:hover {
-	background-color: rgba(255, 255, 255, 0.12);
+.jvs-home .jvs-btn--white-outline:hover {
+	background-color: rgba(255, 255, 255, 0.14);
 	border-color: #FFFFFF;
 	color: #FFFFFF;
-}
-
-.jvs-home .jvs-placeholder-icon {
-	color: #94A3B8;
-}
-
-.jvs-home .jvs-empty-note {
-	margin: 0;
-	color: var(--jvs-muted);
-	font-size: 14.5px;
 }
 
 /* ==========================================================================
-   1. HERO BANNER TỐI GIẢN (ROUNDED CARD)
+   2. BANNER BENTO (1 LỚN + 2 NHỎ)
    ========================================================================== */
-.jvs-home .jvs-hero-wrap {
-	padding-top: 28px;
-	padding-bottom: 40px;
+.jvs-home .jvs-hero {
+	padding-top: 24px;
+	padding-bottom: 24px;
 }
 
-.jvs-home .jvs-hero-card {
+.jvs-home .jvs-hero__bento {
 	display: grid;
-	grid-template-columns: 1.05fr 0.95fr;
+	grid-template-columns: 2fr 1fr;
+	gap: 16px;
+	align-items: stretch;
+}
+
+.jvs-home .jvs-hero__main {
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
 	align-items: center;
-	gap: 40px;
-	padding: 52px 56px;
-	border-radius: 20px;
-	background-color: var(--jvs-surface);
+	gap: 24px;
+	padding: 36px 40px;
+	border-radius: var(--jvs-radius, 12px);
+	background-color: var(--jvs-cream, #FAF6F0);
+	border: 1px solid #EFE9DF;
+	min-height: 300px;
 }
 
-.jvs-home .jvs-hero-tag {
-	display: inline-block;
-	font-size: 12px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--jvs-red);
-	margin-bottom: 14px;
-}
-
-.jvs-home .jvs-hero-title {
-	margin: 0 0 14px 0;
-	font-size: clamp(28px, 3.6vw, 42px);
-	font-weight: 700;
-	line-height: 1.18;
-	letter-spacing: -0.025em;
-	color: var(--jvs-heading);
-}
-
-.jvs-home .jvs-hero-desc {
-	margin: 0 0 28px 0;
-	font-size: 15.5px;
-	color: var(--jvs-body);
-	max-width: 500px;
-}
-
-.jvs-home .jvs-hero-actions {
+.jvs-home .jvs-hero__content {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 12px;
+	flex-direction: column;
+	align-items: flex-start;
 }
 
-.jvs-home .jvs-hero-visual {
+.jvs-home .jvs-hero__title {
+	margin: 0 0 12px 0;
+	font-size: clamp(24px, 2.8vw, 34px);
+	font-weight: 800;
+	line-height: 1.22;
+	letter-spacing: -0.02em;
+	color: var(--jvs-ink, #111827);
+}
+
+.jvs-home .jvs-hero__desc {
+	margin: 0 0 22px 0;
+	font-size: 14px;
+	color: var(--jvs-muted, #6B7280);
+	line-height: 1.55;
+}
+
+.jvs-home .jvs-hero__media {
 	display: flex;
+	align-items: center;
 	justify-content: center;
 }
 
-.jvs-home .jvs-hero-artboard {
+.jvs-home .jvs-hero__media img {
 	width: 100%;
-	max-width: 440px;
+	max-width: 300px;
+	max-height: 240px;
+	height: auto;
+	object-fit: contain;
+	border-radius: 8px;
+	display: block;
 }
 
-.jvs-home .jvs-hero-svg {
+.jvs-home .jvs-hero__side {
+	display: grid;
+	grid-template-rows: 1fr 1fr;
+	gap: 16px;
+}
+
+.jvs-home .jvs-hero__side-card {
+	display: grid;
+	grid-template-columns: 1fr 124px;
+	align-items: center;
+	gap: 14px;
+	padding: 18px 20px;
+	border-radius: var(--jvs-radius, 12px);
+	background-color: var(--jvs-surface-alt, #F8FAFC);
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	text-decoration: none;
+	transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.jvs-home .jvs-hero__side-card:hover {
+	border-color: #D1D5DB;
+	background-color: var(--jvs-surface, #F3F4F6);
+}
+
+.jvs-home .jvs-hero__side-title {
+	margin: 0 0 6px 0;
+	font-size: 15.5px;
+	font-weight: 700;
+	color: var(--jvs-ink, #111827);
+	line-height: 1.3;
+}
+
+.jvs-home .jvs-hero__side-link {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--jvs-red, #D71920);
+}
+
+.jvs-home .jvs-hero__side-img {
+	width: 124px;
+	height: 92px;
+	border-radius: 8px;
+	overflow: hidden;
+	background-color: #FFFFFF;
+}
+
+.jvs-home .jvs-hero__side-img img {
 	width: 100%;
-	height: auto;
+	height: 100%;
+	object-fit: cover;
 	display: block;
 }
 
 /* ==========================================================================
-   2. DANH MỤC SẢN PHẨM (CATEGORY GRID)
+   3. DẢI 4 CAM KẾT
    ========================================================================== */
-.jvs-home .jvs-cat-grid {
+.jvs-home .jvs-commitments {
+	padding: 18px 0;
+	border-top: 1px solid var(--jvs-border, #E5E7EB);
+	border-bottom: 1px solid var(--jvs-border, #E5E7EB);
+}
+
+.jvs-home .jvs-commitments__grid {
 	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
-	gap: 16px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
 }
 
-.jvs-home .jvs-cat-card {
+.jvs-home .jvs-commitment-item {
 	display: flex;
-	flex-direction: column;
-	text-decoration: none;
-	border-radius: var(--jvs-radius);
-	transition: transform 0.2s ease;
+	align-items: flex-start;
+	gap: 12px;
 }
 
-.jvs-home .jvs-cat-card:hover {
-	transform: translateY(-2px);
-}
-
-.jvs-home .jvs-cat-media {
-	display: flex;
+.jvs-home .jvs-commitment-item__icon {
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	aspect-ratio: 1 / 1;
-	border-radius: var(--jvs-radius);
-	background-color: var(--jvs-surface);
-	color: var(--jvs-heading);
-	overflow: hidden;
-	padding: 20px;
-	margin-bottom: 12px;
-	transition: background-color 0.2s ease;
+	width: 34px;
+	height: 34px;
+	border-radius: 8px;
+	background-color: #FEF2F2;
+	color: var(--jvs-red, #D71920);
+	flex-shrink: 0;
 }
 
-.jvs-home .jvs-cat-card:hover .jvs-cat-media {
-	background-color: #ECEEF2;
-}
-
-.jvs-home .jvs-cat-media img,
-.jvs-home .jvs-cat-media svg {
-	transition: transform 0.25s ease;
-}
-
-.jvs-home .jvs-cat-media img {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-}
-
-.jvs-home .jvs-cat-card:hover .jvs-cat-media img,
-.jvs-home .jvs-cat-card:hover .jvs-cat-media svg {
-	transform: scale(1.06);
-}
-
-.jvs-home .jvs-cat-name {
+.jvs-home .jvs-commitment-item__title {
 	margin: 0 0 2px 0;
-	font-size: 14.5px;
-	font-weight: 600;
-	color: var(--jvs-heading);
-	line-height: 1.35;
+	font-size: 13.5px;
+	font-weight: 700;
+	color: var(--jvs-ink, #111827);
 }
 
-.jvs-home .jvs-cat-card:hover .jvs-cat-name {
-	color: var(--jvs-red);
-}
-
-.jvs-home .jvs-cat-count {
-	font-size: 12.5px;
-	color: var(--jvs-muted);
+.jvs-home .jvs-commitment-item__desc {
+	margin: 0;
+	font-size: 12px;
+	color: var(--jvs-muted, #6B7280);
+	line-height: 1.4;
 }
 
 /* ==========================================================================
-   3. SẢN PHẨM NỔI BẬT (MODERN SHOP PRODUCT GRID)
+   4. DANH MỤC SẢN PHẨM (TỐI ĐA 5 CỘT DESKTOP)
    ========================================================================== */
-.jvs-home .jvs-products-grid {
+.jvs-home .jvs-categories__grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.jvs-home .jvs-cat-pill {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 14px;
+	border-radius: var(--jvs-radius-sm, 8px);
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	background-color: #FFFFFF;
+	text-decoration: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jvs-home .jvs-cat-pill:hover {
+	border-color: var(--jvs-red, #D71920);
+	box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
+}
+
+.jvs-home .jvs-cat-pill__thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 6px;
+	background-color: var(--jvs-surface-alt, #F8FAFC);
+	padding: 4px;
+	flex-shrink: 0;
+	color: var(--jvs-ink, #111827);
+}
+
+.jvs-home .jvs-cat-pill__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+}
+
+.jvs-home .jvs-cat-pill__name {
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--jvs-ink, #111827);
+	line-height: 1.3;
+}
+
+.jvs-home .jvs-cat-pill:hover .jvs-cat-pill__name {
+	color: var(--jvs-red, #D71920);
+}
+
+/* ==========================================================================
+   5. SẢN PHẨM NỔI BẬT (4 CỘT DESKTOP, 2 CỘT MOBILE)
+   ========================================================================== */
+.jvs-home .jvs-products__grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 24px;
+	gap: 16px;
 }
 
 .jvs-home .jvs-product-card {
 	display: flex;
 	flex-direction: column;
+	padding: 14px;
+	border-radius: var(--jvs-radius, 12px);
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	background-color: #FFFFFF;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.jvs-home .jvs-product-media {
+.jvs-home .jvs-product-card:hover {
+	border-color: #D1D5DB;
+	box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+}
+
+.jvs-home .jvs-product-card__media {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	aspect-ratio: 1 / 1;
-	border-radius: var(--jvs-radius);
-	background-color: var(--jvs-surface);
-	padding: 22px;
-	margin-bottom: 14px;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--jvs-radius-sm, 8px);
+	background-color: var(--jvs-surface-alt, #F8FAFC);
+	padding: 12px;
+	margin-bottom: 12px;
 	overflow: hidden;
 }
 
-.jvs-home .jvs-product-media img {
+.jvs-home .jvs-product-card__media img {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
-	transition: transform 0.28s ease;
+	display: block;
 }
 
-.jvs-home .jvs-product-card:hover .jvs-product-media img {
-	transform: scale(1.04);
-}
-
-.jvs-home .jvs-product-info {
-	display: flex;
-	flex-direction: column;
-	flex: 1;
-}
-
-.jvs-home .jvs-product-cat {
-	font-size: 12px;
-	font-weight: 500;
-	color: var(--jvs-muted);
+.jvs-home .jvs-product-card__brand {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--jvs-muted, #6B7280);
 	margin-bottom: 4px;
 }
 
-.jvs-home .jvs-product-title {
-	margin: 0 0 10px 0;
-	font-size: 15px;
-	font-weight: 600;
-	line-height: 1.4;
-	color: var(--jvs-heading);
+.jvs-home .jvs-product-card__title {
+	margin: 0 0 6px 0;
+	font-size: 14.5px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--jvs-ink, #111827);
+}
+
+.jvs-home .jvs-product-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.jvs-home .jvs-product-card__title a:hover {
+	color: var(--jvs-red, #D71920);
+}
+
+.jvs-home .jvs-product-card__desc {
+	margin: 0 0 12px 0;
+	font-size: 12.5px;
+	color: var(--jvs-muted, #6B7280);
+	line-height: 1.45;
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
 }
 
-.jvs-home .jvs-product-title a {
-	color: inherit;
-	text-decoration: none;
-}
-
-.jvs-home .jvs-product-title a:hover {
-	color: var(--jvs-red);
-}
-
-.jvs-home .jvs-product-bottom {
+.jvs-home .jvs-product-card__meta {
 	margin-top: auto;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 10px;
+	gap: 8px;
 	padding-top: 8px;
+	margin-bottom: 12px;
+	border-top: 1px solid #F3F4F6;
 }
 
-.jvs-home .jvs-product-price {
-	font-size: 14.5px;
+.jvs-home .jvs-product-card__price {
+	font-size: 14px;
 	font-weight: 700;
-	color: var(--jvs-red);
+	color: var(--jvs-red, #D71920);
 }
 
-.jvs-home .jvs-product-btn {
-	display: inline-flex;
+.jvs-home .jvs-product-card__stock {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	background-color: #ECFDF5;
+	color: #047857;
+	white-space: nowrap;
+}
+
+.jvs-home .jvs-product-card__stock--out {
+	background-color: #FEF3C7;
+	color: #B45309;
+}
+
+.jvs-home .jvs-product-card__btn {
+	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 7px 14px;
-	border-radius: 999px;
-	background-color: var(--jvs-surface);
-	color: var(--jvs-heading);
-	font-size: 12.5px;
+	width: 100%;
+	padding: 9px 14px;
+	border-radius: 6px;
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	background-color: #FFFFFF;
+	color: var(--jvs-ink, #111827);
+	font-size: 13px;
 	font-weight: 600;
 	text-decoration: none;
-	white-space: nowrap;
-	transition: background-color 0.2s ease, color 0.2s ease;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.jvs-home .jvs-product-btn:hover {
-	background-color: var(--jvs-red);
+.jvs-home .jvs-product-card__btn:hover {
+	background-color: var(--jvs-red, #D71920);
+	border-color: var(--jvs-red, #D71920);
 	color: #FFFFFF;
 }
 
 /* ==========================================================================
-   4A. GIẢI PHÁP (3 CARD GỌN)
+   6. GIẢI PHÁP THEO NHU CẦU (2 THẺ LỚN + 1 CỘT 2 THẺ NGANG)
    ========================================================================== */
-.jvs-home .jvs-solutions {
-	border-top: 1px solid var(--jvs-border);
-}
-
-.jvs-home .jvs-solutions-grid {
+.jvs-home .jvs-solutions__grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 20px;
+	grid-template-columns: 1fr 1fr 1.05fr;
+	gap: 16px;
+	align-items: stretch;
 }
 
-.jvs-home .jvs-sol-card {
-	display: block;
-	padding: 28px;
-	border-radius: var(--jvs-radius);
-	background-color: var(--jvs-surface);
-	text-decoration: none;
-	transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.jvs-home .jvs-sol-card:hover {
-	background-color: #ECEEF2;
-	transform: translateY(-2px);
-}
-
-.jvs-home .jvs-sol-icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 44px;
-	height: 44px;
-	border-radius: 10px;
-	background-color: #FFFFFF;
-	color: var(--jvs-red);
-	margin-bottom: 16px;
-}
-
-.jvs-home .jvs-sol-title {
-	margin: 0 0 6px 0;
-	font-size: 17px;
-	font-weight: 700;
-	color: var(--jvs-heading);
-}
-
-.jvs-home .jvs-sol-desc {
-	margin: 0;
-	font-size: 14px;
-	color: var(--jvs-body);
-}
-
-/* ==========================================================================
-   4B. TIN TỨC & DỰ ÁN MỚI NHẤT (3 CỘT)
-   ========================================================================== */
-.jvs-home .jvs-news {
-	border-top: 1px solid var(--jvs-border);
-}
-
-.jvs-home .jvs-news-grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 24px;
-}
-
-.jvs-home .jvs-news-media {
+.jvs-home .jvs-solution-card {
 	display: flex;
-	align-items: center;
-	justify-content: center;
-	aspect-ratio: 16 / 10;
-	border-radius: var(--jvs-radius);
-	background-color: var(--jvs-surface);
+	flex-direction: column;
+	border-radius: var(--jvs-radius, 12px);
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	background-color: #FFFFFF;
 	overflow: hidden;
-	margin-bottom: 14px;
+	text-decoration: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.jvs-home .jvs-news-media img {
+.jvs-home .jvs-solution-card:hover {
+	border-color: #D1D5DB;
+	box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+}
+
+.jvs-home .jvs-solution-card__img {
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background-color: var(--jvs-surface, #F3F4F6);
+}
+
+.jvs-home .jvs-solution-card__img img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform 0.28s ease;
-}
-
-.jvs-home .jvs-news-card:hover .jvs-news-media img {
-	transform: scale(1.03);
-}
-
-.jvs-home .jvs-news-date {
 	display: block;
-	font-size: 12.5px;
-	color: var(--jvs-muted);
-	margin-bottom: 6px;
 }
 
-.jvs-home .jvs-news-title {
-	margin: 0;
+.jvs-home .jvs-solution-card__body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 16px 18px;
+}
+
+.jvs-home .jvs-solution-card__title {
+	margin: 0 0 6px 0;
 	font-size: 16px;
+	font-weight: 700;
+	color: var(--jvs-ink, #111827);
+}
+
+.jvs-home .jvs-solution-card__desc {
+	margin: 0 0 12px 0;
+	font-size: 13px;
+	color: var(--jvs-muted, #6B7280);
+	line-height: 1.45;
+}
+
+.jvs-home .jvs-solution-card__link {
+	margin-top: auto;
+	font-size: 12.5px;
 	font-weight: 600;
-	line-height: 1.4;
-	color: var(--jvs-heading);
+	color: var(--jvs-red, #D71920);
 }
 
-.jvs-home .jvs-news-title a {
-	color: inherit;
+.jvs-home .jvs-solutions__stack {
+	display: grid;
+	grid-template-rows: 1fr 1fr;
+	gap: 16px;
+}
+
+.jvs-home .jvs-solution-mini {
+	display: grid;
+	grid-template-columns: 120px 1fr;
+	align-items: stretch;
+	border-radius: var(--jvs-radius, 12px);
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	background-color: #FFFFFF;
+	overflow: hidden;
 	text-decoration: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.jvs-home .jvs-news-title a:hover {
-	color: var(--jvs-red);
+.jvs-home .jvs-solution-mini:hover {
+	border-color: #D1D5DB;
+	box-shadow: 0 4px 12px rgba(17, 24, 39, 0.05);
+}
+
+.jvs-home .jvs-solution-mini__img {
+	background-color: var(--jvs-surface, #F3F4F6);
+	overflow: hidden;
+}
+
+.jvs-home .jvs-solution-mini__img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.jvs-home .jvs-solution-mini__body {
+	display: flex;
+	flex-direction: column;
+	padding: 14px 16px;
 }
 
 /* ==========================================================================
-   5. THƯƠNG HIỆU ĐỐI TÁC & CTA TỐI GIẢN
+   7. NĂNG LỰC TRIỂN KHAI VÀ DỊCH VỤ (5 BƯỚC)
    ========================================================================== */
-.jvs-home .jvs-partners-cta {
-	padding-top: 24px;
-	padding-bottom: 72px;
+.jvs-home .jvs-process {
+	background-color: var(--jvs-surface-alt, #F8FAFC);
+	border-top: 1px solid var(--jvs-border, #E5E7EB);
+	border-bottom: 1px solid var(--jvs-border, #E5E7EB);
 }
 
-.jvs-home .jvs-brands-row {
+.jvs-home .jvs-process__steps {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.jvs-home .jvs-process-step {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 20px;
-	padding: 28px 0;
-	border-top: 1px solid var(--jvs-border);
-	margin-bottom: 32px;
+	text-align: center;
+	padding: 12px 10px;
 }
 
-.jvs-home .jvs-brands-label {
-	font-size: 13px;
+.jvs-home .jvs-process-step__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background-color: #FFFFFF;
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	color: var(--jvs-red, #D71920);
+	margin-bottom: 10px;
+}
+
+.jvs-home .jvs-process-step__title {
+	margin: 0 0 4px 0;
+	font-size: 13.5px;
+	font-weight: 700;
+	color: var(--jvs-ink, #111827);
+}
+
+.jvs-home .jvs-process-step__desc {
+	margin: 0;
+	font-size: 12px;
+	color: var(--jvs-muted, #6B7280);
+	line-height: 1.4;
+}
+
+/* ==========================================================================
+   8. DỰ ÁN TIÊU BIỂU (3 ẢNH NGANG + OVERLAY ĐÁY)
+   ========================================================================== */
+.jvs-home .jvs-projects__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.jvs-home .jvs-project-card {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 10;
+	border-radius: var(--jvs-radius, 12px);
+	overflow: hidden;
+	background-color: #1F2937;
+	text-decoration: none;
+}
+
+.jvs-home .jvs-project-card img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.3s ease;
+}
+
+.jvs-home .jvs-project-card:hover img {
+	transform: scale(1.03);
+}
+
+.jvs-home .jvs-project-card__overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: flex-end;
+	padding: 16px;
+	background: linear-gradient(to top, rgba(17, 24, 39, 0.82) 0%, rgba(17, 24, 39, 0.2) 55%, rgba(17, 24, 39, 0) 100%);
+}
+
+.jvs-home .jvs-project-card__title {
+	margin: 0;
+	font-size: 14px;
 	font-weight: 600;
-	color: var(--jvs-muted);
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
+	color: #FFFFFF;
+	line-height: 1.35;
 }
 
-.jvs-home .jvs-brands-list {
+/* ==========================================================================
+   9. TIN TỨC VÀ TƯ VẤN (3 THẺ NGANG)
+   ========================================================================== */
+.jvs-home .jvs-news__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.jvs-home .jvs-news-card {
+	display: grid;
+	grid-template-columns: 104px 1fr;
+	align-items: center;
+	gap: 14px;
+	padding: 12px;
+	border-radius: var(--jvs-radius, 12px);
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	background-color: #FFFFFF;
+	text-decoration: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jvs-home .jvs-news-card:hover {
+	border-color: #D1D5DB;
+	box-shadow: 0 3px 10px rgba(17, 24, 39, 0.05);
+}
+
+.jvs-home .jvs-news-card__thumb {
+	width: 104px;
+	height: 76px;
+	border-radius: 6px;
+	overflow: hidden;
+	background-color: var(--jvs-surface, #F3F4F6);
+}
+
+.jvs-home .jvs-news-card__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.jvs-home .jvs-news-card__title {
+	margin: 0 0 6px 0;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--jvs-ink, #111827);
+	line-height: 1.35;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.jvs-home .jvs-news-card:hover .jvs-news-card__title {
+	color: var(--jvs-red, #D71920);
+}
+
+.jvs-home .jvs-news-card__date {
+	display: block;
+	font-size: 11.5px;
+	color: var(--jvs-muted, #6B7280);
+}
+
+/* ==========================================================================
+   10. THƯƠNG HIỆU PHÂN PHỐI
+   ========================================================================== */
+.jvs-home .jvs-brands {
+	padding: 28px 0 36px;
+	border-top: 1px solid var(--jvs-border, #E5E7EB);
+}
+
+.jvs-home .jvs-brands__list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 28px 40px;
+	justify-content: center;
+	gap: 28px 56px;
 }
 
-.jvs-home .jvs-brands-list li {
-	font-size: 17px;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	color: #94A3B8;
-	transition: color 0.2s ease;
+.jvs-home .jvs-brands__item img {
+	height: 36px;
+	width: auto;
+	max-width: 150px;
+	object-fit: contain;
+	display: block;
+	filter: grayscale(15%);
+	transition: filter 0.2s ease, transform 0.2s ease;
 }
 
-.jvs-home .jvs-brands-list li:hover {
-	color: var(--jvs-heading);
+.jvs-home .jvs-brands__item img:hover {
+	filter: grayscale(0%);
+	transform: scale(1.03);
 }
 
-.jvs-home .jvs-cta-bar {
+/* ==========================================================================
+   11. DẢI LIÊN HỆ NỀN ĐỎ
+   ========================================================================== */
+.jvs-home .jvs-cta-banner {
+	background-color: var(--jvs-red, #D71920);
+	color: #FFFFFF;
+	padding: 32px 0;
+}
+
+.jvs-home .jvs-cta-banner__inner {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 28px;
-	padding: 36px 44px;
-	border-radius: 18px;
-	background-color: var(--jvs-red);
-	color: #FFFFFF;
+	gap: 24px;
+	flex-wrap: wrap;
 }
 
-.jvs-home .jvs-cta-title {
+.jvs-home .jvs-cta-banner__title {
 	margin: 0 0 6px 0;
-	font-size: clamp(20px, 2.4vw, 26px);
+	font-size: clamp(19px, 2.2vw, 24px);
 	font-weight: 700;
 	color: #FFFFFF;
 }
 
-.jvs-home .jvs-cta-desc {
+.jvs-home .jvs-cta-banner__desc {
 	margin: 0;
-	font-size: 14.5px;
+	font-size: 13.5px;
 	color: rgba(255, 255, 255, 0.9);
 }
 
-.jvs-home .jvs-cta-actions {
+.jvs-home .jvs-cta-banner__actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
@@ -587,96 +831,162 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE (Tablet <= 1024px, Mobile <= 767px)
+   RESPONSIVE (TABLET <= 1024px, MOBILE <= 767px, NARROW <= 420px)
    ========================================================================== */
 @media (max-width: 1024px) {
-	.jvs-home .jvs-hero-card {
+	.jvs-home .jvs-hero__bento {
 		grid-template-columns: 1fr;
-		padding: 40px 32px;
 	}
 
-	.jvs-home .jvs-hero-visual {
-		display: none;
+	.jvs-home .jvs-hero__side {
+		grid-template-rows: auto;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.jvs-home .jvs-cat-grid {
+	.jvs-home .jvs-categories__grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.jvs-home .jvs-products-grid {
+	.jvs-home .jvs-products__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.jvs-home .jvs-solutions-grid,
-	.jvs-home .jvs-news-grid {
+	.jvs-home .jvs-solutions__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.jvs-home .jvs-cta-bar {
-		flex-direction: column;
-		align-items: flex-start;
-		padding: 32px;
+	.jvs-home .jvs-solutions__stack {
+		grid-column: 1 / -1;
+		grid-template-rows: auto;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.jvs-home .jvs-process__steps {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.jvs-home .jvs-projects__grid,
+	.jvs-home .jvs-news__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (max-width: 767px) {
-	.jvs-home .jvs-container {
-		padding-left: 16px;
-		padding-right: 16px;
-	}
-
 	.jvs-home .jvs-section {
-		padding-top: 40px;
-		padding-bottom: 40px;
+		padding: 28px 0;
 	}
 
-	.jvs-home .jvs-hero-wrap {
+	.jvs-home .jvs-hero {
 		padding-top: 16px;
-		padding-bottom: 28px;
+		padding-bottom: 18px;
 	}
 
-	.jvs-home .jvs-hero-card {
-		padding: 32px 22px;
-		border-radius: 16px;
+	.jvs-home .jvs-hero__main {
+		grid-template-columns: 1fr;
+		padding: 24px 20px;
+		gap: 20px;
+		min-height: 0;
 	}
 
-	.jvs-home .jvs-cat-grid,
-	.jvs-home .jvs-products-grid {
+	.jvs-home .jvs-hero__content .jvs-btn {
+		width: 100%;
+	}
+
+	.jvs-home .jvs-hero__media img {
+		max-width: 240px;
+	}
+
+	.jvs-home .jvs-hero__side {
+		grid-template-columns: 1fr;
+	}
+
+	.jvs-home .jvs-hero__side-card {
+		grid-template-columns: 1fr 100px;
+		padding: 14px 16px;
+	}
+
+	.jvs-home .jvs-hero__side-img {
+		width: 100px;
+		height: 76px;
+	}
+
+	/* 4 cam kết -> lưới 2 x 2 trên mobile */
+	.jvs-home .jvs-commitments__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 14px;
 	}
 
-	.jvs-home .jvs-product-bottom {
+	/* Danh mục -> 2 cột trên mobile */
+	.jvs-home .jvs-categories__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	/* Sản phẩm -> 2 cột trên mobile */
+	.jvs-home .jvs-products__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.jvs-home .jvs-product-card {
+		padding: 10px;
+	}
+
+	.jvs-home .jvs-product-card__meta {
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 8px;
+		gap: 4px;
 	}
 
-	.jvs-home .jvs-product-btn {
-		width: 100%;
-	}
-
-	.jvs-home .jvs-solutions-grid,
-	.jvs-home .jvs-news-grid {
+	/* Giải pháp -> 1 cột */
+	.jvs-home .jvs-solutions__grid,
+	.jvs-home .jvs-solutions__stack {
 		grid-template-columns: 1fr;
-		gap: 16px;
 	}
 
-	.jvs-home .jvs-brands-list {
-		gap: 16px 24px;
+	/* Năng lực triển khai -> danh sách dọc */
+	.jvs-home .jvs-process__steps {
+		grid-template-columns: 1fr;
+		gap: 10px;
 	}
 
-	.jvs-home .jvs-cta-bar {
-		padding: 28px 22px;
+	.jvs-home .jvs-process-step {
+		flex-direction: row;
+		text-align: left;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 10px 12px;
+		background-color: #FFFFFF;
+		border: 1px solid var(--jvs-border, #E5E7EB);
+		border-radius: 8px;
 	}
 
-	.jvs-home .jvs-cta-actions,
-	.jvs-home .jvs-hero-actions {
+	.jvs-home .jvs-process-step__icon {
+		margin-bottom: 0;
+		flex-shrink: 0;
+	}
+
+	.jvs-home .jvs-projects__grid,
+	.jvs-home .jvs-news__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.jvs-home .jvs-brands__list {
+		gap: 20px 32px;
+	}
+
+	.jvs-home .jvs-cta-banner__actions {
 		width: 100%;
 	}
 
-	.jvs-home .jvs-cta-actions .jvs-btn,
-	.jvs-home .jvs-hero-actions .jvs-btn {
+	.jvs-home .jvs-cta-banner__actions .jvs-btn {
 		width: 100%;
+	}
+}
+
+/* Màn hình hẹp: chuyển danh mục xuống 1 cột khi tên danh mục cần thêm chỗ */
+@media (max-width: 420px) {
+	.jvs-home .jvs-categories__grid {
+		grid-template-columns: 1fr;
 	}
 }
