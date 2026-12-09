@@ -549,6 +549,11 @@ function jvs_catalog_get_product_image_url($product)
 		}
 	}
 
+	$meta_img = trim((string) get_post_meta($product->get_id(), '_jvs_featured_image_url', true));
+	if ($meta_img !== '' && filter_var($meta_img, FILTER_VALIDATE_URL)) {
+		return $meta_img;
+	}
+
 	return function_exists('wc_placeholder_img_src') ? wc_placeholder_img_src('woocommerce_thumbnail') : '';
 }
 
@@ -602,45 +607,6 @@ function jvs_catalog_get_stock_badge($product)
 
 	return array('label' => 'Còn hàng', 'class' => 'jvs-badge-success');
 }
-
-/**
- * Single product page: show "Liên hệ" + Quote CTA button when product has no price set,
- * passing exact product name & model/SKU to /lien-he/.
- */
-add_action('woocommerce_single_product_summary', function () {
-	global $product;
-	if (!$product instanceof WC_Product) {
-		return;
-	}
-
-	$raw_price = $product->is_type('variable')
-		? $product->get_variation_price('min', true)
-		: $product->get_price();
-
-	if ($raw_price !== '' && $raw_price !== null) {
-		return;
-	}
-
-	$sku        = $product->get_sku();
-	$clean_name = html_entity_decode(wp_strip_all_tags($product->get_name()), ENT_QUOTES, 'UTF-8');
-	$clean_sku  = html_entity_decode(wp_strip_all_tags($sku), ENT_QUOTES, 'UTF-8');
-	$quote_url  = add_query_arg(
-		array(
-			'san-pham' => rawurlencode($clean_name),
-			'model'    => rawurlencode($clean_sku !== '' ? $clean_sku : $clean_name),
-		),
-		home_url('/lien-he/')
-	);
-	?>
-	<div class="jvs-single-quote-box" style="margin: 16px 0 20px; padding: 16px; border: 1px solid #E5E7EB; border-radius: 10px; background: #F8F9FB;">
-		<div style="font-weight: 700; font-size: 18px; color: #C8102E; margin-bottom: 6px;">Giá: Liên hệ báo giá</div>
-		<p style="margin: 0 0 12px; font-size: 14px; color: #4B5563;">Thiết bị B2B báo giá theo cấu hình và số lượng dự án.</p>
-		<a class="button alt" href="<?php echo esc_url($quote_url); ?>" style="display: inline-flex; align-items: center; justify-content: center; background: #C8102E; color: #FFFFFF; border-radius: 8px; padding: 10px 20px; font-weight: 600; text-decoration: none;">
-			Yêu cầu báo giá sản phẩm này
-		</a>
-	</div>
-	<?php
-}, 31);
 
 /**
  * Pre-fill WPForms message field on /lien-he/ when navigated from a product quote CTA (?san-pham=...).
