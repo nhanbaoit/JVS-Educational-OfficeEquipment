@@ -954,3 +954,85 @@ body.home [data-vertical-spacing] {
 		grid-template-columns: 1fr;
 	}
 }
+
+.jvs-home .jvs-hero__main {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(12px, 2vw, 24px);
+	background-color: #f5f3ef;
+	border-color: transparent;
+}
+
+.jvs-home .jvs-hero__media img {
+	max-width: 100%;
+	max-height: 315px;
+	mix-blend-mode: multiply;
+}
+
+.jvs-home .jvs-hero__side-card {
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	padding: 0 0 0 18px;
+	overflow: hidden;
+}
+
+.jvs-home .jvs-hero__side-img {
+	align-self: stretch;
+	width: 100%;
+	height: auto;
+	min-height: 108px;
+	border-radius: 0;
+	position: relative;
+}
+
+.jvs-home .jvs-hero__side-img img {
+	position: absolute;
+	inset: 0;
+}
+
+@media (max-width: 767px) {
+	.jvs-home .jvs-hero__main {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.jvs-home .jvs-hero__media img {
+		max-height: 240px;
+	}
+}
+
+
+
+.jvs-home .jvs-product-card {
+	border-color: transparent;
+}
+
+.jvs-home .jvs-product-card__media {
+	padding: 4px;
+	background: #f5f5f5;
+}
+
+.jvs-home .jvs-product-card__media img {
+	mix-blend-mode: multiply;
+}
+
+.jvs-home .jvs-product-card__btn {
+	width: fit-content;
+	min-height: 44px;
+	padding-inline: 0;
+	border-color: transparent;
+	background: transparent;
+	color: #b51620;
+}
+
+.jvs-home .jvs-product-card__btn:hover {
+	background: transparent;
+	border-color: transparent;
+	color: #90121a;
+	text-decoration: underline;
+}
+
+.jvs-home .jvs-cat-pill {
+	border-color: #eef0f2;
+}
+
+.jvs-home .jvs-cat-pill__thumb img {
+	object-fit: contain;
+}

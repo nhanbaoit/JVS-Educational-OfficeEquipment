@@ -28,7 +28,7 @@ function jvs_get_home_defaults()
 			'image'       => $up . '/Ricoh-A6510.jpg',
 			'side1_title' => 'Giải pháp giáo dục',
 			'side1_url'   => $home . '/giai-phap/',
-			'side1_image' => $up . '/ricoh-he-sinh-thai-van-phong-thong-minh.webp',
+			'side1_image' => $up . '/jvs-du-an-truong-hoc-eiki-86.jpg',
 			'side2_title' => 'Giải pháp phòng họp',
 			'side2_url'   => $home . '/giai-phap/',
 			'side2_image' => $up . '/ricoh-im-series-van-phong-so.webp',
