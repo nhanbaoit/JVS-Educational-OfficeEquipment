@@ -71,10 +71,35 @@ function jvs_blocksy_child_enqueue_catalog_styles()
 add_action('wp_enqueue_scripts', 'jvs_blocksy_child_enqueue_catalog_styles', 25);
 
 /**
+ * Single product page: load scoped PDP CSS (.jvs-pdp) and catalog card CSS for related products.
+ */
+function jvs_blocksy_child_enqueue_pdp_styles()
+{
+	if (!function_exists('is_product') || !is_product()) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'jvs-catalog-style',
+		get_stylesheet_directory_uri() . '/assets/css/jvs-catalog.css',
+		array('blocksy-child-style'),
+		filemtime(get_stylesheet_directory() . '/assets/css/jvs-catalog.css')
+	);
+
+	wp_enqueue_style(
+		'jvs-pdp-style',
+		get_stylesheet_directory_uri() . '/assets/css/jvs-pdp.css',
+		array('jvs-catalog-style'),
+		filemtime(get_stylesheet_directory() . '/assets/css/jvs-pdp.css')
+	);
+}
+add_action('wp_enqueue_scripts', 'jvs_blocksy_child_enqueue_pdp_styles', 25);
+
+/**
  * Disable Blocksy default page hero/title on custom-headed JVS pages so our H1 is the sole H1.
  */
 add_filter('blocksy:hero:enabled', function ($enabled) {
-	if (is_front_page() || is_page('gioi-thieu') || (function_exists('jvs_is_catalog_page') && jvs_is_catalog_page())) {
+	if (is_front_page() || is_page('gioi-thieu') || (function_exists('jvs_is_catalog_page') && jvs_is_catalog_page()) || (function_exists('is_product') && is_product())) {
 		return false;
 	}
 	return $enabled;
@@ -107,6 +132,7 @@ add_filter('wp_kses_allowed_html', function ($tags, $context) {
 require_once get_stylesheet_directory() . '/inc/jvs-home-settings.php';
 require_once get_stylesheet_directory() . '/inc/jvs-shortcodes.php';
 require_once get_stylesheet_directory() . '/inc/jvs-catalog.php';
+require_once get_stylesheet_directory() . '/inc/jvs-pdp.php';
 if (file_exists(get_stylesheet_directory() . '/inc/jvs-patterns.php')) {
 	require_once get_stylesheet_directory() . '/inc/jvs-patterns.php';
 }
