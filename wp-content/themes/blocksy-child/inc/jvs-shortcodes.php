@@ -102,6 +102,8 @@ function jvs_shortcode_home_products()
 	}
 
 	$products = array();
+	$used_categories = array();
+	$reserve = array();
 	$placeholder = wc_placeholder_img_src('woocommerce_thumbnail');
 	$page = 1;
 
@@ -125,6 +127,16 @@ function jvs_shortcode_home_products()
 				continue;
 			}
 
+			$category_ids = $product->get_category_ids();
+			$category_id = $category_ids ? (int) reset($category_ids) : 0;
+			if (isset($used_categories[$category_id])) {
+				if (count($reserve) < 4) {
+					$reserve[$product->get_id()] = array($product, $image_url);
+				}
+				continue;
+			}
+
+			$used_categories[$category_id] = true;
 			$products[$product->get_id()] = array($product, $image_url);
 			if (count($products) === 4) {
 				break 2;
@@ -132,6 +144,8 @@ function jvs_shortcode_home_products()
 		}
 		++$page;
 	} while (count($batch) === 24);
+
+	$products = array_slice($products + $reserve, 0, 4, true);
 
 	if (empty($products)) {
 		return '';
@@ -220,12 +234,12 @@ function jvs_shortcode_home_projects()
 			<div class="jvs-projects__grid">
 				<?php foreach ($projects as $proj) : ?>
 					<a class="jvs-project-card" href="<?php echo esc_url($proj['url']); ?>">
+						<h3 class="jvs-project-card__title"><?php echo esc_html($proj['title']); ?></h3>
 						<?php if (!empty($proj['image'])) : ?>
-							<img src="<?php echo esc_url($proj['image']); ?>" alt="<?php echo esc_attr($proj['title']); ?>">
+							<span class="jvs-project-card__photo">
+								<img src="<?php echo esc_url($proj['image']); ?>" alt="" loading="lazy">
+							</span>
 						<?php endif; ?>
-						<div class="jvs-project-card__overlay">
-							<h3 class="jvs-project-card__title"><?php echo esc_html($proj['title']); ?></h3>
-						</div>
 					</a>
 				<?php endforeach; ?>
 			</div>
@@ -241,11 +255,20 @@ add_shortcode('jvs_home_projects', 'jvs_shortcode_home_projects');
  */
 function jvs_shortcode_home_news()
 {
+	$sample_posts = array();
+	foreach (array('hello-world', 'chao-moi-nguoi') as $slug) {
+		$post = get_page_by_path($slug, OBJECT, 'post');
+		if ($post) {
+			$sample_posts[] = (int) $post->ID;
+		}
+	}
+
 	$query = new WP_Query(array(
 		'post_type'           => 'post',
 		'post_status'         => 'publish',
 		'posts_per_page'      => 3,
 		'ignore_sticky_posts' => true,
+		'post__not_in'        => $sample_posts,
 	));
 
 	if (!$query->have_posts()) {

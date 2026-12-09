@@ -31,7 +31,7 @@ function jvs_get_home_defaults()
 			'side1_image' => $up . '/jvs-du-an-truong-hoc-eiki-86.jpg',
 			'side2_title' => 'Giải pháp phòng họp',
 			'side2_url'   => $home . '/giai-phap/',
-			'side2_image' => $up . '/ricoh-im-series-van-phong-so.webp',
+			'side2_image' => $up . '/jvs-du-an-chubb-viet-nam.jpg',
 		),
 		'commitments' => array(
 			array('title' => 'Phân phối chính hãng', 'desc' => 'Đầy đủ chứng từ CO/CQ'),
@@ -46,7 +46,7 @@ function jvs_get_home_defaults()
 					'title' => 'Giáo dục',
 					'desc'  => 'Phòng học tương tác thông minh và hệ thống STEM đồng bộ.',
 					'url'   => $home . '/giai-phap/',
-					'image' => $up . '/ricoh-always-current-technology.webp',
+					'image' => $up . '/jvs-du-an-tieu-hoc-hoang-van-thu.jpg',
 				),
 				array(
 					'title' => 'Phòng họp',
@@ -84,7 +84,7 @@ function jvs_get_home_defaults()
 				array(
 					'title' => 'Hệ sinh thái phòng học & giảng đường thông minh',
 					'url'   => $home . '/du-an/',
-					'image' => $up . '/ricoh-he-sinh-thai-van-phong-thong-minh.webp',
+					'image' => $up . '/jvs-du-an-truong-hoc-eiki-86.jpg',
 				),
 				array(
 					'title' => 'Triển khai thiết bị in ấn & văn phòng số doanh nghiệp',
@@ -140,7 +140,25 @@ function jvs_get_home_settings()
 	if (!is_array($saved)) {
 		$saved = array();
 	}
-	return array_replace_recursive($defaults, $saved);
+	$settings = array_replace_recursive($defaults, $saved);
+
+	// Refresh the original demo images while respecting separately selected media.
+	$legacy_hero_images = array(
+		'side1_image' => 'ricoh-he-sinh-thai-van-phong-thong-minh.webp',
+		'side2_image' => 'ricoh-im-series-van-phong-so.webp',
+	);
+	foreach ($legacy_hero_images as $field => $filename) {
+		if ($settings['hero'][$field] === content_url('/uploads/2026/12/' . $filename)) {
+			$settings['hero'][$field] = $defaults['hero'][$field];
+		}
+	}
+
+	$lead_image = $settings['projects']['items'][0]['image'] ?? '';
+	if ($lead_image === content_url('/uploads/2026/12/ricoh-he-sinh-thai-van-phong-thong-minh.webp')) {
+		$settings['projects']['items'][0]['image'] = $defaults['projects']['items'][0]['image'];
+	}
+
+	return $settings;
 }
 
 /**

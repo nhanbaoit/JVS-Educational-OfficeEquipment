@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 get_header();
 ?>
-<div class="jvs-home">
+<div class="jvs-home jvs-home--catalog-v2">
 	<?php
 	get_template_part('template-parts/home/hero-bento');
 	get_template_part('template-parts/home/commitments');
