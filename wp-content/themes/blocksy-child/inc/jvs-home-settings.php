@@ -1,4 +1,4 @@
-<?php
+<!--  --><?php
 /**
  * JVS Trang chủ - Admin Settings Page (Non-Tech Friendly Form UI).
  * Stores all editable homepage sections and contact info in wp_options ('jvs_home_settings' & 'jvs_hotline' / 'jvs_email' / 'jvs_address').
