@@ -101,10 +101,13 @@ function jvs_get_home_defaults()
 		'brands' => array(
 			'heading' => 'Thương hiệu phân phối',
 			'items'   => array(
-				array('name' => 'Ricoh',    'logo' => $up . '/Ricoh.png'),
-				array('name' => 'Boxlight', 'logo' => $up . '/boxlight.png'),
-				array('name' => 'Eiki',     'logo' => $up . '/eiki-1.png'),
-				array('name' => 'Plustek',  'logo' => $up . '/plustek.png'),
+				array('name' => 'Ricoh',    'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/ricoh.png'),
+				array('name' => 'Boxlight', 'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/boxlight.png'),
+				array('name' => 'Eiki',     'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/eiki.png'),
+				array('name' => 'IQ',       'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/iq.png'),
+				array('name' => 'Magitech', 'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/magitech.png'),
+				array('name' => 'Plustek',  'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/plustek.png'),
+				array('name' => 'Summy',    'logo' => get_stylesheet_directory_uri() . '/assets/images/brands/summy.png'),
 			),
 		),
 		'cta' => array(

@@ -23,6 +23,13 @@ function jvs_blocksy_child_enqueue_styles()
 		$theme_version
 	);
 
+	wp_enqueue_style(
+		'jvs-layout-style',
+		get_stylesheet_directory_uri() . '/assets/css/jvs-layout.css',
+		array('blocksy-child-style'),
+		filemtime(get_stylesheet_directory() . '/assets/css/jvs-layout.css')
+	);
+
 	if (is_front_page()) {
 		wp_enqueue_style(
 			'jvs-home-style',
