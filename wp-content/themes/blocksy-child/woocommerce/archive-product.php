@@ -266,11 +266,11 @@ $active_filter_count = count($selected_cats) + count($selected_brands) + count($
 							?>
 								<article class="jvs-product-card">
 									<div class="jvs-product-top">
-										<a class="jvs-product-media" href="<?php echo esc_url($product_url); ?>">
+										<div class="jvs-product-media">
 											<?php if ($image_url !== '') : ?>
 												<img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($product_name); ?>" loading="lazy">
 											<?php endif; ?>
-										</a>
+										</div>
 
 										<?php if ($brand_label !== '') : ?>
 											<div class="jvs-product-brand"><?php echo esc_html($brand_label); ?></div>
@@ -292,8 +292,6 @@ $active_filter_count = count($selected_cats) + count($selected_brands) + count($
 												<?php echo esc_html($stock_badge['label']); ?>
 											</span>
 										</div>
-
-										<a href="<?php echo esc_url($product_url); ?>" class="jvs-btn jvs-btn-ghost">Xem chi tiết</a>
 									</div>
 								</article>
 							<?php endwhile; ?>

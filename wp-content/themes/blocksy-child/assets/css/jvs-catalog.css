@@ -275,6 +275,8 @@
 
 /* Product Card */
 .jvs-catalog .jvs-product-card {
+	position: relative;
+	cursor: pointer;
 	background-color: var(--jvs-cat-white);
 	border: 1px solid var(--jvs-cat-border);
 	border-radius: var(--jvs-cat-radius-lg);
@@ -288,8 +290,18 @@
 }
 
 .jvs-catalog .jvs-product-card:hover {
-	border-color: var(--jvs-cat-border-strong);
+	border-color: var(--jvs-cat-red);
 	box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+}
+
+.jvs-catalog .jvs-product-card:hover .jvs-product-title a {
+	color: var(--jvs-cat-red);
+}
+
+.jvs-catalog .jvs-product-title a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
 }
 
 .jvs-catalog .jvs-product-top {
@@ -365,10 +377,11 @@
 
 .jvs-catalog .jvs-price-row {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
+	min-height: 40px;
 }
 
 .jvs-catalog .jvs-price {
@@ -376,16 +389,27 @@
 	font-weight: 700;
 	color: var(--jvs-cat-red);
 	font-variant-numeric: tabular-nums;
+	min-width: 0;
+}
+
+.jvs-catalog .jvs-price .sale-price {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	line-height: 1.2;
 }
 
 .jvs-catalog .jvs-price del {
+	order: 2;
 	font-size: 12px;
 	font-weight: 500;
 	color: var(--jvs-cat-muted);
-	margin-right: 4px;
+	margin-right: 0;
 }
 
 .jvs-catalog .jvs-price ins {
+	order: 1;
 	text-decoration: none;
 	color: var(--jvs-cat-red);
 }
@@ -593,6 +617,15 @@
 
 	.jvs-catalog .jvs-product-title {
 		font-size: 14px;
+	}
+}
+
+@media (max-width: 480px) {
+	.jvs-catalog .jvs-price-row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+		min-height: 60px;
 	}
 }
 
