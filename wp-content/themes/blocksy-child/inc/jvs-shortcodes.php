@@ -288,26 +288,35 @@ function jvs_shortcode_home_news()
 add_shortcode('jvs_home_news', 'jvs_shortcode_home_news');
 
 /**
- * 10. Thương hiệu phân phối (Logo thật từ thư viện JVS, giữ tỷ lệ gốc).
+ * 10. Thương hiệu phân phối (Logo thật từ thư viện JVS, thẻ đồng nhất, tái sử dụng toàn site).
  */
-function jvs_shortcode_home_brands()
+function jvs_shortcode_home_brands($atts = array())
 {
+	$atts = shortcode_atts(array(
+		'title' => '',
+		'align' => 'center',
+	), $atts, 'jvs_home_brands');
+
 	$settings = jvs_get_home_settings();
 	$br       = $settings['brands'];
 	$brands   = $br['items'];
+	$heading  = $atts['title'] !== '' ? $atts['title'] : $br['heading'];
+	$title_cls = ($atts['align'] === 'left') ? 'jvs-brands__heading' : 'jvs-brands__heading jvs-brands__heading--center';
 
 	ob_start();
 	?>
 	<section class="jvs-brands" aria-labelledby="jvs-brands-heading">
 		<div class="jvs-container">
-			<h2 id="jvs-brands-heading" class="jvs-section-title jvs-section-title--center"><?php echo esc_html($br['heading']); ?></h2>
-			<ul class="jvs-brands__list">
-				<?php foreach ($brands as $b) : if (empty($b['logo'])) { continue; } ?>
-					<li class="jvs-brands__item">
-						<img src="<?php echo esc_url($b['logo']); ?>" alt="<?php echo esc_attr($b['name']); ?>">
-					</li>
-				<?php endforeach; ?>
-			</ul>
+			<div class="jvs-brands__box">
+				<h2 id="jvs-brands-heading" class="<?php echo esc_attr($title_cls); ?>"><?php echo esc_html($heading); ?></h2>
+				<ul class="jvs-brands__list">
+					<?php foreach ($brands as $b) : if (empty($b['logo'])) { continue; } ?>
+						<li class="jvs-brands__item">
+							<img src="<?php echo esc_url($b['logo']); ?>" alt="<?php echo esc_attr($b['name']); ?>" loading="lazy">
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
 		</div>
 	</section>
 	<?php

@@ -419,3 +419,76 @@ body.jvs-site-body {
 		grid-template-columns: 1fr;
 	}
 }
+
+/* ==========================================================================
+   REUSABLE BRANDS SECTION (.jvs-brands)
+   ========================================================================== */
+.jvs-brands {
+	padding: 32px 0 40px;
+	background-color: transparent;
+}
+
+.jvs-brands__box {
+	background-color: var(--jvs-white, #FFFFFF);
+	border: 1px solid var(--jvs-border, #E5E7EB);
+	border-radius: 16px;
+	padding: 32px 40px;
+}
+
+.jvs-brands__heading {
+	margin: 0 0 24px;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: var(--jvs-heading, #111827);
+}
+
+.jvs-brands__heading--center {
+	text-align: left;
+}
+
+.jvs-brands__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 16px;
+	align-items: center;
+}
+
+.jvs-brands__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px 0;
+}
+
+.jvs-brands__item img {
+	max-height: 42px;
+	max-width: 132px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	display: block;
+}
+
+@media (max-width: 1024px) {
+	.jvs-brands__list {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.jvs-brands__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.jvs-brands__item {
+		height: 72px;
+		padding: 12px;
+	}
+}

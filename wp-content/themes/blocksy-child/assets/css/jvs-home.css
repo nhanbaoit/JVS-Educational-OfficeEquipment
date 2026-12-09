@@ -759,39 +759,7 @@ body.home [data-vertical-spacing] {
 	color: var(--jvs-muted, #6B7280);
 }
 
-/* ==========================================================================
-   10. THƯƠNG HIỆU PHÂN PHỐI
-   ========================================================================== */
-.jvs-home .jvs-brands {
-	padding: 28px 0 36px;
-	border-top: 1px solid var(--jvs-border, #E5E7EB);
-}
-
-.jvs-home .jvs-brands__list {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: center;
-	gap: 28px 56px;
-}
-
-.jvs-home .jvs-brands__item img {
-	height: 36px;
-	width: auto;
-	max-width: 150px;
-	object-fit: contain;
-	display: block;
-	filter: grayscale(15%);
-	transition: filter 0.2s ease, transform 0.2s ease;
-}
-
-.jvs-home .jvs-brands__item img:hover {
-	filter: grayscale(0%);
-	transform: scale(1.03);
-}
+/* Brands section moved to jvs-layout.css for site-wide reuse. */
 
 /* ==========================================================================
    11. DẢI LIÊN HỆ NỀN ĐỎ
@@ -969,10 +937,6 @@ body.home [data-vertical-spacing] {
 	.jvs-home .jvs-projects__grid,
 	.jvs-home .jvs-news__grid {
 		grid-template-columns: 1fr;
-	}
-
-	.jvs-home .jvs-brands__list {
-		gap: 20px 32px;
 	}
 
 	.jvs-home .jvs-cta-banner__actions {
