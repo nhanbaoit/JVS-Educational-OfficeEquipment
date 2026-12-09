@@ -278,8 +278,8 @@ body.home [data-vertical-spacing] {
 	width: 34px;
 	height: 34px;
 	border-radius: 8px;
-	background-color: #FEF2F2;
-	color: var(--jvs-red, #D71920);
+	background-color: #fce8e9;
+	color: #a9141e;
 	flex-shrink: 0;
 }
 
@@ -293,7 +293,7 @@ body.home [data-vertical-spacing] {
 .jvs-home .jvs-commitment-item__desc {
 	margin: 0;
 	font-size: 12px;
-	color: var(--jvs-muted, #6B7280);
+	color: #475569;
 	line-height: 1.4;
 }
 
@@ -601,7 +601,7 @@ body.home [data-vertical-spacing] {
    7. NĂNG LỰC TRIỂN KHAI VÀ DỊCH VỤ (5 BƯỚC)
    ========================================================================== */
 .jvs-home .jvs-process {
-	background-color: var(--jvs-surface-alt, #F8FAFC);
+	background-color: #fff;
 	border-top: 1px solid var(--jvs-border, #E5E7EB);
 	border-bottom: 1px solid var(--jvs-border, #E5E7EB);
 }
@@ -1036,3 +1036,414 @@ body.home [data-vertical-spacing] {
 .jvs-home .jvs-cat-pill__thumb img {
 	object-fit: contain;
 }
+
+/* Use an ordered strip for the process and reserve Bento for projects. */
+.jvs-home .jvs-process-step__icon {
+	background: #b51620;
+	border-color: transparent;
+	color: #fff;
+	font-weight: 700;
+}
+
+.jvs-home .jvs-process-step__desc,
+.jvs-home .jvs-news-card__date {
+	color: #475569;
+	font-size: 13px;
+}
+
+@media (min-width: 1025px) {
+	.jvs-home .jvs-process__steps {
+		gap: 0;
+	}
+
+	.jvs-home .jvs-process-step + .jvs-process-step {
+		border-inline-start: 1px solid #cbd5e1;
+	}
+}
+
+.jvs-home .jvs-project-card__overlay {
+	align-items: flex-end;
+	background: none;
+}
+
+.jvs-home .jvs-project-card__title {
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: #172337;
+	font-size: 16px;
+}
+
+.jvs-home .jvs-news-card {
+	grid-template-columns: 104px minmax(0, 1fr);
+	border-color: #bfc8d5;
+}
+
+.jvs-home .jvs-news-card__title {
+	display: block;
+	overflow: visible;
+	font-size: 15px;
+}
+
+.jvs-home .jvs-project-card:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -5px;
+	box-shadow: 0 0 0 2px #90121a;
+}
+
+.jvs-home .jvs-news-card:is(:hover, :focus-visible) {
+	border-color: #90121a;
+}
+
+@media (min-width: 1025px) {
+
+	.jvs-home .jvs-projects__grid:has(> :nth-child(3)) {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	}
+
+	.jvs-home .jvs-projects__grid:has(> :nth-child(3)) > .jvs-project-card:first-child {
+		grid-row: span 2;
+	}
+
+	.jvs-home .jvs-projects__grid:has(> :nth-child(3)) > .jvs-project-card {
+		min-height: 160px;
+		aspect-ratio: auto;
+	}
+
+	.jvs-home .jvs-projects__grid:has(> :nth-child(3)) > .jvs-project-card img {
+		position: absolute;
+		inset: 0;
+	}
+
+}
+
+/* Compact homepage rhythm with more room for the product in the hero. */
+.jvs-home .jvs-section-head {
+	margin-bottom: 16px;
+}
+
+.jvs-home .jvs-section-title {
+	font-size: clamp(21px, 2.2vw, 28px);
+}
+
+.jvs-home .jvs-hero__desc,
+.jvs-home .jvs-product-card__desc {
+	color: #475569;
+}
+
+.jvs-home .jvs-hero__side-card {
+	background-color: #eef1f4;
+}
+
+.jvs-home .jvs-hero__side-title {
+	font-size: clamp(16px, 1.55vw, 20px);
+}
+
+.jvs-home .jvs-product-card__media {
+	aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 1025px) {
+	.jvs-home .jvs-section {
+		padding-block: 30px;
+	}
+
+	.jvs-home .jvs-hero__main {
+		grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+		padding-block: 24px;
+	}
+
+	.jvs-home .jvs-hero__media img {
+		max-height: 270px;
+	}
+
+	.jvs-home .jvs-hero__side-card {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+}
+
+/* Feature hero on the front-page template. */
+.jvs-home .jvs-hero--feature {
+	background: #f8f5f0;
+	padding-block: clamp(20px, 3vw, 40px);
+}
+
+.jvs-home .jvs-hero__feature-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-items: center;
+	gap: clamp(24px, 4vw, 52px);
+}
+
+.jvs-home .jvs-hero__feature-grid--text-only {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.jvs-home .jvs-hero--feature .jvs-hero__title {
+	font-size: clamp(27px, 3.1vw, 46px);
+	text-wrap: balance;
+}
+
+.jvs-home .jvs-hero--feature .jvs-hero__desc {
+	max-width: 54ch;
+	font-size: 15px;
+}
+
+.jvs-home .jvs-hero__feature-photo {
+	overflow: hidden;
+	border-radius: var(--jvs-radius, 12px);
+	aspect-ratio: 8 / 5;
+	background: #e9e4dc;
+}
+
+.jvs-home .jvs-hero__feature-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.jvs-home .jvs-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.jvs-home .jvs-hero__secondary {
+	color: #172337;
+	background: #fff;
+	border: 1px solid #d9dfe6;
+}
+
+.jvs-home .jvs-hero__secondary:is(:hover, :focus-visible) {
+	color: #90121a;
+	border-color: #90121a;
+}
+
+@media (max-width: 767px) {
+	.jvs-home .jvs-hero__feature-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.jvs-home .jvs-hero--feature .jvs-hero__actions .jvs-btn {
+		width: auto;
+		min-height: 44px;
+	}
+}
+
+
+/* Project titles lead the links and stay clear of the photographs. */
+.jvs-home .jvs-project-card {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	gap: 0;
+	aspect-ratio: auto;
+	overflow: visible;
+	background: #f5f4f1;
+	color: #172337;
+	transition: transform 180ms ease;
+}
+
+.jvs-home .jvs-project-card__title {
+	padding: 16px 18px;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font-size: 16px;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.jvs-home .jvs-project-card__photo {
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	border-radius: 0 0 12px 12px;
+	aspect-ratio: 16 / 9;
+}
+
+.jvs-home .jvs-projects__grid > .jvs-project-card .jvs-project-card__photo img {
+	position: static;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 180ms ease;
+}
+
+.jvs-home .jvs-project-card:is(:hover, :focus-visible) {
+	color: #90121a;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.jvs-home .jvs-project-card:focus-visible {
+	outline: 2px solid #90121a;
+	outline-offset: 3px;
+	box-shadow: none;
+}
+
+@media (min-width: 1025px) {
+	.jvs-home .jvs-projects__grid:has(> :nth-child(3)) > .jvs-project-card {
+		min-height: 0;
+	}
+
+	.jvs-home .jvs-projects__grid:has(> :nth-child(3)) > .jvs-project-card:not(:first-child) {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		grid-template-rows: 1fr;
+		align-items: center;
+	}
+
+	.jvs-home .jvs-project-card:first-child .jvs-project-card__title {
+		font-size: clamp(18px, 1.7vw, 24px);
+	}
+
+	.jvs-home .jvs-project-card:not(:first-child) .jvs-project-card__photo {
+		align-self: stretch;
+		border-radius: 0 12px 12px 0;
+		aspect-ratio: auto;
+		min-height: 120px;
+		position: relative;
+	}
+
+	.jvs-home .jvs-projects__grid > .jvs-project-card:not(:first-child) .jvs-project-card__photo img {
+		position: absolute;
+		inset: 0;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.jvs-home .jvs-project-card:hover {
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.jvs-home .jvs-project-card,
+	.jvs-home .jvs-project-card:hover img {
+		transform: none;
+		transition: none;
+	}
+}
+
+
+
+/* Catalog v2: warm opening, distinct solution band and compact product rows. */
+.jvs-home--catalog-v2 .jvs-hero--feature {
+	background: #f5f1eb;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__feature-photo {
+	border-radius: 6px;
+}
+
+.jvs-home--catalog-v2 .jvs-hero--feature .jvs-hero__title {
+	max-width: 18ch;
+}
+
+.jvs-home--catalog-v2 .jvs-section[aria-labelledby="jvs-solutions-heading"] {
+	background: #f5f1eb;
+}
+
+.jvs-home--catalog-v2 .jvs-section-head {
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #d8dce2;
+}
+
+.jvs-home--catalog-v2 :is(.jvs-solution-card__desc, .jvs-product-card__desc) {
+	color: #334155;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card {
+	padding: 0 0 12px;
+	border-radius: 6px;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card > :not(.jvs-product-card__media) {
+	margin-inline: clamp(10px, 1.25vw, 16px);
+}
+
+.jvs-home--catalog-v2 .jvs-product-card__media {
+	border-radius: 6px;
+	background-color: #f3f2ef;
+}
+
+.jvs-home--catalog-v2 .jvs-cat-pill {
+	border-radius: 6px;
+	background-color: #f8f8f7;
+}
+
+.jvs-home--catalog-v2 .jvs-cta-banner {
+	background: #a91520;
+}
+
+/* Align the content rows of featured cards even when product names wrap. */
+.jvs-home--catalog-v2 .jvs-product-card {
+	border-color: #dfe4ea;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card__meta {
+	align-items: start;
+	min-height: calc(3em + 9px);
+	text-align: left;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card__price {
+	display: grid;
+	justify-items: start;
+	min-width: 0;
+	line-height: 1.35;
+	text-align: left;
+	font-variant-numeric: tabular-nums;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card__price del {
+	display: block;
+	grid-row: 2;
+	color: #475569;
+	font-size: 0.85em;
+	opacity: 1;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card__price ins {
+	display: block;
+	grid-row: 1;
+}
+
+@supports (grid-template-rows: subgrid) {
+	.jvs-home--catalog-v2 .jvs-product-card {
+		display: grid;
+		grid-row: span 6;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
+
+	.jvs-home--catalog-v2 .jvs-product-card__media { grid-row: 1; }
+	.jvs-home--catalog-v2 .jvs-product-card__brand { grid-row: 2; }
+	.jvs-home--catalog-v2 .jvs-product-card__title { grid-row: 3; }
+	.jvs-home--catalog-v2 .jvs-product-card__desc { grid-row: 4; }
+
+	.jvs-home--catalog-v2 .jvs-product-card__meta {
+		grid-row: 5;
+		margin-top: 0;
+	}
+
+	.jvs-home--catalog-v2 .jvs-product-card__btn { grid-row: 6; }
+}
+
+
+/* Blocksy centers its sale-price wrapper; align it with the product copy. */
+.jvs-home--catalog-v2 .jvs-product-card__price .sale-price {
+	display: grid;
+	justify-content: start;
+	justify-items: start;
+	align-items: start;
+	gap: 2px;
+	margin-inline: 0;
+	text-align: left;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card__price :is(ins, del) {
+	margin-inline: 0;
+}
+
