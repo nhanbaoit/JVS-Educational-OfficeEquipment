@@ -537,3 +537,61 @@ body.jvs-site-body {
 #main .jvs-product-card:is(:hover, :focus-within) {
 	box-shadow: 0 3px 12px rgb(17 24 39 / 12%);
 }
+
+
+/* Managed footer links and contact details. */
+.jvs-footer--managed {
+	background-color: #f5f4f1;
+	padding-block: 36px 22px;
+}
+
+.jvs-footer--managed .jvs-footer__grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+	gap: clamp(18px, 4vw, 48px);
+	margin-bottom: 24px;
+}
+
+.jvs-footer--managed :is(.jvs-footer__desc, .jvs-footer__list, .jvs-footer__list a, .jvs-footer__bottom) {
+	color: #334155;
+	overflow-wrap: anywhere;
+}
+
+.jvs-footer--managed .jvs-footer__list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.jvs-footer--managed .jvs-footer__list a:hover {
+	color: #90121a;
+	text-decoration: underline;
+}
+
+.jvs-footer__quote {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-top: 12px;
+	padding: 6px 12px;
+	border: 1px solid #b51620;
+	border-radius: 6px;
+	color: #90121a;
+	font-weight: 600;
+}
+
+.jvs-footer__quote:is(:hover, :focus-visible) {
+	background: #90121a;
+	color: #fff;
+}
+
+.jvs-footer--managed .jvs-footer__channels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+}
+
+@media (max-width: 680px) {
+	.jvs-footer--managed .jvs-footer__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
