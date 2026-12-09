@@ -35,10 +35,28 @@ function jvs_blocksy_child_enqueue_styles()
 add_action('wp_enqueue_scripts', 'jvs_blocksy_child_enqueue_styles', 20);
 
 /**
+ * About page (/gioi-thieu/): load its scoped stylesheet (.jvs-about) only on that page.
+ */
+function jvs_blocksy_child_enqueue_about_styles()
+{
+	if (!is_page('gioi-thieu')) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'jvs-about-style',
+		get_stylesheet_directory_uri() . '/assets/css/jvs-about.css',
+		array('blocksy-child-style'),
+		filemtime(get_stylesheet_directory() . '/assets/css/jvs-about.css')
+	);
+}
+add_action('wp_enqueue_scripts', 'jvs_blocksy_child_enqueue_about_styles', 25);
+
+/**
  * Disable Blocksy default page hero/title on the front page so our Bento H1 is the sole H1.
  */
 add_filter('blocksy:hero:enabled', function ($enabled) {
-	if (is_front_page()) {
+	if (is_front_page() || is_page('gioi-thieu')) {
 		return false;
 	}
 	return $enabled;

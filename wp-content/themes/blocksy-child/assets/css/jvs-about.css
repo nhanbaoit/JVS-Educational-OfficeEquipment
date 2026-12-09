@@ -1,0 +1,564 @@
+/*
+ * JVS — Trang Giới thiệu (/gioi-thieu/)
+ * CSS thuần (Grid, Flexbox, media queries). Toàn bộ quy tắc được giới hạn trong .jvs-about
+ * để không ảnh hưởng trang chủ và các trang khác. Nội dung chỉnh sửa trực tiếp bằng Gutenberg.
+ */
+
+.jvs-about {
+	--jvs-about-red: var(--jvs-red, #C8102E);
+	--jvs-about-red-hover: var(--jvs-red-hover, #A50D26);
+	--jvs-about-ink: var(--jvs-ink, #111827);
+	--jvs-about-muted: #4B5563;
+	--jvs-about-border: var(--jvs-border, #E5E7EB);
+	--jvs-about-border-strong: #D1D5DB;
+	--jvs-about-cream: var(--jvs-cream, #FAF7F2);
+	--jvs-about-low: #F8F9FB;
+	font-family: var(--jvs-font, 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+	color: var(--jvs-about-ink);
+	font-size: 14px;
+	line-height: 1.55;
+	background-color: #FFFFFF;
+}
+
+.jvs-about *,
+.jvs-about *::before,
+.jvs-about *::after {
+	box-sizing: border-box;
+}
+
+.jvs-about h1,
+.jvs-about h2,
+.jvs-about h3,
+.jvs-about p,
+.jvs-about figure {
+	margin: 0;
+}
+
+.jvs-about img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.jvs-about a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ---------- Khung bố cục (Sections & Container) ---------- */
+.jvs-about__section {
+	padding: 48px 0;
+	background-color: #FFFFFF;
+}
+
+.jvs-about__inner {
+	width: 100%;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.jvs-about__section--head {
+	background-color: var(--jvs-about-low);
+	border-bottom: 1px solid var(--jvs-about-border);
+	padding: 24px 0 48px;
+}
+
+.jvs-about__section--low {
+	background-color: var(--jvs-about-low);
+	border-top: 1px solid var(--jvs-about-border);
+	border-bottom: 1px solid var(--jvs-about-border);
+}
+
+.jvs-about__section--cta {
+	background-color: var(--jvs-about-red);
+	color: #FFFFFF;
+	padding: 36px 0;
+}
+
+/* ---------- Kiểu chữ (Typography) ---------- */
+.jvs-about h1,
+.jvs-about h2,
+.jvs-about h3 {
+	font-family: var(--jvs-font, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
+	color: var(--jvs-about-ink);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.jvs-about h1 {
+	font-size: 36px;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+.jvs-about h2 {
+	font-size: 26px;
+	line-height: 1.3;
+}
+
+.jvs-about h3 {
+	font-size: 18px;
+	line-height: 1.4;
+	font-weight: 600;
+}
+
+.jvs-about h2.jvs-about__heading {
+	margin-bottom: 20px;
+}
+
+.jvs-about__lead {
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--jvs-about-muted);
+}
+
+.jvs-about__text {
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--jvs-about-muted);
+}
+
+.jvs-about__small {
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--jvs-about-muted);
+}
+
+/* ---------- Breadcrumb ---------- */
+.jvs-about__breadcrumb {
+	display: block;
+	margin-bottom: 12px;
+	font-size: 13px;
+	color: var(--jvs-about-muted);
+}
+
+.jvs-about__breadcrumb a {
+	color: var(--jvs-about-muted);
+	transition: color 0.15s ease;
+}
+
+.jvs-about__breadcrumb a:hover {
+	color: var(--jvs-about-red);
+}
+
+.jvs-about__breadcrumb strong {
+	color: var(--jvs-about-ink);
+	font-weight: 600;
+}
+
+/* ---------- Hero hai cột ---------- */
+.jvs-about__hero {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.jvs-about__hero-copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.jvs-about__hero-media {
+	aspect-ratio: 16 / 9;
+	background-color: #FFFFFF;
+	border: 1px solid var(--jvs-about-border);
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.jvs-about__hero-media figure,
+.jvs-about__hero-media .wp-block-image {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.jvs-about__hero-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 45%;
+}
+
+/* ---------- Nút bấm & Liên kết ---------- */
+.jvs-about .wp-block-buttons {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.jvs-about .wp-block-button {
+	margin: 0;
+}
+
+.jvs-about .wp-block-button.jvs-about__btn .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 10px 20px;
+	border-radius: 8px;
+	background-color: var(--jvs-about-red);
+	background-image: none;
+	border: 1px solid var(--jvs-about-red);
+	color: #FFFFFF;
+	font-family: var(--jvs-font, 'Be Vietnam Pro', sans-serif);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	box-shadow: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.jvs-about .wp-block-button.jvs-about__btn .wp-block-button__link:hover {
+	background-color: var(--jvs-about-red-hover);
+	border-color: var(--jvs-about-red-hover);
+	color: #FFFFFF;
+}
+
+.jvs-about .wp-block-button.jvs-about__btn.jvs-about__btn--light .wp-block-button__link {
+	background-color: #FFFFFF;
+	border-color: #FFFFFF;
+	color: var(--jvs-about-red);
+}
+
+.jvs-about .wp-block-button.jvs-about__btn.jvs-about__btn--light .wp-block-button__link:hover {
+	background-color: #FFF1F2;
+	border-color: #FFF1F2;
+	color: var(--jvs-about-red-hover);
+}
+
+.jvs-about__link a,
+a.jvs-about__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--jvs-about-red);
+}
+
+.jvs-about__link a:hover,
+a.jvs-about__more:hover {
+	color: var(--jvs-about-red-hover);
+	text-decoration: underline;
+}
+
+/* ---------- Năng lực cốt lõi (Bento 1 lớn + 2 nhỏ) ---------- */
+.jvs-about__bento {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 20px;
+	align-items: stretch;
+}
+
+.jvs-about__bento-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.jvs-about__bento-stack > .jvs-about__card {
+	flex: 1 1 auto;
+}
+
+.jvs-about__card {
+	background-color: var(--jvs-about-low);
+	border: 1px solid var(--jvs-about-border);
+	border-radius: 12px;
+	overflow: hidden;
+	padding: 20px;
+}
+
+.jvs-about__card--large {
+	background-color: var(--jvs-about-cream);
+	padding: 28px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+	align-items: center;
+}
+
+.jvs-about__card--horiz {
+	display: grid;
+	grid-template-columns: 5fr 7fr;
+	gap: 14px;
+	align-items: center;
+}
+
+.jvs-about__card-copy {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 10px;
+}
+
+.jvs-about__card--large .jvs-about__card-copy {
+	gap: 12px;
+}
+
+.jvs-about__card--large .jvs-about__card-copy h3 {
+	font-size: 24px;
+	line-height: 1.3;
+	font-weight: 700;
+}
+
+.jvs-about__card-media {
+	aspect-ratio: 4 / 3;
+	border-radius: 8px;
+	overflow: hidden;
+	background-color: #FFFFFF;
+	border: 1px solid var(--jvs-about-border);
+}
+
+.jvs-about__card-media figure,
+.jvs-about__card-media .wp-block-image {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.jvs-about__card-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.jvs-about__card-media--contain img {
+	object-fit: contain;
+	padding: 10px;
+}
+
+/* ---------- Thương hiệu & Chứng nhận phân phối (7 thương hiệu) ---------- */
+.jvs-about__brands {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 16px;
+	margin-bottom: 44px;
+}
+
+.jvs-about__brand {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 88px;
+	padding: 14px 16px;
+	background-color: #FFFFFF;
+	border: 1px solid var(--jvs-about-border);
+	border-radius: 12px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jvs-about__brand:hover {
+	border-color: var(--jvs-about-border-strong);
+	box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
+}
+
+.jvs-about__brand figure,
+.jvs-about__brand .wp-block-image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+}
+
+.jvs-about__brand img {
+	height: 44px;
+	width: auto;
+	max-width: 100%;
+	object-fit: contain;
+}
+
+/* ---------- Công trình tham chiếu (Tối đa 3 công trình thật) ---------- */
+.jvs-about__section-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.jvs-about__projects {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.jvs-about__project-card {
+	display: flex;
+	flex-direction: column;
+	background-color: #FFFFFF;
+	border: 1px solid var(--jvs-about-border);
+	border-radius: 12px;
+	overflow: hidden;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.jvs-about__project-card:hover {
+	border-color: var(--jvs-about-border-strong);
+	box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+	transform: translateY(-2px);
+}
+
+.jvs-about__project-media {
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background-color: var(--jvs-about-low);
+}
+
+.jvs-about__project-media figure,
+.jvs-about__project-media .wp-block-image,
+.jvs-about__project-media a {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.jvs-about__project-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.jvs-about__project-body {
+	padding: 18px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1;
+}
+
+.jvs-about__project-body h3 {
+	font-size: 16px;
+	line-height: 1.45;
+	font-weight: 600;
+}
+
+.jvs-about__project-body h3 a {
+	color: var(--jvs-about-ink);
+	transition: color 0.15s ease;
+}
+
+.jvs-about__project-body h3 a:hover {
+	color: var(--jvs-about-red);
+}
+
+/* ---------- Dải liên hệ cuối nội dung ---------- */
+.jvs-about__cta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.jvs-about__cta-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.jvs-about__cta h2 {
+	color: #FFFFFF;
+}
+
+.jvs-about__cta p {
+	color: #FFF1F2;
+	font-size: 14px;
+}
+
+/* ---------- Tablet (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+	.jvs-about__bento {
+		grid-template-columns: 1fr;
+	}
+
+	.jvs-about__brands {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.jvs-about__projects {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ---------- Tablet dọc & Mobile (<= 768px) ---------- */
+@media (max-width: 768px) {
+	.jvs-about__inner {
+		padding: 0 16px;
+	}
+
+	.jvs-about__section {
+		padding: 28px 0;
+	}
+
+	.jvs-about__section--head {
+		padding: 16px 0 28px;
+	}
+
+	.jvs-about h1 {
+		font-size: 26px;
+	}
+
+	.jvs-about h2 {
+		font-size: 20px;
+	}
+
+	.jvs-about__hero,
+	.jvs-about__bento,
+	.jvs-about__card--large,
+	.jvs-about__projects {
+		grid-template-columns: 1fr;
+	}
+
+	.jvs-about__hero {
+		gap: 20px;
+	}
+
+	.jvs-about__card--large {
+		padding: 20px;
+	}
+
+	.jvs-about__brands {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+		margin-bottom: 32px;
+	}
+
+	.jvs-about__cta {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.jvs-about__cta .wp-block-buttons {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.jvs-about__cta .wp-block-button,
+	.jvs-about__cta .wp-block-button.jvs-about__btn .wp-block-button__link {
+		width: 100%;
+	}
+}
+
+/* ---------- Mobile nhỏ (<= 480px / 390px) ---------- */
+@media (max-width: 480px) {
+	.jvs-about__card--horiz {
+		grid-template-columns: 1fr;
+	}
+
+	.jvs-about__brands {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
