@@ -101,12 +101,37 @@ function jvs_shortcode_home_products()
 		return '';
 	}
 
-	$products = wc_get_products(array(
-		'limit'   => 4,
-		'status'  => 'publish',
-		'orderby' => 'date',
-		'order'   => 'DESC',
-	));
+	$products = array();
+	$placeholder = wc_placeholder_img_src('woocommerce_thumbnail');
+	$page = 1;
+
+	do {
+		$batch = wc_get_products(array(
+			'limit'      => 24,
+			'page'       => $page,
+			'status'     => 'publish',
+			'visibility' => 'visible',
+			'orderby'    => 'date',
+			'order'      => 'DESC',
+		));
+
+		foreach ($batch as $product) {
+			if (!$product->is_visible()) {
+				continue;
+			}
+
+			$image_url = jvs_catalog_get_product_image_url($product);
+			if (!$image_url || $image_url === $placeholder) {
+				continue;
+			}
+
+			$products[$product->get_id()] = array($product, $image_url);
+			if (count($products) === 4) {
+				break 2;
+			}
+		}
+		++$page;
+	} while (count($batch) === 24);
 
 	if (empty($products)) {
 		return '';
@@ -122,23 +147,10 @@ function jvs_shortcode_home_products()
 			</div>
 
 			<div class="jvs-products__grid">
-				<?php foreach ($products as $product) :
+				<?php foreach ($products as list($product, $image_url)) :
 					$product_id   = $product->get_id();
 					$product_url  = $product->get_permalink();
 					$product_name = $product->get_name();
-					$image_id     = $product->get_image_id();
-					$image_url    = $image_id ? wp_get_attachment_image_url($image_id, 'medium_large') : '';
-
-					// Exact model image match from verified JVS uploads when product thumbnail is not set.
-					if (!$image_url) {
-						$name_lower = mb_strtolower($product_name);
-						if (strpos($name_lower, 'ricoh im 8000') !== false) {
-							$image_url = jvs_upload_url('IM-8000.png');
-						} elseif (strpos($name_lower, 'ricoh a6510') !== false) {
-							$image_url = jvs_upload_url('Ricoh-A6510.jpg');
-						}
-					}
-
 					$cat_terms = wp_get_post_terms($product_id, 'product_cat', array('fields' => 'names'));
 					$eyebrow   = (!is_wp_error($cat_terms) && !empty($cat_terms)) ? $cat_terms[0] : 'Thiết bị JVS';
 
@@ -176,7 +188,7 @@ function jvs_shortcode_home_products()
 							</span>
 						</div>
 
-						<a class="jvs-product-card__btn" href="<?php echo esc_url($product_url); ?>">Xem chi tiết</a>
+						<a class="jvs-product-card__btn" href="<?php echo esc_url($product_url); ?>">Xem chi tiết &rarr;</a>
 					</article>
 				<?php endforeach; ?>
 			</div>

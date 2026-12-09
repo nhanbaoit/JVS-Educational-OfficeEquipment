@@ -9,7 +9,7 @@
 	--jvs-cream: #FBF7F2;
 	--jvs-cream-border: #EFE8DE;
 	--jvs-surface: #F5F6F8;
-	--jvs-nav-bg: #F3F4F6;
+	--jvs-nav-bg: #b51620;
 	--jvs-heading: #111827;
 	--jvs-text: #1F2937;
 	--jvs-muted: #6B7280;
@@ -491,4 +491,49 @@ body.jvs-site-body {
 		height: 72px;
 		padding: 12px;
 	}
+}
+
+/* Shared interaction states for JVS navigation and content. */
+.jvs-header .jvs-nav__link {
+	color: #fff;
+}
+
+.jvs-header .jvs-nav__link[aria-current="page"] {
+	font-weight: 600;
+	border-bottom-color: #fff;
+}
+
+.jvs-header .jvs-nav__link:is(:hover, :focus-visible) {
+	color: #fff;
+	background-color: #90121a;
+}
+
+.jvs-header .jvs-nav__link:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -4px;
+}
+
+.jvs-header .jvs-header__search-btn svg {
+	width: 20px;
+	height: 20px;
+	flex: none;
+}
+
+.jvs-header form[role="search"]:focus-within {
+	outline: 2px solid #90121a;
+	outline-offset: 2px;
+}
+
+#main :is(a[href], button, input, select, textarea, summary):focus-visible {
+	outline: 2px solid #90121a;
+	outline-offset: 2px;
+}
+
+#main :is(.jvs-btn, .jvs-product-card__btn, .jvs-link-more):is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+#main .jvs-product-card:is(:hover, :focus-within) {
+	box-shadow: 0 3px 12px rgb(17 24 39 / 12%);
 }
