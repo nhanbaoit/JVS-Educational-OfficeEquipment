@@ -137,9 +137,19 @@ add_filter('wp_kses_allowed_html', function ($tags, $context) {
 }, 10, 2);
 
 require_once get_stylesheet_directory() . '/inc/jvs-home-settings.php';
+require_once get_stylesheet_directory() . '/inc/jvs-contact-form.php';
 require_once get_stylesheet_directory() . '/inc/jvs-shortcodes.php';
 require_once get_stylesheet_directory() . '/inc/jvs-catalog.php';
 require_once get_stylesheet_directory() . '/inc/jvs-pdp.php';
 if (file_exists(get_stylesheet_directory() . '/inc/jvs-patterns.php')) {
 	require_once get_stylesheet_directory() . '/inc/jvs-patterns.php';
 }
+
+add_action('wp_enqueue_scripts', function () {
+	if (is_page('lien-he')) {
+		$file = '/assets/css/jvs-contact.css';
+		wp_enqueue_style('jvs-contact-style', get_stylesheet_directory_uri() . $file, array('jvs-layout-style'), filemtime(get_stylesheet_directory() . $file));
+		$script = '/assets/js/jvs-contact.js';
+		wp_enqueue_script('jvs-contact', get_stylesheet_directory_uri() . $script, array('jquery'), filemtime(get_stylesheet_directory() . $script), true);
+	}
+}, 25);
