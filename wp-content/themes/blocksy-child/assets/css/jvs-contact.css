@@ -1,0 +1,249 @@
+.jvs-contact {
+	color: #172337;
+}
+
+.jvs-contact__intro {
+	background: #f7f6f3;
+	border-bottom: 1px solid #dfe3ea;
+	padding-block: clamp(24px, 5vw, 56px);
+}
+
+.jvs-contact__breadcrumb {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+	font-size: 14px;
+}
+
+.jvs-contact h1 {
+	font-size: clamp(28px, 4vw, 48px);
+	line-height: 1.16;
+	margin: 0 0 12px;
+}
+
+.jvs-contact :is(p, dt) {
+	color: #334155;
+}
+
+.jvs-contact p:last-child {
+	margin-bottom: 0;
+}
+
+.jvs-contact a {
+	color: #90121a;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.jvs-contact__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: clamp(16px, 3vw, 32px);
+	align-items: start;
+	padding-block: clamp(24px, 5vw, 64px);
+}
+
+.jvs-contact__grid > :only-child {
+	grid-column: 1 / -1;
+}
+
+.jvs-contact__sidebar {
+	display: grid;
+	gap: 16px;
+}
+
+.jvs-contact__panel {
+	min-width: 0;
+	border: 1px solid #d8dee7;
+	border-radius: 12px;
+	padding: clamp(16px, 3vw, 32px);
+}
+
+.jvs-contact__panel h2 {
+	font-size: clamp(20px, 2.4vw, 28px);
+	line-height: 1.25;
+	margin: 0 0 20px;
+}
+
+.jvs-contact__details {
+	background: #f8f5ef;
+	padding: clamp(20px, 2.5vw, 32px);
+}
+
+.jvs-contact__details h2 {
+	font-size: 21px;
+	color: #172337;
+}
+
+.jvs-contact__sidebar dl {
+	margin: 0;
+}
+
+.jvs-contact__details dl {
+	display: grid;
+	gap: 16px;
+}
+
+.jvs-contact__detail {
+	position: relative;
+	padding-inline-start: 36px;
+	font-size: 15px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.jvs-contact__detail--text {
+	padding-inline-start: 0;
+}
+
+.jvs-contact__detail svg {
+	position: absolute;
+	inset-block-start: 1px;
+	inset-inline-start: 0;
+	width: 22px;
+	height: 22px;
+	color: var(--jvs-red, #c8102e);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.jvs-contact__detail dt {
+	margin: 0;
+	font-weight: 400;
+}
+
+.jvs-contact__detail dd {
+	margin: 2px 0 0;
+	font-weight: 600;
+}
+
+.jvs-contact__detail a {
+	color: inherit;
+}
+
+.jvs-contact__detail--hotline a {
+	color: #b21025;
+	font-size: 21px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.jvs-contact__guide {
+	background: #f5f6f8;
+	padding: clamp(18px, 2vw, 24px);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.jvs-contact__guide h2 {
+	margin-bottom: 12px;
+	color: #172337;
+	font-size: 16px;
+}
+
+.jvs-contact__guide dt {
+	font-weight: 600;
+}
+
+.jvs-contact__guide dd {
+	margin: 2px 0 12px;
+	overflow-wrap: anywhere;
+}
+
+.jvs-contact__guide dd:last-child {
+	margin-bottom: 0;
+}
+
+.jvs-contact__form-note {
+	margin: -12px 0 16px;
+	font-size: 14px;
+}
+
+.jvs-contact__form-note span {
+	color: #90121a;
+}
+
+#jvs-contact-form:has(.jvs-contact__confirmation) .jvs-contact__form-note {
+	display: none;
+}
+
+.jvs-contact .jvs-contact__confirmation {
+	color: #15523a;
+	font-weight: 600;
+}
+
+.jvs-contact__success {
+	box-sizing: border-box;
+	width: min(440px, calc(100% - 32px));
+	margin: auto;
+	padding: clamp(24px, 5vw, 32px);
+	border: 1px solid #d8dee7;
+	border-radius: 16px;
+	background: #fff;
+	color: #172337;
+	box-shadow: 0 20px 60px rgb(23 35 55 / 20%);
+}
+
+.jvs-contact__success::backdrop {
+	background: rgb(23 35 55 / 55%);
+}
+
+.jvs-contact__success-icon {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 16px;
+	border-radius: 50%;
+	background: #e8f7ef;
+	color: #15523a;
+	font-size: 23px;
+	font-weight: 700;
+}
+
+.jvs-contact__success h2 {
+	margin: 0 0 8px;
+	font-size: clamp(20px, 5vw, 24px);
+}
+
+.jvs-contact__success p {
+	margin: 0 0 20px;
+}
+
+.jvs-contact__success button {
+	min-height: 44px;
+	padding-inline: 20px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--jvs-red, #c8102e);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.jvs-contact__success button:hover {
+	background: #90121a;
+}
+
+.jvs-contact :is(a, input, select, textarea, button):focus-visible {
+	outline: 2px solid #90121a;
+	outline-offset: 3px;
+}
+
+.jvs-contact .wpforms-container {
+	margin: 0;
+}
+
+.jvs-contact .wpforms-container :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+	max-width: 100%;
+}
+
+@media (max-width: 767px) {
+	.jvs-contact__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

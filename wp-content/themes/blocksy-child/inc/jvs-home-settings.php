@@ -121,6 +121,15 @@ function jvs_get_home_defaults()
 			'copyright' => 'JVS. Thiết bị giáo dục & văn phòng.',
 		),
 
+		'contact_guide' => array(
+			'heading' => 'Thông tin cần chuẩn bị',
+			'items' => array(
+				array('title' => 'Báo giá thiết bị', 'description' => 'Tên hoặc model thiết bị và số lượng dự kiến.'),
+				array('title' => 'Tư vấn dự án', 'description' => 'Loại phòng hoặc công trình, quy mô và thời gian dự kiến.'),
+				array('title' => 'Hỗ trợ kỹ thuật', 'description' => 'Model thiết bị và tình trạng đang gặp.'),
+			),
+		),
+
 		'cta' => array(
 			'title'    => 'Bạn cần tư vấn thiết bị hoặc giải pháp phù hợp?',
 			'desc'     => 'Đội ngũ kỹ thuật JVS sẵn sàng khảo sát và báo giá chi tiết cho dự án của bạn.',
@@ -364,6 +373,33 @@ function jvs_render_home_settings_page()
 
 		}
 
+		if (isset($post['jvs_contact_form_id'])) {
+			$form_id = absint($post['jvs_contact_form_id']);
+			$form = $form_id ? get_post($form_id) : null;
+			update_option('jvs_contact_form_id', $form && $form->post_type === 'wpforms' && $form->post_status === 'publish' ? $form_id : 0);
+			update_option('jvs_contact_hours', sanitize_text_field($post['jvs_contact_hours'] ?? ''));
+		}
+
+		if (isset($post['contact_guide']) && is_array($post['contact_guide'])) {
+			$guide = $post['contact_guide'];
+			$defaults = jvs_get_home_defaults()['contact_guide'];
+			$current_guide = $current['contact_guide'];
+			$heading = sanitize_text_field($guide['heading'] ?? $current_guide['heading']);
+			$items = array();
+			foreach ($defaults['items'] as $i => $item) {
+				$title = sanitize_text_field($guide['items'][$i]['title'] ?? $current_guide['items'][$i]['title']);
+				$description = sanitize_text_field($guide['items'][$i]['description'] ?? $current_guide['items'][$i]['description']);
+				$items[] = array(
+					'title' => $title !== '' ? $title : $item['title'],
+					'description' => $description !== '' ? $description : $item['description'],
+				);
+			}
+			$current['contact_guide'] = array(
+				'heading' => $heading !== '' ? $heading : $defaults['heading'],
+				'items' => $items,
+			);
+		}
+
 		update_option('jvs_home_settings', $current);
 		$saved_notice = true;
 	}
@@ -561,6 +597,44 @@ function jvs_render_home_settings_page()
 						<th scope="row"><label for="jvs_address">Địa chỉ</label></th>
 						<td><input id="jvs_address" type="text" class="large-text" name="jvs_address" value="<?php echo esc_attr(get_option('jvs_address', '')); ?>"></td>
 					</tr>
+					<tr>
+						<th scope="row"><label for="jvs_contact_hours">Giờ làm việc</label></th>
+						<td><input id="jvs_contact_hours" name="jvs_contact_hours" type="text" class="large-text" value="<?php echo esc_attr(get_option('jvs_contact_hours', '')); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="jvs_contact_form_id">Biểu mẫu trang Liên hệ</label></th>
+						<td>
+							<select id="jvs_contact_form_id" name="jvs_contact_form_id">
+								<option value="0">Dùng biểu mẫu gắn sẵn trong trang, nếu có</option>
+								<?php foreach (get_posts(array('post_type' => 'wpforms', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC')) as $form) : ?>
+									<option value="<?php echo esc_attr($form->ID); ?>" <?php selected(get_option('jvs_contact_form_id', 0), $form->ID); ?>>
+										<?php echo esc_html(get_the_title($form)); ?>
+									</option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><a href="<?php echo esc_url(admin_url('admin.php?page=wpforms-overview')); ?>">Quản lý trường, thông báo và địa chỉ nhận trong WPForms</a></p>
+						</td>
+					</tr>
+				</table>
+
+				<?php $guide = $data['contact_guide']; ?>
+				<h2>Thông tin cần chuẩn bị</h2>
+				<p class="description">Nội dung hiển thị cạnh biểu mẫu trên trang Liên hệ. Xóa nội dung một ô để dùng lại nội dung mặc định của ô đó.</p>
+				<table class="form-table">
+					<tr>
+						<th scope="row"><label for="jvs-contact-guide-heading">Tiêu đề khối</label></th>
+						<td><input type="text" class="large-text" id="jvs-contact-guide-heading" name="contact_guide[heading]" value="<?php echo esc_attr($guide['heading']); ?>"></td>
+					</tr>
+					<?php foreach ($guide['items'] as $i => $item) : ?>
+						<tr>
+							<th scope="row"><label for="jvs-contact-guide-title-<?php echo (int) $i; ?>">Tiêu đề mục <?php echo (int) ($i + 1); ?></label></th>
+							<td><input type="text" class="large-text" id="jvs-contact-guide-title-<?php echo (int) $i; ?>" name="contact_guide[items][<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr($item['title']); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="jvs-contact-guide-description-<?php echo (int) $i; ?>">Mô tả mục <?php echo (int) ($i + 1); ?></label></th>
+							<td><textarea class="large-text" rows="2" id="jvs-contact-guide-description-<?php echo (int) $i; ?>" name="contact_guide[items][<?php echo (int) $i; ?>][description]"><?php echo esc_textarea($item['description']); ?></textarea></td>
+						</tr>
+					<?php endforeach; ?>
 				</table>
 			<?php endif; ?>
 
