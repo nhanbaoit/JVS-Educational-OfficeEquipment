@@ -106,7 +106,7 @@ add_action('wp_enqueue_scripts', 'jvs_blocksy_child_enqueue_pdp_styles', 25);
  * Disable Blocksy default page hero/title on custom-headed JVS pages so our H1 is the sole H1.
  */
 add_filter('blocksy:hero:enabled', function ($enabled) {
-	if (is_front_page() || is_page(array('gioi-thieu', 'giai-phap', 'du-an')) || (function_exists('jvs_is_catalog_page') && jvs_is_catalog_page()) || (function_exists('is_product') && is_product())) {
+	if (is_front_page() || is_page(array('gioi-thieu', 'giai-phap', 'du-an', 'dich-vu')) || (is_home() && !is_front_page()) || (function_exists('jvs_is_catalog_page') && jvs_is_catalog_page()) || (function_exists('is_product') && is_product())) {
 		return false;
 	}
 	return $enabled;
@@ -152,7 +152,7 @@ add_action('wp_enqueue_scripts', function () {
 		$script = '/assets/js/jvs-contact.js';
 		wp_enqueue_script('jvs-contact', get_stylesheet_directory_uri() . $script, array('jquery'), filemtime(get_stylesheet_directory() . $script), true);
 	}
-	if (is_page(array('giai-phap', 'du-an'))) {
+	if (is_page(array('giai-phap', 'du-an', 'dich-vu')) || (is_home() && !is_front_page())) {
 		$file = '/assets/css/jvs-inner-pages.css';
 		wp_enqueue_style('jvs-inner-pages-style', get_stylesheet_directory_uri() . $file, array('jvs-layout-style'), filemtime(get_stylesheet_directory() . $file));
 	}
