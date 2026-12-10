@@ -12,69 +12,12 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$jvs_settings    = function_exists('jvs_get_home_settings') ? jvs_get_home_settings() : array();
-$jvs_uploads_url = content_url('/uploads/2026/12');
 $jvs_contact_url = home_url('/lien-he/');
 $jvs_projects_url = home_url('/du-an/');
 
-$jvs_sol_items = $jvs_settings['solutions']['items'] ?? array();
+$jvs_solutions = jvs_content_cards('solutions');
 
-$jvs_solutions = array(
-	array(
-		'title' => $jvs_sol_items[0]['title'] ?? 'Giáo dục',
-		'desc'  => 'Trang bị màn hình tương tác, máy chiếu laser và phòng Lab STEM cho trường phổ thông và đại học. Hỗ trợ dạy học trực quan và quản lý lớp học đồng bộ.',
-		'image' => !empty($jvs_sol_items[0]['image']) ? $jvs_sol_items[0]['image'] : $jvs_uploads_url . '/jvs-du-an-tieu-hoc-hoang-van-thu.jpg',
-		'alt'   => 'Giải pháp Giáo dục',
-		'url'   => add_query_arg('giai-phap', 'giao-duc', $jvs_contact_url),
-	),
-	array(
-		'title' => $jvs_sol_items[1]['title'] ?? 'Phòng họp',
-		'desc'  => 'Tích hợp màn hình hiển thị lớn, hệ thống họp trực tuyến và trình chiếu không dây. Đáp ứng phòng họp điều hành và hội trường đa điểm cầu.',
-		'image' => !empty($jvs_sol_items[1]['image']) ? $jvs_sol_items[1]['image'] : $jvs_uploads_url . '/ricoh-im-series-van-phong-so.webp',
-		'alt'   => 'Giải pháp Phòng họp',
-		'url'   => add_query_arg('giai-phap', 'phong-hop', $jvs_contact_url),
-	),
-	array(
-		'title' => $jvs_sol_items[2]['title'] ?? 'Số hóa tài liệu',
-		'desc'  => 'Máy scan tốc độ cao kết hợp phần mềm nhận dạng văn bản và lưu trữ tập trung.',
-		'image' => !empty($jvs_sol_items[2]['image']) ? $jvs_sol_items[2]['image'] : $jvs_uploads_url . '/ricoh-so-hoa-ho-so-hanh-chinh.webp',
-		'alt'   => 'Số hóa tài liệu',
-		'url'   => add_query_arg('giai-phap', 'so-hoa-tai-lieu', $jvs_contact_url),
-	),
-	array(
-		'title' => $jvs_sol_items[3]['title'] ?? 'Camera giám sát',
-		'desc'  => 'Hệ thống camera an ninh và kiểm soát ra vào cho khuôn viên trường học, văn phòng.',
-		'image' => !empty($jvs_sol_items[3]['image']) ? $jvs_sol_items[3]['image'] : $jvs_uploads_url . '/camera-grundig-dome.png',
-		'alt'   => 'Camera giám sát',
-		'url'   => add_query_arg('giai-phap', 'camera-giam-sat', $jvs_contact_url),
-	),
-);
-
-$jvs_proj_items = $jvs_settings['projects']['items'] ?? array();
-
-$jvs_related_projects = array(
-	array(
-		'badge' => 'Giáo dục',
-		'title' => $jvs_proj_items[0]['title'] ?? 'Hệ sinh thái phòng học & giảng đường thông minh',
-		'image' => !empty($jvs_proj_items[0]['image']) ? $jvs_proj_items[0]['image'] : $jvs_uploads_url . '/jvs-du-an-truong-hoc-eiki-86.jpg',
-		'alt'   => 'Dự án Giáo dục',
-		'url'   => add_query_arg('nhom', 'giao-duc', $jvs_projects_url),
-	),
-	array(
-		'badge' => 'Phòng họp',
-		'title' => $jvs_proj_items[1]['title'] ?? 'Triển khai thiết bị in ấn & văn phòng số doanh nghiệp',
-		'image' => !empty($jvs_proj_items[1]['image']) ? $jvs_proj_items[1]['image'] : $jvs_uploads_url . '/jvs-du-an-chubb-viet-nam.jpg',
-		'alt'   => 'Dự án Phòng họp',
-		'url'   => add_query_arg('nhom', 'phong-hop', $jvs_projects_url),
-	),
-	array(
-		'badge' => 'Giáo dục',
-		'title' => 'Phòng học tương tác thông minh & Lab STEM',
-		'image' => $jvs_uploads_url . '/jvs-du-an-tieu-hoc-hoang-van-thu.jpg',
-		'alt'   => 'Dự án Phòng học tương tác STEM',
-		'url'   => add_query_arg('nhom', 'giao-duc', $jvs_projects_url),
-	),
-);
+$jvs_related_projects = jvs_content_cards('related');
 
 get_header();
 ?>
@@ -94,8 +37,7 @@ get_header();
 	<section class="jvs-section jvs-bg-white" aria-label="Các nhóm giải pháp">
 		<div class="jvs-container">
 			<div class="jvs-bento-2-2">
-				<?php for ($i = 0; $i < 2; $i++) :
-					$sol = $jvs_solutions[$i];
+				<?php foreach (array_slice($jvs_solutions, 0, 2) as $sol) :
 				?>
 					<article class="jvs-card jvs-card-low jvs-card--interactive">
 						<div class="jvs-aspect-4-3">
@@ -109,11 +51,10 @@ get_header();
 							<a href="<?php echo esc_url($sol['url']); ?>" class="jvs-link">Xem giải pháp &rarr;</a>
 						</div>
 					</article>
-				<?php endfor; ?>
+				<?php endforeach; ?>
 
 				<div class="jvs-bento-stack">
-					<?php for ($i = 2; $i < 4; $i++) :
-						$sol = $jvs_solutions[$i];
+					<?php foreach (array_slice($jvs_solutions, 2) as $sol) :
 					?>
 						<article class="jvs-card jvs-card-low jvs-card-horiz jvs-card--interactive">
 							<div class="jvs-horiz-media">
@@ -127,7 +68,7 @@ get_header();
 								<a href="<?php echo esc_url($sol['url']); ?>" class="jvs-link">Xem giải pháp &rarr;</a>
 							</div>
 						</article>
-					<?php endfor; ?>
+					<?php endforeach; ?>
 				</div>
 			</div>
 		</div>

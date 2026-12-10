@@ -12,8 +12,9 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$jvs_uploads_url = content_url('/uploads/2026/12');
 $jvs_contact_url = home_url('/lien-he/');
+
+$jvs_services = jvs_content_cards('services');
 
 get_header();
 ?>
@@ -33,40 +34,64 @@ get_header();
 	<section class="jvs-section jvs-bg-white" aria-label="Các nhóm dịch vụ">
 		<div class="jvs-container">
 			<div class="jvs-bento-1-2">
+				<?php if (isset($jvs_services[0])) : ?>
 				<article class="jvs-card jvs-card-cream jvs-card-split jvs-card-pad-lg jvs-service-split-pad" style="gap: 24px; align-items: center;">
 					<div style="display: flex; flex-direction: column; gap: 14px;">
 						<span class="jvs-badge jvs-badge-neutral" style="align-self: flex-start;">Giai đoạn tiền dự án</span>
-						<h2 class="jvs-h2">Tư vấn và khảo sát</h2>
-						<p class="jvs-muted">Đội ngũ kỹ sư khảo sát trực tiếp hiện trạng phòng học, phòng họp hoặc tòa nhà để đề xuất cấu hình thiết bị, sơ đồ đi dây và dự toán tối ưu.</p>
-						<a href="<?php echo esc_url($jvs_contact_url); ?>" class="jvs-btn jvs-btn-primary" style="align-self: flex-start;">Đặt lịch khảo sát</a>
+						<h2 class="jvs-h2"><?php echo esc_html($jvs_services[0]['title']); ?></h2>
+						<p class="jvs-muted"><?php echo esc_html($jvs_services[0]['desc']); ?></p>
+						<a href="<?php echo esc_url($jvs_services[0]['url']); ?>" class="jvs-btn jvs-btn-primary" style="align-self: flex-start;">Đặt lịch khảo sát</a>
 					</div>
 					<div class="jvs-aspect-4-3" style="border-radius: var(--jvs-ip-radius-md);">
-						<img src="<?php echo esc_url($jvs_uploads_url . '/jvs-doi-ngu-trien-khai.jpg'); ?>" alt="Tư vấn và khảo sát thực tế" class="jvs-img-cover">
+						<img src="<?php echo esc_url($jvs_services[0]['image']); ?>" alt="Tư vấn và khảo sát thực tế" class="jvs-img-cover">
 					</div>
 				</article>
+				<?php endif; ?>
 
 				<div class="jvs-bento-stack">
+					<?php if (isset($jvs_services[1])) : ?>
 					<article class="jvs-card jvs-card-low jvs-card-pad-lg jvs-card--interactive" style="justify-content: space-between; gap: 12px;">
 						<div>
 							<span class="jvs-service-icon" aria-hidden="true">
 								<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
 							</span>
-							<h2 class="jvs-h3" style="margin-top: 8px;">Thi công và lắp đặt</h2>
-							<p class="jvs-small" style="margin-top: 6px;">Lắp đặt an toàn, thẩm mỹ, cân chỉnh hình ảnh, âm thanh và kiểm thử kết nối trước khi nghiệm thu.</p>
+							<?php if ($jvs_services[1]['image']) : ?>
+								<img class="jvs-img-cover" src="<?php echo esc_url($jvs_services[1]['image']); ?>" alt="<?php echo esc_attr($jvs_services[1]['title']); ?>">
+							<?php endif; ?>
+							<h2 class="jvs-h3" style="margin-top: 8px;"><?php echo esc_html($jvs_services[1]['title']); ?></h2>
+							<p class="jvs-small" style="margin-top: 6px;"><?php echo esc_html($jvs_services[1]['desc']); ?></p>
 						</div>
-						<a href="<?php echo esc_url($jvs_contact_url); ?>" class="jvs-link">Yêu cầu triển khai &rarr;</a>
+						<a href="<?php echo esc_url($jvs_services[1]['url']); ?>" class="jvs-link">Yêu cầu triển khai &rarr;</a>
 					</article>
+					<?php endif; ?>
 
+					<?php if (isset($jvs_services[2])) : ?>
 					<article class="jvs-card jvs-card-low jvs-card-pad-lg jvs-card--interactive" style="justify-content: space-between; gap: 12px;">
 						<div>
 							<span class="jvs-service-icon" aria-hidden="true">
 								<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
 							</span>
-							<h2 class="jvs-h3" style="margin-top: 8px;">Bàn giao và hỗ trợ kỹ thuật</h2>
-							<p class="jvs-small" style="margin-top: 6px;">Hướng dẫn vận hành cho giáo viên/nhân sự, bảo hành chính hãng và xử lý sự cố nhanh.</p>
+							<?php if ($jvs_services[2]['image']) : ?>
+								<img class="jvs-img-cover" src="<?php echo esc_url($jvs_services[2]['image']); ?>" alt="<?php echo esc_attr($jvs_services[2]['title']); ?>">
+							<?php endif; ?>
+							<h2 class="jvs-h3" style="margin-top: 8px;"><?php echo esc_html($jvs_services[2]['title']); ?></h2>
+							<p class="jvs-small" style="margin-top: 6px;"><?php echo esc_html($jvs_services[2]['desc']); ?></p>
 						</div>
-						<a href="<?php echo esc_url($jvs_contact_url); ?>" class="jvs-link">Liên hệ hỗ trợ &rarr;</a>
+						<a href="<?php echo esc_url($jvs_services[2]['url']); ?>" class="jvs-link">Liên hệ hỗ trợ &rarr;</a>
 					</article>
+					<?php endif; ?>
+					<?php foreach (array_slice($jvs_services, 3) as $service) : ?>
+						<article class="jvs-card jvs-card-pad jvs-card-body-flex">
+							<div>
+								<?php if ($service['image']) : ?>
+									<img class="jvs-img-cover" src="<?php echo esc_url($service['image']); ?>" alt="<?php echo esc_attr($service['title']); ?>">
+								<?php endif; ?>
+								<h2 class="jvs-h3"><?php echo esc_html($service['title']); ?></h2>
+								<p class="jvs-small"><?php echo esc_html($service['desc']); ?></p>
+							</div>
+							<a href="<?php echo esc_url($service['url']); ?>" class="jvs-link">Liên hệ &rarr;</a>
+						</article>
+					<?php endforeach; ?>
 				</div>
 			</div>
 		</div>

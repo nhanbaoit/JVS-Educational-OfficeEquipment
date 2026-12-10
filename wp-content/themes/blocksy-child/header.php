@@ -9,10 +9,10 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$jvs_logo_url = content_url('/uploads/2026/12/LOGO-2025-thiet-bi-giao-duc-van-phong-nen-trang-1.png');
+$jvs_header = wp_parse_args(get_option('jvs_header_settings', array()), jvs_header_defaults());
+$jvs_logo_url = $jvs_header['logo'];
 
 $jvs_hotline     = trim((string) get_option('jvs_hotline', ''));
-$jvs_contact_url = home_url('/lien-he/');
 $jvs_cart_url    = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/cart/');
 $jvs_cart_count  = (function_exists('WC') && WC()->cart) ? (int) WC()->cart->get_cart_contents_count() : 0;
 
@@ -62,7 +62,7 @@ if (function_exists('wp_body_open')) {
 						type="search"
 						name="s"
 						value="<?php echo esc_attr(get_search_query()); ?>"
-						placeholder="Tìm theo tên, model, thương hiệu..."
+						placeholder="<?php echo esc_attr($jvs_header['search']); ?>"
 					>
 					<input type="hidden" name="post_type" value="product">
 					<button class="jvs-header__search-btn" type="submit" aria-label="Tìm kiếm">
@@ -86,17 +86,17 @@ if (function_exists('wp_body_open')) {
 						</a>
 					<?php endif; ?>
 
-					<a class="jvs-header__quote-btn" href="<?php echo esc_url($jvs_contact_url); ?>">
-						Yêu cầu báo giá
+					<a class="jvs-header__quote-btn" href="<?php echo esc_url($jvs_header['quote_url']); ?>">
+						<?php echo esc_html($jvs_header['quote']); ?>
 					</a>
 
-					<a class="jvs-header__support" href="<?php echo esc_url($jvs_contact_url); ?>">
+					<a class="jvs-header__support" href="<?php echo esc_url($jvs_header['support_url']); ?>">
 						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<circle cx="12" cy="12" r="10"></circle>
 							<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
 							<line x1="12" y1="17" x2="12.01" y2="17"></line>
 						</svg>
-						<span>Hỗ trợ</span>
+						<span><?php echo esc_html($jvs_header['support']); ?></span>
 					</a>
 
 					<a class="jvs-header__cart" href="<?php echo esc_url($jvs_cart_url); ?>" aria-label="Giỏ hàng">

@@ -20,6 +20,7 @@ $jvs_logo_url = $jvs_footer['logo'];
 $jvs_hotline = trim((string) get_option('jvs_hotline', ''));
 $jvs_email   = trim((string) get_option('jvs_email', ''));
 $jvs_address = trim((string) get_option('jvs_address', ''));
+$jvs_widget_columns = array_filter(jvs_footer_widget_areas(), 'is_active_sidebar');
 ?>
 	</main>
 
@@ -30,6 +31,15 @@ $jvs_address = trim((string) get_option('jvs_address', ''));
 
 	<footer class="jvs-footer jvs-footer--managed" role="contentinfo">
 		<div class="jvs-container">
+			<?php if ($jvs_widget_columns) : ?>
+				<div class="jvs-footer__grid jvs-footer__grid--widgets" style="--jvs-footer-columns: <?php echo (int) count($jvs_widget_columns); ?>">
+					<?php foreach ($jvs_widget_columns as $area) : ?>
+						<div class="jvs-footer__widget-column">
+							<?php dynamic_sidebar($area); ?>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			<?php else : ?>
 			<div class="jvs-footer__grid">
 			<?php
 			$groups = array('brand', 'contact', 'links', 'social');
@@ -119,6 +129,7 @@ $jvs_address = trim((string) get_option('jvs_address', ''));
 				<?php endif; ?>
 			<?php endforeach; ?>
 			</div>
+			<?php endif; ?>
 			<?php if ($jvs_footer['copyright'] !== '') : ?>
 				<div class="jvs-footer__bottom">&copy; <?php echo esc_html(wp_date('Y')); ?> <?php echo esc_html($jvs_footer['copyright']); ?></div>
 			<?php endif; ?>

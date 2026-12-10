@@ -595,3 +595,102 @@ body.jvs-site-body {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+.jvs-footer--managed .jvs-footer__grid--widgets {
+	grid-template-columns: repeat(var(--jvs-footer-columns), minmax(0, 1fr));
+}
+
+.jvs-footer__widget-column {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.jvs-footer__widget + .jvs-footer__widget {
+	margin-top: 16px;
+}
+
+.jvs-footer__widget :is(img, iframe, video) {
+	max-width: 100%;
+}
+
+.jvs-footer__widget .wp-block-embed-youtube iframe {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 1024px) {
+	.jvs-footer--managed .jvs-footer__grid--widgets:has(> :nth-child(2)) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 680px) {
+	.jvs-footer--managed .jvs-footer__grid--widgets:has(> :nth-child(2)) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Dark Corporate Footer Upgrade */
+.jvs-footer--managed {
+	background: linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
+	border-top: 3px solid #D71920;
+	padding-block: 48px 26px;
+	color: #E2E8F0;
+}
+
+.jvs-footer--managed .jvs-footer__logo {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 12px;
+	border-radius: 8px;
+	background: #FFFFFF;
+	margin-bottom: 14px;
+	height: auto;
+}
+
+.jvs-footer--managed .jvs-footer__logo img {
+	display: block;
+	height: 30px;
+	width: auto;
+}
+
+.jvs-footer--managed .jvs-footer__heading {
+	color: #FFFFFF;
+	font-size: 14.5px;
+	letter-spacing: 0.01em;
+}
+
+.jvs-footer--managed :is(.jvs-footer__desc, .jvs-footer__list, .jvs-footer__list a) {
+	color: #CBD5E1;
+}
+
+.jvs-footer--managed .jvs-footer__list li {
+	margin-bottom: 6px;
+}
+
+.jvs-footer--managed .jvs-footer__list a:hover {
+	color: #FFFFFF;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.jvs-footer--managed .jvs-footer__quote {
+	border-color: rgba(239, 68, 68, 0.75);
+	background: rgba(215, 25, 32, 0.16);
+	color: #FFFFFF;
+}
+
+.jvs-footer--managed .jvs-footer__quote:is(:hover, :focus-visible) {
+	background: #D71920;
+	border-color: #D71920;
+	color: #FFFFFF;
+}
+
+.jvs-footer--managed .jvs-footer__bottom {
+	border-top-color: rgba(255, 255, 255, 0.12);
+	color: #94A3B8;
+	padding-top: 20px;
+}
+

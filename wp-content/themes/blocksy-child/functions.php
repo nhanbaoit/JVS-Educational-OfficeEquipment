@@ -137,6 +137,8 @@ add_filter('wp_kses_allowed_html', function ($tags, $context) {
 }, 10, 2);
 
 require_once get_stylesheet_directory() . '/inc/jvs-home-settings.php';
+require_once get_stylesheet_directory() . '/inc/jvs-content-admin.php';
+require_once get_stylesheet_directory() . '/inc/jvs-customizer.php';
 require_once get_stylesheet_directory() . '/inc/jvs-contact-form.php';
 require_once get_stylesheet_directory() . '/inc/jvs-shortcodes.php';
 require_once get_stylesheet_directory() . '/inc/jvs-catalog.php';
@@ -157,3 +159,43 @@ add_action('wp_enqueue_scripts', function () {
 		wp_enqueue_style('jvs-inner-pages-style', get_stylesheet_directory_uri() . $file, array('jvs-layout-style'), filemtime(get_stylesheet_directory() . $file));
 	}
 }, 25);
+
+
+// Hide the Blocksy product carousel on individual news posts.
+add_filter("blocksy:trending-posts:query-args", function ($args) {
+	if (is_singular("post")) {
+		$args["post__in"] = array(0);
+	}
+	return $args;
+});
+
+/** Keep the JVS widget areas separate from the parent theme's footer areas. */
+function jvs_footer_widget_areas() {
+	return array('jvs-footer-1', 'jvs-footer-2', 'jvs-footer-3', 'jvs-footer-4');
+}
+
+add_action('widgets_init', function () {
+	foreach (jvs_footer_widget_areas() as $index => $id) {
+		register_sidebar(array(
+			'id' => $id,
+			'name' => sprintf('Chân trang JVS – Cột %d', $index + 1),
+			'description' => 'Thêm nội dung để hiện cột. Khi cả bốn cột trống, website hiển thị chân trang mặc định.',
+			'before_widget' => '<div id="%1$s" class="jvs-footer__widget widget %2$s">',
+			'after_widget' => '</div>',
+			'before_title' => '<h2 class="jvs-footer__heading">',
+			'after_title' => '</h2>',
+		));
+	}
+});
+
+/** Localize WooCommerce Add to Cart button labels to Vietnamese. */
+add_filter('woocommerce_product_single_add_to_cart_text', function () {
+	return 'Thêm vào giỏ';
+});
+
+add_filter('woocommerce_product_add_to_cart_text', function ($text, $product) {
+	if ($product && $product->is_type('simple') && $product->is_purchasable() && $product->is_in_stock()) {
+		return 'Thêm vào giỏ';
+	}
+	return $text;
+}, 10, 2);

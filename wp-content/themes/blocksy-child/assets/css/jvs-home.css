@@ -1447,3 +1447,213 @@ body.home [data-vertical-spacing] {
 	margin-inline: 0;
 }
 
+/* ==========================================================================
+   VISUAL UPGRADE: Atmospheric Hero, Dark Process Band & Elevated Cards
+   ========================================================================== */
+.jvs-home--catalog-v2 .jvs-hero--atmospheric {
+	position: relative;
+	overflow: hidden;
+	background: #0F172A;
+	padding-block: clamp(44px, 6vw, 76px);
+	color: #FFFFFF;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__backdrop img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background:
+		radial-gradient(circle at 85% 20%, rgba(215, 25, 32, 0.24), transparent 45%),
+		linear-gradient(100deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.84) 48%, rgba(15, 23, 42, 0.38) 100%);
+}
+
+.jvs-home--catalog-v2 .jvs-hero__atmospheric-inner {
+	position: relative;
+	z-index: 2;
+}
+
+.jvs-home--catalog-v2 .jvs-hero--atmospheric .jvs-hero__content {
+	max-width: 650px;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 14px;
+	margin-bottom: 16px;
+	border-radius: 999px;
+	background: rgba(215, 25, 32, 0.22);
+	border: 1px solid rgba(248, 113, 113, 0.45);
+	color: #FECACA;
+	font-size: 12.5px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.jvs-home--catalog-v2 .jvs-hero--atmospheric .jvs-hero__title {
+	color: #FFFFFF;
+	max-width: 18ch;
+	font-size: clamp(28px, 3.4vw, 46px);
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+.jvs-home--catalog-v2 .jvs-hero--atmospheric .jvs-hero__desc {
+	color: #CBD5E1;
+	font-size: 15.5px;
+	max-width: 54ch;
+}
+
+.jvs-home--catalog-v2 .jvs-hero--atmospheric .jvs-hero__secondary {
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 255, 255, 0.32);
+	color: #FFFFFF;
+	backdrop-filter: blur(6px);
+}
+
+.jvs-home--catalog-v2 .jvs-hero--atmospheric .jvs-hero__secondary:is(:hover, :focus-visible) {
+	background: rgba(255, 255, 255, 0.2);
+	border-color: #FFFFFF;
+	color: #FFFFFF;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 32px;
+	margin-top: 28px;
+	padding-top: 22px;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.jvs-home--catalog-v2 .jvs-hero__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__stat strong {
+	font-size: 20px;
+	font-weight: 800;
+	color: #FFFFFF;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.jvs-home--catalog-v2 .jvs-hero__stat span {
+	font-size: 12.5px;
+	color: #94A3B8;
+}
+
+/* Dark contrast band for Năng lực triển khai & Dịch vụ (5 steps) */
+.jvs-home--catalog-v2 .jvs-process {
+	background:
+		radial-gradient(circle at 12% 15%, rgba(215, 25, 32, 0.16), transparent 40%),
+		linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+	border-top: none;
+	border-bottom: none;
+	padding: 52px 0;
+}
+
+.jvs-home--catalog-v2 .jvs-process .jvs-section-title {
+	color: #FFFFFF;
+}
+
+.jvs-home--catalog-v2 .jvs-process-step {
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+	padding: 22px 14px;
+	transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.jvs-home--catalog-v2 .jvs-process-step:hover {
+	transform: translateY(-3px);
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(215, 25, 32, 0.65);
+}
+
+.jvs-home--catalog-v2 .jvs-process-step__icon {
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: #D71920;
+	border: none;
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: 800;
+	box-shadow: 0 8px 18px -4px rgba(215, 25, 32, 0.55);
+	margin-bottom: 14px;
+}
+
+.jvs-home--catalog-v2 .jvs-process-step__title {
+	color: #FFFFFF;
+	font-size: 14.5px;
+	margin-bottom: 6px;
+}
+
+.jvs-home--catalog-v2 .jvs-process-step__desc {
+	color: #CBD5E1;
+	font-size: 12.5px;
+}
+
+/* Elevated polish for Category pills, Product cards, Solution cards & CTA */
+.jvs-home--catalog-v2 .jvs-cat-pill {
+	border-radius: 10px;
+	background-color: #F8FAFC;
+	border-color: #E2E8F0;
+	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jvs-home--catalog-v2 .jvs-cat-pill:hover {
+	transform: translateY(-2px);
+	border-color: #D71920;
+	box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14);
+}
+
+.jvs-home--catalog-v2 .jvs-product-card {
+	border-radius: 10px;
+	transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.jvs-home--catalog-v2 .jvs-product-card:hover {
+	transform: translateY(-3px);
+	border-color: #CBD5E1;
+	box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.14);
+}
+
+.jvs-home--catalog-v2 .jvs-cta-banner {
+	background: linear-gradient(135deg, #B91C1C 0%, #991B1B 55%, #7F1D1D 100%);
+	border-radius: 14px;
+	box-shadow: 0 18px 36px -14px rgba(153, 27, 27, 0.45);
+}
+
+@media (max-width: 767px) {
+	.jvs-home--catalog-v2 .jvs-hero--atmospheric {
+		padding-block: 36px;
+	}
+
+	.jvs-home--catalog-v2 .jvs-hero__overlay {
+		background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.86) 100%);
+	}
+
+	.jvs-home--catalog-v2 .jvs-hero__stats {
+		gap: 14px 22px;
+	}
+}
+
+
