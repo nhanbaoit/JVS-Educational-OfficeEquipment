@@ -46,7 +46,7 @@ add_action('wp_enqueue_scripts', 'jvs_blocksy_child_enqueue_styles', 20);
  */
 function jvs_blocksy_child_enqueue_about_styles()
 {
-	if (!is_page('gioi-thieu')) {
+	if (!is_page(array('gioi-thieu', 'gioi-thieu-jvs'))) {
 		return;
 	}
 
