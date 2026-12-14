@@ -344,6 +344,7 @@
 	line-height: 1.4;
 	color: var(--jvs-cat-ink);
 	overflow-wrap: anywhere;
+	text-wrap: balance;
 	display: -webkit-box;
 	-webkit-line-clamp: 3;
 	-webkit-box-orient: vertical;

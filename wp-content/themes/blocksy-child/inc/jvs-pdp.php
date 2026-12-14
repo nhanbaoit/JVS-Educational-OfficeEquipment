@@ -14,6 +14,29 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * Customize WooCommerce Add to Cart button label on single product page.
+ */
+add_filter('woocommerce_product_single_add_to_cart_text', function ($text) {
+	if (function_exists('is_product') && is_product()) {
+		return 'Thêm vào giỏ hàng';
+	}
+	return $text;
+});
+
+/**
+ * Clean leading dashes, bullets and trailing colons from spec labels.
+ *
+ * @param string $label Raw label.
+ * @return string
+ */
+function jvs_pdp_clean_spec_label($label)
+{
+	$clean = preg_replace('/^[\s\-\x{2013}\x{2014}\x{2022}\*\_\:]+/u', '', trim((string) $label));
+	$clean = rtrim(trim((string) $clean), ':');
+	return $clean;
+}
+
+/**
  * Parse "Label: Value" technical specs from product short description + WC attributes.
  * Handles both "Label: Value" on one line and "Label\n: Value" across two lines.
  *
@@ -26,7 +49,7 @@ function jvs_pdp_parse_specs($product)
 
 	// 1. WooCommerce product attributes (if any).
 	foreach ($product->get_attributes() as $attr) {
-		$label = wc_attribute_label($attr->get_name(), $product);
+		$label = jvs_pdp_clean_spec_label(wc_attribute_label($attr->get_name(), $product));
 		if ($attr->is_taxonomy()) {
 			$values = wc_get_product_terms($product->get_id(), $attr->get_name(), array('fields' => 'names'));
 			$val    = implode(', ', $values);
@@ -36,7 +59,7 @@ function jvs_pdp_parse_specs($product)
 		if ($label !== '' && $val !== '') {
 			$specs[] = array(
 				'label' => $label,
-				'value' => $val,
+				'value' => trim($val),
 			);
 		}
 	}
@@ -65,8 +88,8 @@ function jvs_pdp_parse_specs($product)
 		if ($pos === false || $pos === 0) {
 			continue;
 		}
-		$label = trim(substr($entry, 0, $pos));
-		$value = trim(substr($entry, $pos + 1));
+		$label = jvs_pdp_clean_spec_label(substr($entry, 0, $pos));
+		$value = ltrim(trim(substr($entry, $pos + 1)), ': ');
 		if ($label !== '' && $value !== '' && mb_strlen($label) <= 60) {
 			$specs[] = array(
 				'label' => $label,
@@ -284,3 +307,179 @@ function jvs_pdp_strip_emojis($html)
 
 	return $html;
 }
+
+/**
+ * Format ALL-CAPS product titles into readable sentence case while preserving model codes.
+ *
+ * @param string $title Raw product title.
+ * @return string
+ */
+function jvs_pdp_format_card_title($title)
+{
+	$title = trim((string) $title);
+	if ($title === '') {
+		return '';
+	}
+
+	$upper = mb_strtoupper($title, 'UTF-8');
+	if ($title !== $upper) {
+		return $title;
+	}
+
+	$words = preg_split('/\s+/u', $title);
+	$out   = array();
+	foreach ($words as $i => $w) {
+		$has_digit = (bool) preg_match('/\d/', $w);
+		if ($has_digit || in_array($w, array('LED', 'LCD', 'POE', 'IP', 'HD', '4K', 'USB', 'HDMI', 'WIFI', 'STEM', 'JVS', 'IQ', 'EIKI'), true)) {
+			$out[] = $w;
+		} else {
+			$lower = mb_strtolower($w, 'UTF-8');
+			$out[] = ($i === 0) ? (mb_strtoupper(mb_substr($lower, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($lower, 1, null, 'UTF-8')) : $lower;
+		}
+	}
+
+	return implode(' ', $out);
+}
+
+/**
+ * Extract up to 3 concise spec bullets for a B2B product card.
+ *
+ * @param WC_Product $product Product instance.
+ * @param int        $limit   Max bullets.
+ * @return string[]
+ */
+function jvs_pdp_extract_card_specs($product, $limit = 3)
+{
+	$parsed = jvs_pdp_parse_specs($product);
+	$items  = array();
+
+	foreach ($parsed as $row) {
+		$label = $row['label'];
+		$val   = rtrim(trim($row['value']), ":- \t");
+		if ($label !== '' && $val !== '') {
+			$items[] = $label . ': ' . $val;
+		}
+		if (count($items) >= $limit) {
+			return $items;
+		}
+	}
+
+	$raw   = html_entity_decode(wp_strip_all_tags($product->get_short_description()), ENT_QUOTES, 'UTF-8');
+	$lines = preg_split('/\r\n|\r|\n/', $raw);
+	foreach ($lines as $line) {
+		$clean = jvs_pdp_clean_spec_label($line);
+		$clean = rtrim(trim($clean), ":- \t");
+		if ($clean !== '' && !in_array($clean, $items, true)) {
+			$items[] = $clean;
+		}
+		if (count($items) >= $limit) {
+			break;
+		}
+	}
+
+	return $items;
+}
+
+/**
+ * Build B2B card data for a related or accessory product, matching homepage card layout.
+ *
+ * @param WC_Product $product Product instance.
+ * @return array<string, mixed>
+ */
+function jvs_pdp_get_card_data($product)
+{
+	$pid        = $product->get_id();
+	$raw_name   = $product->get_name();
+	$sku        = trim((string) $product->get_sku());
+	$brand      = function_exists('jvs_catalog_get_brand_label') ? jvs_catalog_get_brand_label($pid) : '';
+	$badge      = $brand !== '' ? $brand : 'Chính hãng';
+	$cat        = jvs_pdp_get_primary_category($pid);
+	$meta_label = ($cat instanceof WP_Term) ? $cat->name : ($sku !== '' ? 'SKU: ' . $sku : 'Thiết bị JVS');
+	$has_price  = jvs_pdp_has_price($product);
+
+	$clean_name = html_entity_decode(wp_strip_all_tags($raw_name), ENT_QUOTES, 'UTF-8');
+	$clean_sku  = html_entity_decode(wp_strip_all_tags($sku), ENT_QUOTES, 'UTF-8');
+
+	return array(
+		'url'        => $product->get_permalink(),
+		'title'      => jvs_pdp_format_card_title($raw_name),
+		'image'      => function_exists('jvs_catalog_get_product_image_url') ? jvs_catalog_get_product_image_url($product) : '',
+		'badge'      => $badge,
+		'meta'       => $meta_label,
+		'specs'      => jvs_pdp_extract_card_specs($product, 3),
+		'has_price'  => $has_price,
+		'price_html' => $has_price ? jvs_catalog_get_price_html($product) : '',
+		'quote_url'  => add_query_arg(
+			array(
+				'san-pham' => rawurlencode($clean_name),
+				'model'    => rawurlencode($clean_sku !== '' ? $clean_sku : $clean_name),
+			),
+			home_url('/lien-he/')
+		),
+	);
+}
+
+/**
+ * Register hidden/admin-visible CPT to store quote print leads from PDP modal.
+ */
+add_action('init', function () {
+	register_post_type('jvs_quote_log', array(
+		'labels' => array(
+			'name'          => 'Yêu cầu In báo giá',
+			'singular_name' => 'Yêu cầu In báo giá',
+		),
+		'public'          => false,
+		'show_ui'         => true,
+		'show_in_menu'    => true,
+		'menu_icon'       => 'dashicons-media-spreadsheet',
+		'menu_position'   => 58,
+		'supports'        => array('title', 'editor'),
+		'capability_type' => 'post',
+	));
+});
+
+/**
+ * AJAX handler to save customer info before printing a product quote sheet.
+ */
+function jvs_pdp_handle_print_quote_ajax()
+{
+	check_ajax_referer('jvs_pdp_quote_nonce', 'nonce');
+
+	$name         = isset($_POST['customer_name']) ? sanitize_text_field(wp_unslash($_POST['customer_name'])) : '';
+	$phone        = isset($_POST['customer_phone']) ? sanitize_text_field(wp_unslash($_POST['customer_phone'])) : '';
+	$email        = isset($_POST['customer_email']) ? sanitize_email(wp_unslash($_POST['customer_email'])) : '';
+	$product_id   = isset($_POST['product_id']) ? absint($_POST['product_id']) : 0;
+	$product_name = isset($_POST['product_name']) ? sanitize_text_field(wp_unslash($_POST['product_name'])) : '';
+	$product_sku  = isset($_POST['product_sku']) ? sanitize_text_field(wp_unslash($_POST['product_sku'])) : '';
+
+	if ($name === '' || $phone === '') {
+		wp_send_json_error(array('message' => 'Vui lòng nhập đầy đủ Tên khách hàng và Số điện thoại.'), 400);
+	}
+
+	$post_title = sprintf('[%s] %s — %s', $phone, $name, $product_name !== '' ? $product_name : ('SP #' . $product_id));
+	$post_body  = sprintf(
+		"Khách hàng: %s\nSố điện thoại: %s\nEmail: %s\nSản phẩm: %s\nModel/SKU: %s\nThời gian: %s",
+		$name,
+		$phone,
+		$email !== '' ? $email : '(Không cung cấp)',
+		$product_name,
+		$product_sku !== '' ? $product_sku : '—',
+		wp_date('d/m/Y H:i:s')
+	);
+
+	wp_insert_post(array(
+		'post_type'    => 'jvs_quote_log',
+		'post_status'  => 'publish',
+		'post_title'   => $post_title,
+		'post_content' => $post_body,
+	));
+
+	$admin_email = get_option('admin_email');
+	if (is_email($admin_email)) {
+		@wp_mail($admin_email, '[JVS] Khách hàng in báo giá: ' . $product_name, $post_body);
+	}
+
+	wp_send_json_success(array('saved' => true));
+}
+add_action('wp_ajax_jvs_pdp_print_quote', 'jvs_pdp_handle_print_quote_ajax');
+add_action('wp_ajax_nopriv_jvs_pdp_print_quote', 'jvs_pdp_handle_print_quote_ajax');
