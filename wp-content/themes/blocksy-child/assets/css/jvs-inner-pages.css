@@ -203,6 +203,25 @@
 	padding: 6px 14px;
 }
 
+.jvs-inner-page .jvs-btn-outline-red {
+	background-color: var(--jvs-ip-white);
+	color: var(--jvs-ip-red);
+	border-color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-btn-outline-red:hover {
+	background-color: var(--jvs-ip-red);
+	color: var(--jvs-ip-white);
+	border-color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-btn-card {
+	min-height: 38px;
+	padding: 8px 16px;
+	font-size: 13px;
+	align-self: flex-start;
+}
+
 .jvs-inner-page .jvs-link {
 	display: inline-flex;
 	align-items: center;
@@ -380,6 +399,136 @@
 	flex-wrap: wrap;
 }
 
+/* Solutions Editorial 2x2 Layout (/giai-phap/) */
+.jvs-inner-page .jvs-sol-ed-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 44px 56px;
+}
+
+.jvs-inner-page .jvs-sol-ed-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 24px;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside {
+	width: 64px;
+	height: 64px;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	border-radius: 9999px;
+	border: 2px solid var(--jvs-ip-red);
+	background-color: var(--jvs-ip-white);
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside__label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--jvs-ip-muted);
+	line-height: 1.1;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside__line {
+	width: 28px;
+	height: 1px;
+	background-color: var(--jvs-ip-border);
+	margin: 4px 0;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside__num {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--jvs-ip-red);
+	line-height: 1.1;
+}
+
+.jvs-inner-page .jvs-sol-ed-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.jvs-inner-page .jvs-sol-ed-cat {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-ed-title {
+	margin-top: 4px;
+	font-family: var(--jvs-ip-font-display);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-ed-title a:hover {
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-ed-desc {
+	margin-top: 10px;
+	font-size: 14px;
+	line-height: 1.65;
+	color: var(--jvs-ip-muted);
+}
+
+.jvs-inner-page .jvs-sol-ed-footer {
+	margin-top: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px;
+}
+
+.jvs-inner-page .jvs-sol-ed-quote {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--jvs-ip-muted);
+}
+
+.jvs-inner-page .jvs-sol-ed-quote:hover {
+	color: var(--jvs-ip-ink);
+	text-decoration: underline;
+}
+
+/* 4-Step Implementation Process */
+.jvs-inner-page .jvs-process-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.jvs-inner-page .jvs-process-step {
+	gap: 8px;
+}
+
+.jvs-inner-page .jvs-process-step__num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background-color: var(--jvs-ip-red-tint);
+	color: var(--jvs-ip-red);
+	font-family: var(--jvs-ip-font-display);
+	font-size: 13px;
+	font-weight: 700;
+}
+
 /* Featured Project Details */
 .jvs-inner-page .jvs-featured-badges {
 	display: flex;
@@ -394,6 +543,93 @@
 	gap: 6px;
 }
 
+/* Project Detail Page (?du-an=<slug>) */
+.jvs-inner-page .jvs-project-detail-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: 28px;
+	align-items: stretch;
+}
+
+.jvs-inner-page .jvs-project-detail-media {
+	aspect-ratio: 4 / 3;
+	border-radius: var(--jvs-ip-radius-lg);
+	overflow: hidden;
+	border: 1px solid var(--jvs-ip-border);
+	background-color: var(--jvs-ip-low);
+}
+
+.jvs-inner-page .jvs-project-detail-info {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.jvs-inner-page .jvs-project-meta-list {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.jvs-inner-page .jvs-project-meta-row {
+	display: grid;
+	grid-template-columns: 140px minmax(0, 1fr);
+	gap: 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--jvs-ip-border);
+}
+
+.jvs-inner-page .jvs-project-meta-row:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.jvs-inner-page .jvs-project-meta-row dt {
+	font-weight: 600;
+	color: var(--jvs-ip-muted);
+	font-size: 13px;
+}
+
+.jvs-inner-page .jvs-project-meta-row dd {
+	margin: 0;
+	color: var(--jvs-ip-ink);
+	font-size: 14px;
+}
+
+.jvs-inner-page .jvs-project-detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.jvs-inner-page .jvs-project-highlights {
+	margin-top: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.jvs-inner-page .jvs-project-highlights li {
+	position: relative;
+	padding-left: 18px;
+	color: var(--jvs-ip-ink);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.jvs-inner-page .jvs-project-highlights li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 8px;
+	width: 7px;
+	height: 7px;
+	border-radius: 9999px;
+	background-color: var(--jvs-ip-red);
+}
+
 /* Inline Cream CTA (Solutions bottom) */
 .jvs-inner-page .jvs-cta-inline {
 	margin-top: 32px;
@@ -402,6 +638,158 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 20px;
+}
+
+/* 2-Column Split Consultation CTA (/giai-phap/) */
+.jvs-inner-page .jvs-sol-consult-section {
+	background-color: #F8FAFC;
+	border-top: 1px solid var(--jvs-ip-border);
+	padding: 56px 0;
+}
+
+.jvs-inner-page .jvs-sol-consult-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: 40px;
+	align-items: center;
+}
+
+.jvs-inner-page .jvs-sol-consult-eyebrow {
+	display: inline-block;
+	font-family: var(--jvs-ip-font-display);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--jvs-ip-red);
+	margin-bottom: 10px;
+}
+
+.jvs-inner-page .jvs-sol-consult-title {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-consult-desc {
+	margin-top: 12px;
+	font-size: 15px;
+	line-height: 1.65;
+	color: var(--jvs-ip-muted);
+	max-width: 56ch;
+}
+
+.jvs-inner-page .jvs-sol-consult-list {
+	margin-top: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.jvs-inner-page .jvs-sol-consult-list li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-consult-list svg {
+	flex-shrink: 0;
+}
+
+.jvs-inner-page .jvs-sol-consult-card {
+	background-color: var(--jvs-ip-white);
+	padding: 32px;
+	border-radius: 16px;
+	border: 1px solid var(--jvs-ip-border);
+	box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+}
+
+.jvs-inner-page .jvs-sol-consult-form-title {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--jvs-ip-ink);
+	margin-bottom: 18px;
+}
+
+.jvs-inner-page .jvs-sol-consult-alert {
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	margin-bottom: 16px;
+}
+
+.jvs-inner-page .jvs-sol-consult-alert.is-success {
+	background-color: var(--jvs-ip-success-tint);
+	color: var(--jvs-ip-success);
+}
+
+.jvs-inner-page .jvs-sol-consult-alert.is-error {
+	background-color: var(--jvs-ip-red-tint);
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-consult-form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.jvs-inner-page .jvs-sol-consult-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.jvs-inner-page .jvs-sol-consult-field label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-consult-field .jvs-req {
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-consult-field input,
+.jvs-inner-page .jvs-sol-consult-field select {
+	width: 100%;
+	min-height: 42px;
+	padding: 9px 12px;
+	border-radius: 8px;
+	border: 1px solid var(--jvs-ip-border-strong);
+	background-color: var(--jvs-ip-white);
+	color: var(--jvs-ip-ink);
+	font-family: inherit;
+	font-size: 14px;
+	outline: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jvs-inner-page .jvs-sol-consult-field input:focus,
+.jvs-inner-page .jvs-sol-consult-field select:focus {
+	border-color: var(--jvs-ip-red);
+	box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+}
+
+.jvs-inner-page .jvs-sol-consult-submit {
+	width: 100%;
+	margin-top: 4px;
+	min-height: 46px;
+}
+
+.jvs-inner-page .jvs-sol-consult-note {
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--jvs-ip-muted);
+	text-align: center;
 }
 
 /* Red CTA Band (Projects bottom) */
@@ -440,6 +828,10 @@
 	.jvs-inner-page .jvs-grid-3 {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+
+	.jvs-inner-page .jvs-process-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 /* Mobile Responsive (<= 768px / 390px) */
@@ -469,9 +861,38 @@
 	.jvs-inner-page .jvs-bento-2-2,
 	.jvs-inner-page .jvs-bento-stack,
 	.jvs-inner-page .jvs-grid-3,
+	.jvs-inner-page .jvs-process-grid,
+	.jvs-inner-page .jvs-sol-ed-grid,
 	.jvs-inner-page .jvs-card-split,
-	.jvs-inner-page .jvs-card-horiz {
+	.jvs-inner-page .jvs-card-horiz,
+	.jvs-inner-page .jvs-project-detail-grid,
+	.jvs-inner-page .jvs-sol-consult-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.jvs-inner-page .jvs-sol-consult-section {
+		padding: 36px 0;
+	}
+
+	.jvs-inner-page .jvs-sol-consult-title {
+		font-size: 22px;
+	}
+
+	.jvs-inner-page .jvs-sol-consult-card {
+		padding: 22px;
+	}
+
+	.jvs-inner-page .jvs-sol-ed-grid {
+		gap: 32px;
+	}
+
+	.jvs-inner-page .jvs-sol-ed-item {
+		gap: 16px;
+	}
+
+	.jvs-inner-page .jvs-project-meta-row {
+		grid-template-columns: 1fr;
+		gap: 4px;
 	}
 
 	.jvs-inner-page .jvs-horiz-media {
