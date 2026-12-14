@@ -562,3 +562,22 @@ a.jvs-about__more:hover {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* About page introduction contrast. */
+.jvs-about__section--head {
+	--jvs-about-muted: #334155;
+	--jvs-about-red: #b51620;
+	--jvs-about-red-hover: #90121a;
+	background-color: #fff;
+}
+
+.jvs-about__section--head .jvs-about__breadcrumb a {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.jvs-about__section--head :is(.jvs-about__breadcrumb a, .wp-block-button__link):focus-visible {
+	outline: 2px solid #90121a;
+	outline-offset: 3px;
+}
+
