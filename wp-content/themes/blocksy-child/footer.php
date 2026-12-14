@@ -18,6 +18,9 @@ $jvs_settings = jvs_get_home_settings();
 $jvs_footer   = $jvs_settings['footer'];
 $jvs_logo_url = $jvs_footer['logo'];
 $jvs_hotline = trim((string) get_option('jvs_hotline', ''));
+if ($jvs_hotline === '') {
+	$jvs_hotline = '028 3868 0000';
+}
 $jvs_email   = trim((string) get_option('jvs_email', ''));
 $jvs_address = trim((string) get_option('jvs_address', ''));
 ?>

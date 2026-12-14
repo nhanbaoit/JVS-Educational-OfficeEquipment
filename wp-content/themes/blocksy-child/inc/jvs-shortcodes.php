@@ -201,8 +201,6 @@ function jvs_shortcode_home_products()
 								<?php echo $in_stock ? 'Còn hàng' : 'Liên hệ'; ?>
 							</span>
 						</div>
-
-						<a class="jvs-product-card__btn" href="<?php echo esc_url($product_url); ?>">Xem chi tiết &rarr;</a>
 					</article>
 				<?php endforeach; ?>
 			</div>
