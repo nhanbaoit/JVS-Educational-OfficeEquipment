@@ -31,11 +31,26 @@ $shop_url        = (function_exists('wc_get_page_id') && wc_get_page_id('shop') 
 $queried_term = is_product_taxonomy() ? get_queried_object() : null;
 $is_tax       = ($queried_term instanceof WP_Term);
 
+// Resolve selected category names for dynamic H1 & breadcrumb.
+$selected_cat_names = array();
+if (!empty($selected_cats) && !empty($facets['categories'])) {
+	foreach ($facets['categories'] as $cat_term) {
+		if (in_array($cat_term->slug, $selected_cats, true)) {
+			$selected_cat_names[] = $cat_term->name;
+		}
+	}
+}
+
 // Page Title & Description.
 $page_title = 'Danh mục thiết bị B2B';
 $page_desc  = 'Tra cứu nhanh theo danh mục, thương hiệu, model và tình trạng hàng WooCommerce.';
 
-if ($is_tax) {
+if (!empty($selected_cat_names)) {
+	if ($is_tax && !in_array($queried_term->name, $selected_cat_names, true)) {
+		array_unshift($selected_cat_names, $queried_term->name);
+	}
+	$page_title = implode(', ', $selected_cat_names);
+} elseif ($is_tax) {
 	$page_title = $queried_term->name;
 	if (trim((string) $queried_term->description) !== '') {
 		$page_desc = wp_strip_all_tags($queried_term->description);
@@ -47,9 +62,11 @@ if ($is_tax) {
 // Result count calculation from the main WP_Query.
 $total_posts = (int) $wp_query->found_posts;
 $paged       = max(1, (int) get_query_var('paged'));
+$max_pages   = max(1, (int) $wp_query->max_num_pages);
 $per_page    = max(1, (int) $wp_query->get('posts_per_page', 12));
 $from_item   = $total_posts > 0 ? (($paged - 1) * $per_page) + 1 : 0;
 $to_item     = $total_posts > 0 ? min($total_posts, $paged * $per_page) : 0;
+$remaining   = max(0, $total_posts - $to_item);
 
 $sort_options = array(
 	'menu_order' => 'Mặc định',
@@ -298,21 +315,20 @@ $active_filter_count = count($selected_cats) + count($selected_brands) + count($
 						</div>
 
 						<?php
-						$pagination_links = paginate_links(array(
-							'total'     => max(1, (int) $wp_query->max_num_pages),
-							'current'   => $paged,
-							'prev_text' => '&larr; Trước',
-							'next_text' => 'Sau &rarr;',
-							'type'      => 'list',
-						));
-						if ($pagination_links) :
+						$next_page_url = ($paged < $max_pages) ? get_pagenum_link($paged + 1) : '';
+						if ($next_page_url !== '') :
 						?>
-							<nav class="jvs-pagination" aria-label="Phân trang sản phẩm">
-								<?php
-								// Flatten <ul><li> into clean .page-numbers links matching stylesheet.
-								echo wp_kses_post(str_replace(array("<ul class='page-numbers'>", '</ul>', '<li>', '</li>'), '', $pagination_links));
-								?>
-							</nav>
+							<div class="jvs-load-more-wrap">
+								<button
+									type="button"
+									class="jvs-btn jvs-btn-secondary jvs-load-more-btn"
+									data-next-url="<?php echo esc_url($next_page_url); ?>"
+									data-from-item="<?php echo esc_attr($from_item); ?>"
+									data-total-posts="<?php echo esc_attr($total_posts); ?>"
+								>
+									Xem thêm sản phẩm
+								</button>
+							</div>
 						<?php endif; ?>
 
 					<?php else : ?>
@@ -360,6 +376,61 @@ function jvsCatalogApplySort(orderby) {
 	}
 	window.location.href = url.toString();
 }
+
+(function () {
+	var wrap = document.querySelector('.jvs-load-more-wrap');
+	var grid = document.querySelector('.jvs-catalog-grid');
+	var countEl = document.querySelector('.jvs-result-count');
+	if (!wrap || !grid) return;
+
+	wrap.addEventListener('click', function (e) {
+		var btn = e.target.closest('.jvs-load-more-btn');
+		if (!btn || btn.disabled) return;
+
+		var nextUrl = btn.getAttribute('data-next-url');
+		if (!nextUrl) return;
+
+		var origText = btn.textContent;
+		btn.disabled = true;
+		btn.textContent = 'Đang tải thêm...';
+
+		fetch(nextUrl, { credentials: 'same-origin' })
+			.then(function (res) {
+				if (!res.ok) throw new Error('HTTP ' + res.status);
+				return res.text();
+			})
+			.then(function (html) {
+				var doc = new DOMParser().parseFromString(html, 'text/html');
+				var newCards = doc.querySelectorAll('.jvs-catalog-grid .jvs-product-card');
+				newCards.forEach(function (card) {
+					grid.appendChild(document.importNode(card, true));
+				});
+
+				var fromItem = btn.getAttribute('data-from-item') || '1';
+				var totalPosts = parseInt(btn.getAttribute('data-total-posts') || '0', 10);
+				var currentShown = grid.querySelectorAll('.jvs-product-card').length;
+				var toItem = totalPosts > 0 ? Math.min(totalPosts, parseInt(fromItem, 10) - 1 + currentShown) : currentShown;
+
+				if (countEl && totalPosts > 0) {
+					countEl.innerHTML = 'Hiển thị <strong>' + fromItem + '–' + toItem + '</strong> trong tổng số <strong>' + totalPosts + '</strong> sản phẩm';
+				}
+
+				var nextBtn = doc.querySelector('.jvs-load-more-btn');
+				if (nextBtn && nextBtn.getAttribute('data-next-url') && toItem < totalPosts) {
+					btn.setAttribute('data-next-url', nextBtn.getAttribute('data-next-url'));
+					btn.textContent = 'Xem thêm sản phẩm';
+					btn.disabled = false;
+				} else {
+					wrap.remove();
+				}
+			})
+			.catch(function () {
+				btn.textContent = origText;
+				btn.disabled = false;
+				window.location.href = nextUrl;
+			});
+	});
+})();
 </script>
 <?php
 // Suppress Blocksy Companion's generic "Trending now" carousel on B2B catalog pages.

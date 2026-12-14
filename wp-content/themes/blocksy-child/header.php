@@ -129,30 +129,106 @@ if (function_exists('wp_body_open')) {
 		<nav id="jvs-main-nav" class="jvs-header__nav-bar" aria-label="Menu chính">
 			<div class="jvs-container">
 				<ul class="jvs-nav">
-					<?php foreach ($jvs_nav_items as $item) :
+					<?php
+					$jvs_menu_cats = array();
+					if (function_exists('jvs_catalog_get_facets')) {
+						$jvs_facets    = jvs_catalog_get_facets();
+						$jvs_menu_cats = $jvs_facets['categories'] ?? array();
+					}
+					foreach ($jvs_nav_items as $item) :
 						$is_active = false;
 						if ($item['is_home'] && is_front_page()) {
 							$is_active = true;
 						} elseif (!$item['is_home']) {
 							if ($item['slug'] === 'san-pham' && (is_page('san-pham') || (function_exists('is_woocommerce') && is_woocommerce()))) {
 								$is_active = true;
-							} elseif ($item['slug'] === 'tin-tuc' && (is_page('tin-tuc') || is_singular('post') || is_home() && !is_front_page())) {
+							} elseif ($item['slug'] === 'tin-tuc' && (is_page('tin-tuc') || is_singular('post') || (is_home() && !is_front_page()))) {
 								$is_active = true;
 							} elseif (is_page($item['slug'])) {
 								$is_active = true;
 							}
 						}
-						$link_class = 'jvs-nav__link' . ($is_active ? ' jvs-nav__link--active' : '');
+						$has_dropdown = ($item['slug'] === 'san-pham' && !empty($jvs_menu_cats));
+						$item_class   = 'jvs-nav__item' . ($has_dropdown ? ' jvs-nav__item--has-dropdown' : '');
+						$link_class   = 'jvs-nav__link' . ($is_active ? ' jvs-nav__link--active' : '');
 					?>
-						<li class="jvs-nav__item">
-							<a class="<?php echo esc_attr($link_class); ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $is_active ? ' aria-current="page"' : ''; ?>>
-								<?php echo esc_html($item['label']); ?>
-							</a>
+						<li class="<?php echo esc_attr($item_class); ?>">
+							<?php if ($has_dropdown) : ?>
+								<div class="jvs-nav__trigger">
+									<a class="<?php echo esc_attr($link_class); ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $is_active ? ' aria-current="page"' : ''; ?>>
+										<?php echo esc_html($item['label']); ?>
+									</a>
+									<button
+										type="button"
+										class="jvs-nav__caret"
+										aria-expanded="false"
+										aria-label="Mở danh mục sản phẩm"
+									>
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+									</button>
+								</div>
+								<div class="jvs-nav__dropdown" role="region" aria-label="Danh mục sản phẩm">
+									<div class="jvs-nav__dropdown-head">
+										<span class="jvs-nav__dropdown-label">Danh mục thiết bị</span>
+										<a class="jvs-nav__dropdown-all" href="<?php echo esc_url($item['url']); ?>">
+											Xem tất cả sản phẩm →
+										</a>
+									</div>
+									<div class="jvs-nav__dropdown-grid">
+										<?php foreach ($jvs_menu_cats as $cat_term) :
+											$cat_url = add_query_arg('jvs_cat', array($cat_term->slug), $item['url']);
+										?>
+											<a class="jvs-nav__dropdown-link" href="<?php echo esc_url($cat_url); ?>">
+												<span><?php echo esc_html($cat_term->name); ?></span>
+												<span class="jvs-nav__dropdown-count">(<?php echo esc_html((int) $cat_term->jvs_count); ?>)</span>
+											</a>
+										<?php endforeach; ?>
+									</div>
+								</div>
+							<?php else : ?>
+								<a class="<?php echo esc_attr($link_class); ?>" href="<?php echo esc_url($item['url']); ?>"<?php echo $is_active ? ' aria-current="page"' : ''; ?>>
+									<?php echo esc_html($item['label']); ?>
+								</a>
+							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
 		</nav>
+		<script>
+		(function () {
+			var items = document.querySelectorAll('.jvs-nav__item--has-dropdown');
+			if (!items.length) return;
+			items.forEach(function (item) {
+				var btn = item.querySelector('.jvs-nav__caret');
+				if (!btn) return;
+				btn.addEventListener('click', function (e) {
+					e.preventDefault();
+					e.stopPropagation();
+					var open = item.classList.toggle('is-open');
+					btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				});
+			});
+			document.addEventListener('click', function (e) {
+				items.forEach(function (item) {
+					if (!item.contains(e.target)) {
+						item.classList.remove('is-open');
+						var btn = item.querySelector('.jvs-nav__caret');
+						if (btn) btn.setAttribute('aria-expanded', 'false');
+					}
+				});
+			});
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') {
+					items.forEach(function (item) {
+						item.classList.remove('is-open');
+						var btn = item.querySelector('.jvs-nav__caret');
+						if (btn) btn.setAttribute('aria-expanded', 'false');
+					});
+				}
+			});
+		})();
+		</script>
 	</header>
 
 	<?php
