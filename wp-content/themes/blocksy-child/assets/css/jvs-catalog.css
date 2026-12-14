@@ -523,7 +523,24 @@
 	gap: 10px;
 }
 
-/* Pagination */
+/* Pagination / Load More */
+.jvs-catalog .jvs-load-more-wrap {
+	display: flex;
+	justify-content: center;
+	margin-top: 28px;
+}
+
+.jvs-catalog .jvs-load-more-btn {
+	min-width: 240px;
+	padding: 0 24px;
+	font-weight: 600;
+}
+
+.jvs-catalog .jvs-load-more-btn:disabled {
+	opacity: 0.7;
+	cursor: wait;
+}
+
 .jvs-catalog .jvs-pagination {
 	display: flex;
 	flex-wrap: wrap;
