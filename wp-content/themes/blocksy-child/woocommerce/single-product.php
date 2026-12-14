@@ -54,7 +54,11 @@ while (have_posts()) :
 		),
 		home_url('/lien-he/')
 	);
-	$hotline      = trim((string) get_option('jvs_hotline', ''));
+	$tech_phone    = '0984 899 963';
+	$tech_digits   = '0984899963';
+	$sales_phone   = '0909 612 352';
+	$sales_digits  = '0909612352';
+	$zalo_url      = 'https://zalo.me/' . $sales_digits;
 
 	// Split specs into 2 balanced groups for desktop 2-col display.
 	$spec_half    = !empty($all_specs) ? (int) ceil(count($all_specs) / 2) : 0;
@@ -159,35 +163,52 @@ while (have_posts()) :
 					<?php endif; ?>
 
 					<!-- Vùng hành động chính -->
-					<?php if ($has_price) : ?>
-						<div class="jvs-pdp-actions">
-							<?php woocommerce_template_single_add_to_cart(); ?>
+					<div class="jvs-pdp-actions">
+						<?php if ($has_price) :
+							$buy_now_url = function_exists('wc_get_checkout_url')
+								? add_query_arg('add-to-cart', $product_id, wc_get_checkout_url())
+								: $quote_url;
+						?>
+							<div class="jvs-pdp-cart-row">
+								<?php woocommerce_template_single_add_to_cart(); ?>
+							</div>
+							<a href="<?php echo esc_url($buy_now_url); ?>" class="jvs-btn jvs-btn-quote-outline">
+								Mua ngay
+							</a>
+						<?php else : ?>
+							<a href="<?php echo esc_url($quote_url); ?>" class="jvs-btn jvs-btn-quote">
+								+ Thêm vào danh sách báo giá
+							</a>
+						<?php endif; ?>
+
+						<button type="button" class="jvs-btn jvs-btn-print" onclick="jvsPdpOpenQuoteModal()">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+							In báo giá
+						</button>
+					</div>
+
+					<!-- Box Đầu mối hỗ trợ B2B -->
+					<div class="jvs-pdp-support-box">
+						<div class="jvs-pdp-support-title">Đầu mối hỗ trợ B2B</div>
+						<div class="jvs-pdp-support-rows">
+							<div class="jvs-pdp-support-row">
+								<span>Tư vấn kỹ thuật:</span>
+								<a href="tel:<?php echo esc_attr($tech_digits); ?>"><?php echo esc_html($tech_phone); ?></a>
+							</div>
+							<div class="jvs-pdp-support-row">
+								<span>Kinh doanh dự án:</span>
+								<a href="tel:<?php echo esc_attr($sales_digits); ?>"><?php echo esc_html($sales_phone); ?></a>
+							</div>
 						</div>
-						<div class="jvs-pdp-consult-row">
+						<div class="jvs-pdp-support-actions">
+							<a href="<?php echo esc_url($zalo_url); ?>" target="_blank" rel="noopener noreferrer" class="jvs-pdp-zalo-btn">
+								Chat Zalo B2B
+							</a>
 							<a href="<?php echo esc_url($quote_url); ?>" class="jvs-link">
-								Tư vấn kỹ thuật &amp; khảo sát lắp đặt &rarr;
+								Yêu cầu khảo sát &amp; lắp đặt →
 							</a>
 						</div>
-					<?php else : ?>
-						<div class="jvs-pdp-actions">
-							<a href="<?php echo esc_url($quote_url); ?>" class="jvs-btn jvs-btn-primary" style="flex: 1; min-width: 220px;">
-								Yêu cầu báo giá
-							</a>
-							<?php if ($hotline !== '') : ?>
-								<a href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $hotline)); ?>" class="jvs-btn jvs-btn-secondary">
-									Gọi tư vấn <?php echo esc_html($hotline); ?>
-								</a>
-							<?php endif; ?>
-						</div>
-						<div class="jvs-pdp-consult-row">
-							<button type="button" class="jvs-link" onclick="window.print()">
-								In báo giá
-							</button>
-							<a href="<?php echo esc_url($quote_url); ?>" class="jvs-link">
-								Tư vấn kỹ thuật &amp; khảo sát lắp đặt &rarr;
-							</a>
-						</div>
-					<?php endif; ?>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -255,36 +276,43 @@ while (have_posts()) :
 					<!-- Tab 3: Vật tư, linh kiện (chỉ hiện khi có sản phẩm liên kết) -->
 					<?php if (!empty($linked_parts)) : ?>
 						<div id="jvs-pdp-tab-parts" class="jvs-tab-panel">
-							<div class="jvs-catalog">
-								<div class="jvs-catalog-grid">
-									<?php foreach ($linked_parts as $part) :
-										$p_url   = $part->get_permalink();
-										$p_name  = $part->get_name();
-										$p_brand = jvs_catalog_get_brand_label($part->get_id());
-										$p_img   = jvs_catalog_get_product_image_url($part);
-										$p_price = jvs_catalog_get_price_html($part);
-										$p_stock = jvs_catalog_get_stock_badge($part);
-									?>
-										<article class="jvs-product-card">
-											<div class="jvs-product-top">
-												<a class="jvs-product-media" href="<?php echo esc_url($p_url); ?>">
-													<img src="<?php echo esc_url($p_img); ?>" alt="<?php echo esc_attr($p_name); ?>" loading="lazy">
-												</a>
-												<?php if ($p_brand !== '') : ?>
-													<div class="jvs-product-brand"><?php echo esc_html($p_brand); ?></div>
+							<div class="jvs-b2b-grid">
+								<?php foreach ($linked_parts as $part) :
+									$card = jvs_pdp_get_card_data($part);
+								?>
+									<article class="jvs-b2b-card">
+										<a class="jvs-b2b-card__media" href="<?php echo esc_url($card['url']); ?>">
+											<span class="jvs-b2b-card__badge"><?php echo esc_html($card['badge']); ?></span>
+											<?php if ($card['image'] !== '') : ?>
+												<img src="<?php echo esc_url($card['image']); ?>" alt="<?php echo esc_attr($card['title']); ?>" loading="lazy">
+											<?php endif; ?>
+										</a>
+										<div class="jvs-b2b-card__body">
+											<div class="jvs-b2b-card__meta"><?php echo esc_html($card['meta']); ?></div>
+											<h3 class="jvs-b2b-card__title">
+												<a href="<?php echo esc_url($card['url']); ?>"><?php echo esc_html($card['title']); ?></a>
+											</h3>
+											<?php if (!empty($card['specs'])) : ?>
+												<ul class="jvs-b2b-card__specs">
+													<?php foreach ($card['specs'] as $sp) : ?>
+														<li><?php echo esc_html($sp); ?></li>
+													<?php endforeach; ?>
+												</ul>
+											<?php endif; ?>
+										</div>
+										<div class="jvs-b2b-card__footer">
+											<div class="jvs-b2b-card__price-col">
+												<?php if ($card['has_price']) : ?>
+													<div class="jvs-b2b-card__price"><?php echo wp_kses_post($card['price_html']); ?></div>
+												<?php else : ?>
+													<span class="jvs-b2b-card__price-label">Giá tham khảo</span>
+													<span class="jvs-b2b-card__price-contact">Liên hệ</span>
 												<?php endif; ?>
-												<h3 class="jvs-product-title"><a href="<?php echo esc_url($p_url); ?>"><?php echo esc_html($p_name); ?></a></h3>
 											</div>
-											<div class="jvs-product-footer">
-												<div class="jvs-price-row">
-													<span class="jvs-price"><?php echo wp_kses_post($p_price); ?></span>
-													<span class="jvs-badge <?php echo esc_attr($p_stock['class']); ?>"><?php echo esc_html($p_stock['label']); ?></span>
-												</div>
-												<a href="<?php echo esc_url($p_url); ?>" class="jvs-btn jvs-btn-ghost">Xem chi tiết</a>
-											</div>
-										</article>
-									<?php endforeach; ?>
-								</div>
+											<a href="<?php echo esc_url($card['quote_url']); ?>" class="jvs-b2b-card__quote-btn">+ Báo giá</a>
+										</div>
+									</article>
+								<?php endforeach; ?>
 							</div>
 						</div>
 					<?php endif; ?>
@@ -374,7 +402,7 @@ while (have_posts()) :
 			</div>
 		</section>
 
-		<!-- Sản phẩm liên quan (tái sử dụng thẻ catalog JVS) -->
+		<!-- Sản phẩm liên quan (đồng bộ Card sản phẩm B2B trang chủ) -->
 		<?php if (!empty($related_ids)) : ?>
 			<section class="jvs-pdp-section jvs-pdp-related">
 				<div class="jvs-container">
@@ -383,50 +411,47 @@ while (have_posts()) :
 						<a href="<?php echo esc_url($shop_url); ?>" class="jvs-link">Xem tất cả &rarr;</a>
 					</div>
 
-					<div class="jvs-catalog">
-						<div class="jvs-catalog-grid">
-							<?php foreach ($related_ids as $rel_id) :
-								$rel = wc_get_product($rel_id);
-								if (!$rel instanceof WC_Product) {
-									continue;
-								}
-								$r_url   = $rel->get_permalink();
-								$r_name  = $rel->get_name();
-								$r_brand = jvs_catalog_get_brand_label($rel->get_id());
-								$r_img   = jvs_catalog_get_product_image_url($rel);
-								$r_price = jvs_catalog_get_price_html($rel);
-								$r_stock = jvs_catalog_get_stock_badge($rel);
-								$r_sku   = $rel->get_sku();
-							?>
-								<article class="jvs-product-card">
-									<div class="jvs-product-top">
-										<a class="jvs-product-media" href="<?php echo esc_url($r_url); ?>">
-											<?php if ($r_img !== '') : ?>
-												<img src="<?php echo esc_url($r_img); ?>" alt="<?php echo esc_attr($r_name); ?>" loading="lazy">
-											<?php endif; ?>
-										</a>
-										<?php if ($r_brand !== '') : ?>
-											<div class="jvs-product-brand"><?php echo esc_html($r_brand); ?></div>
-										<?php endif; ?>
-										<h3 class="jvs-product-title">
-											<a href="<?php echo esc_url($r_url); ?>"><?php echo esc_html($r_name); ?></a>
-										</h3>
-										<?php if ($r_sku !== '') : ?>
-											<div class="jvs-product-sku">Model/SKU: <?php echo esc_html($r_sku); ?></div>
+					<div class="jvs-b2b-grid">
+						<?php foreach ($related_ids as $rel_id) :
+							$rel = wc_get_product($rel_id);
+							if (!$rel instanceof WC_Product) {
+								continue;
+							}
+							$card = jvs_pdp_get_card_data($rel);
+						?>
+							<article class="jvs-b2b-card">
+								<a class="jvs-b2b-card__media" href="<?php echo esc_url($card['url']); ?>">
+									<span class="jvs-b2b-card__badge"><?php echo esc_html($card['badge']); ?></span>
+									<?php if ($card['image'] !== '') : ?>
+										<img src="<?php echo esc_url($card['image']); ?>" alt="<?php echo esc_attr($card['title']); ?>" loading="lazy">
+									<?php endif; ?>
+								</a>
+								<div class="jvs-b2b-card__body">
+									<div class="jvs-b2b-card__meta"><?php echo esc_html($card['meta']); ?></div>
+									<h3 class="jvs-b2b-card__title">
+										<a href="<?php echo esc_url($card['url']); ?>"><?php echo esc_html($card['title']); ?></a>
+									</h3>
+									<?php if (!empty($card['specs'])) : ?>
+										<ul class="jvs-b2b-card__specs">
+											<?php foreach ($card['specs'] as $sp) : ?>
+												<li><?php echo esc_html($sp); ?></li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+								</div>
+								<div class="jvs-b2b-card__footer">
+									<div class="jvs-b2b-card__price-col">
+										<?php if ($card['has_price']) : ?>
+											<div class="jvs-b2b-card__price"><?php echo wp_kses_post($card['price_html']); ?></div>
+										<?php else : ?>
+											<span class="jvs-b2b-card__price-label">Giá tham khảo</span>
+											<span class="jvs-b2b-card__price-contact">Liên hệ</span>
 										<?php endif; ?>
 									</div>
-									<div class="jvs-product-footer">
-										<div class="jvs-price-row">
-											<span class="jvs-price"><?php echo wp_kses_post($r_price); ?></span>
-											<span class="jvs-badge <?php echo esc_attr($r_stock['class']); ?>">
-												<?php echo esc_html($r_stock['label']); ?>
-											</span>
-										</div>
-										<a href="<?php echo esc_url($r_url); ?>" class="jvs-btn jvs-btn-ghost">Xem chi tiết</a>
-									</div>
-								</article>
-							<?php endforeach; ?>
-						</div>
+									<a href="<?php echo esc_url($card['quote_url']); ?>" class="jvs-b2b-card__quote-btn">+ Báo giá</a>
+								</div>
+							</article>
+						<?php endforeach; ?>
 					</div>
 				</div>
 			</section>
@@ -438,8 +463,164 @@ while (have_posts()) :
 			<img id="jvs-pdp-lightbox-img" src="" alt="<?php echo esc_attr($product_name); ?>">
 		</div>
 
+		<!-- Modal Thông tin khách hàng (In báo giá) -->
+		<div id="jvs-quote-modal" class="jvs-quote-modal" role="dialog" aria-modal="true" aria-labelledby="jvs-quote-modal-title" hidden>
+			<div class="jvs-quote-modal__backdrop" onclick="jvsPdpCloseQuoteModal()"></div>
+			<div class="jvs-quote-modal__dialog">
+				<button type="button" class="jvs-quote-modal__close" onclick="jvsPdpCloseQuoteModal()" aria-label="Đóng">&times;</button>
+				<h2 id="jvs-quote-modal-title" class="jvs-quote-modal__title">Thông tin khách hàng</h2>
+				<form id="jvs-quote-modal-form" class="jvs-quote-modal__form" novalidate>
+					<input type="hidden" name="action" value="jvs_pdp_print_quote">
+					<input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('jvs_pdp_quote_nonce')); ?>">
+					<input type="hidden" name="product_id" value="<?php echo esc_attr($product_id); ?>">
+					<input type="hidden" name="product_name" value="<?php echo esc_attr($clean_name); ?>">
+					<input type="hidden" name="product_sku" value="<?php echo esc_attr($clean_sku); ?>">
+
+					<label class="jvs-quote-modal__field">
+						<span>Tên khách hàng: <strong style="color:#E11D48;">*</strong></span>
+						<input type="text" name="customer_name" id="jvs-qm-name" required placeholder="Nhập họ tên hoặc tên đơn vị">
+					</label>
+
+					<label class="jvs-quote-modal__field">
+						<span>Số điện thoại: <strong style="color:#E11D48;">*</strong></span>
+						<input type="tel" name="customer_phone" id="jvs-qm-phone" required placeholder="Nhập số điện thoại liên hệ">
+					</label>
+
+					<label class="jvs-quote-modal__field">
+						<span>Email:</span>
+						<input type="email" name="customer_email" id="jvs-qm-email" placeholder="Nhập email nhận báo giá (không bắt buộc)">
+					</label>
+
+					<p id="jvs-quote-modal-error" class="jvs-quote-modal__error" hidden></p>
+
+					<button type="submit" id="jvs-quote-modal-submit" class="jvs-quote-modal__submit">
+						XÁC NHẬN VÀ IN BÁO GIÁ
+					</button>
+				</form>
+			</div>
+		</div>
+
+		<!-- Mẫu Phiếu Báo Giá A4 (chỉ hiển thị khi in / Save as PDF) -->
+		<div id="jvs-print-sheet" class="jvs-print-sheet" aria-hidden="true">
+			<div class="jvs-print-sheet__header">
+				<img src="<?php echo esc_url(content_url('/uploads/2026/12/LOGO-2025-thiet-bi-giao-duc-van-phong-nen-trang-1.png')); ?>" alt="JVS" class="jvs-print-sheet__logo">
+				<div class="jvs-print-sheet__company">
+					<strong>CÔNG TY CỔ PHẦN PHÂN PHỐI QUỐC TẾ JVS</strong>
+					<div>Thiết bị giáo dục, thiết bị văn phòng &amp; giải pháp công nghệ B2B</div>
+					<div>Tư vấn kỹ thuật: <?php echo esc_html($tech_phone); ?> | Kinh doanh dự án: <?php echo esc_html($sales_phone); ?></div>
+				</div>
+			</div>
+
+			<h1 class="jvs-print-sheet__heading">BẢNG BÁO GIÁ THIẾT BỊ</h1>
+			<div class="jvs-print-sheet__date">Ngày lập: <?php echo esc_html(wp_date('d/m/Y')); ?></div>
+
+			<div class="jvs-print-sheet__customer">
+				<div><strong>Kính gửi:</strong> <span id="jvs-ps-name">—</span></div>
+				<div><strong>Điện thoại:</strong> <span id="jvs-ps-phone">—</span></div>
+				<div><strong>Email:</strong> <span id="jvs-ps-email">—</span></div>
+			</div>
+
+			<table class="jvs-print-sheet__table">
+				<thead>
+					<tr>
+						<th>Tên thiết bị</th>
+						<th>Model / SKU</th>
+						<th>Đơn giá</th>
+						<th>Tình trạng</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><?php echo esc_html($product_name); ?></td>
+						<td><?php echo esc_html($sku !== '' ? $sku : '—'); ?></td>
+						<td><?php echo wp_kses_post($price_html); ?></td>
+						<td><?php echo esc_html($stock_badge['label']); ?></td>
+					</tr>
+				</tbody>
+			</table>
+
+			<?php if (!empty($all_specs)) : ?>
+				<div class="jvs-print-sheet__specs-title">Thông số kỹ thuật chi tiết</div>
+				<table class="jvs-print-sheet__specs">
+					<tbody>
+						<?php foreach (array_slice($all_specs, 0, 14) as $row) : ?>
+							<tr>
+								<th><?php echo esc_html($row['label']); ?></th>
+								<td><?php echo esc_html($row['value']); ?></td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			<?php endif; ?>
+		</div>
+
 		<?php do_action('woocommerce_after_single_product'); ?>
 	</div>
+
+	<script>
+	function jvsPdpOpenQuoteModal() {
+		var modal = document.getElementById('jvs-quote-modal');
+		if (!modal) return;
+		modal.hidden = false;
+		document.body.style.overflow = 'hidden';
+		var nameInput = document.getElementById('jvs-qm-name');
+		if (nameInput) setTimeout(function () { nameInput.focus(); }, 30);
+	}
+
+	function jvsPdpCloseQuoteModal() {
+		var modal = document.getElementById('jvs-quote-modal');
+		if (!modal) return;
+		modal.hidden = true;
+		document.body.style.overflow = '';
+	}
+
+	(function () {
+		var form = document.getElementById('jvs-quote-modal-form');
+		var errEl = document.getElementById('jvs-quote-modal-error');
+		var submitBtn = document.getElementById('jvs-quote-modal-submit');
+		if (!form) return;
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var name = document.getElementById('jvs-qm-name').value.trim();
+			var phone = document.getElementById('jvs-qm-phone').value.trim();
+			var email = document.getElementById('jvs-qm-email').value.trim();
+
+			if (!name || !phone) {
+				errEl.textContent = 'Vui lòng nhập đầy đủ Tên khách hàng và Số điện thoại.';
+				errEl.hidden = false;
+				return;
+			}
+			errEl.hidden = true;
+			submitBtn.disabled = true;
+			submitBtn.textContent = 'ĐANG XỬ LÝ...';
+
+			document.getElementById('jvs-ps-name').textContent = name;
+			document.getElementById('jvs-ps-phone').textContent = phone;
+			document.getElementById('jvs-ps-email').textContent = email || '—';
+
+			fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>', {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: new FormData(form)
+			})
+				.catch(function () { return null; })
+				.finally(function () {
+					submitBtn.disabled = false;
+					submitBtn.textContent = 'XÁC NHẬN VÀ IN BÁO GIÁ';
+					jvsPdpCloseQuoteModal();
+					setTimeout(function () { window.print(); }, 150);
+				});
+		});
+
+		document.addEventListener('keydown', function (e) {
+			var modal = document.getElementById('jvs-quote-modal');
+			if (e.key === 'Escape' && modal && !modal.hidden) {
+				jvsPdpCloseQuoteModal();
+			}
+		});
+	})();
+	</script>
 
 	<script>
 	function jvsPdpSwapImg(btn, fullSrc) {
