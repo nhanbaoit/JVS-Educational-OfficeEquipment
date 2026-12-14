@@ -16,6 +16,9 @@ do_action('blocksy:content:bottom');
 
 $jvs_logo_url = content_url('/uploads/2026/12/LOGO-2025-thiet-bi-giao-duc-van-phong-nen-trang-1.png');
 $jvs_hotline = trim((string) get_option('jvs_hotline', ''));
+if ($jvs_hotline === '') {
+	$jvs_hotline = '028 3868 0000';
+}
 $jvs_email   = trim((string) get_option('jvs_email', ''));
 $jvs_address = trim((string) get_option('jvs_address', ''));
 ?>

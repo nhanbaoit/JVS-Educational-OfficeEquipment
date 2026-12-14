@@ -13,9 +13,14 @@ $settings = jvs_get_home_settings();
 $h        = $settings['hero'];
 ?>
 <section class="jvs-hero" aria-label="Giới thiệu JVS">
-	<div class="jvs-container">
-		<div class="jvs-hero__bento">
-			<div class="jvs-hero__main">
+	<div class="jvs-hero__bento">
+		<div class="jvs-hero__main">
+			<?php if (!empty($h['image'])) : ?>
+				<div class="jvs-hero__bg" aria-hidden="true">
+					<img src="<?php echo esc_url($h['image']); ?>" alt="">
+				</div>
+			<?php endif; ?>
+			<div class="jvs-container jvs-hero__inner">
 				<div class="jvs-hero__content">
 					<h1 class="jvs-hero__title"><?php echo esc_html($h['title']); ?></h1>
 					<p class="jvs-hero__desc"><?php echo esc_html($h['desc']); ?></p>
@@ -23,37 +28,6 @@ $h        = $settings['hero'];
 						<?php echo esc_html($h['btn_text']); ?>
 					</a>
 				</div>
-				<div class="jvs-hero__media">
-					<?php if (!empty($h['image'])) : ?>
-						<img src="<?php echo esc_url($h['image']); ?>" alt="<?php echo esc_attr($h['title']); ?>">
-					<?php endif; ?>
-				</div>
-			</div>
-
-			<div class="jvs-hero__side">
-				<a class="jvs-hero__side-card" href="<?php echo esc_url($h['side1_url']); ?>">
-					<div>
-						<h2 class="jvs-hero__side-title"><?php echo esc_html($h['side1_title']); ?></h2>
-						<span class="jvs-hero__side-link">Xem giải pháp &rarr;</span>
-					</div>
-					<div class="jvs-hero__side-img">
-						<?php if (!empty($h['side1_image'])) : ?>
-							<img src="<?php echo esc_url($h['side1_image']); ?>" alt="<?php echo esc_attr($h['side1_title']); ?>">
-						<?php endif; ?>
-					</div>
-				</a>
-
-				<a class="jvs-hero__side-card" href="<?php echo esc_url($h['side2_url']); ?>">
-					<div>
-						<h2 class="jvs-hero__side-title"><?php echo esc_html($h['side2_title']); ?></h2>
-						<span class="jvs-hero__side-link">Xem giải pháp &rarr;</span>
-					</div>
-					<div class="jvs-hero__side-img">
-						<?php if (!empty($h['side2_image'])) : ?>
-							<img src="<?php echo esc_url($h['side2_image']); ?>" alt="<?php echo esc_attr($h['side2_title']); ?>">
-						<?php endif; ?>
-					</div>
-				</a>
 			</div>
 		</div>
 	</div>

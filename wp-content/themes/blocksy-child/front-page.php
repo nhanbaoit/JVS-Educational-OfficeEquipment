@@ -16,11 +16,9 @@ get_header();
 <div class="jvs-home">
 	<?php
 	get_template_part('template-parts/home/hero-bento');
-	get_template_part('template-parts/home/commitments');
 	echo do_shortcode('[jvs_home_categories]');
 	echo do_shortcode('[jvs_home_products]');
 	get_template_part('template-parts/home/solutions');
-	get_template_part('template-parts/home/process');
 	echo do_shortcode('[jvs_home_projects]');
 	echo do_shortcode('[jvs_home_news]');
 	echo do_shortcode('[jvs_home_brands]');

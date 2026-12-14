@@ -12,6 +12,9 @@ if (!defined('ABSPATH')) {
 $jvs_logo_url = content_url('/uploads/2026/12/LOGO-2025-thiet-bi-giao-duc-van-phong-nen-trang-1.png');
 
 $jvs_hotline     = trim((string) get_option('jvs_hotline', ''));
+if ($jvs_hotline === '') {
+	$jvs_hotline = '028 3868 0000';
+}
 $jvs_contact_url = home_url('/lien-he/');
 $jvs_cart_url    = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/cart/');
 $jvs_cart_count  = (function_exists('WC') && WC()->cart) ? (int) WC()->cart->get_cart_contents_count() : 0;
@@ -62,7 +65,7 @@ if (function_exists('wp_body_open')) {
 						type="search"
 						name="s"
 						value="<?php echo esc_attr(get_search_query()); ?>"
-						placeholder="Tìm theo tên, model, thương hiệu..."
+						placeholder="Tìm sản phẩm, model..."
 					>
 					<input type="hidden" name="post_type" value="product">
 					<button class="jvs-header__search-btn" type="submit" aria-label="Tìm kiếm">
@@ -74,29 +77,8 @@ if (function_exists('wp_body_open')) {
 				</form>
 
 				<div class="jvs-header__actions">
-					<?php if ($jvs_hotline !== '') : ?>
-						<a class="jvs-header__hotline" href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $jvs_hotline)); ?>">
-							<svg class="jvs-header__hotline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-							</svg>
-							<span>
-								<span class="jvs-header__hotline-label">Hotline</span>
-								<span class="jvs-header__hotline-val"><?php echo esc_html($jvs_hotline); ?></span>
-							</span>
-						</a>
-					<?php endif; ?>
-
 					<a class="jvs-header__quote-btn" href="<?php echo esc_url($jvs_contact_url); ?>">
 						Yêu cầu báo giá
-					</a>
-
-					<a class="jvs-header__support" href="<?php echo esc_url($jvs_contact_url); ?>">
-						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-							<circle cx="12" cy="12" r="10"></circle>
-							<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-							<line x1="12" y1="17" x2="12.01" y2="17"></line>
-						</svg>
-						<span>Hỗ trợ</span>
 					</a>
 
 					<a class="jvs-header__cart" href="<?php echo esc_url($jvs_cart_url); ?>" aria-label="Giỏ hàng">
@@ -106,6 +88,16 @@ if (function_exists('wp_body_open')) {
 							<path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
 						</svg>
 						<span class="jvs-header__cart-count"><?php echo esc_html($jvs_cart_count); ?></span>
+					</a>
+
+					<a class="jvs-header__hotline" href="tel:<?php echo esc_attr(preg_replace('/[^0-9+]/', '', $jvs_hotline)); ?>">
+						<svg class="jvs-header__hotline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+						</svg>
+						<span>
+							<span class="jvs-header__hotline-label">Hotline</span>
+							<span class="jvs-header__hotline-val"><?php echo esc_html($jvs_hotline); ?></span>
+						</span>
 					</a>
 
 					<button

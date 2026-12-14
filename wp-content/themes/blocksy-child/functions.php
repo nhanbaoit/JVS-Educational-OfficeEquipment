@@ -20,7 +20,7 @@ function jvs_blocksy_child_enqueue_styles()
 		'blocksy-child-style',
 		get_stylesheet_uri(),
 		array('ct-main-styles'),
-		$theme_version
+		filemtime(get_stylesheet_directory() . '/style.css')
 	);
 
 	if (is_front_page()) {
