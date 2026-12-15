@@ -11,7 +11,13 @@ if (!defined('ABSPATH')) {
 
 $settings  = jvs_get_home_settings();
 $h         = $settings['hero'];
-$image_url = $h['image'];
+$args      = isset($args) && is_array($args) ? $args : array();
+
+$hero_title    = !empty($args['title']) ? (string) $args['title'] : ($h['title'] ?? '');
+$hero_desc     = !empty($args['desc']) ? (string) $args['desc'] : ($h['desc'] ?? '');
+$hero_btn_text = !empty($args['btn_text']) ? (string) $args['btn_text'] : ($h['btn_text'] ?? '');
+$hero_btn_url  = !empty($args['btn_url']) ? (string) $args['btn_url'] : ($h['btn_url'] ?? '');
+$image_url     = !empty($args['image']) ? (string) $args['image'] : ($h['image'] ?? '');
 
 if ($image_url === content_url('/uploads/2026/12/Ricoh-A6510.jpg')) {
 	$image_url = content_url('/uploads/2026/12/jvs-du-an-tieu-hoc-hoang-van-thu.jpg');
@@ -27,10 +33,10 @@ if ($image_url === content_url('/uploads/2026/12/Ricoh-A6510.jpg')) {
 			<?php endif; ?>
 			<div class="jvs-container jvs-hero__inner">
 				<div class="jvs-hero__content">
-					<h1 class="jvs-hero__title"><?php echo esc_html($h['title']); ?></h1>
-					<p class="jvs-hero__desc"><?php echo esc_html($h['desc']); ?></p>
-					<a class="jvs-btn jvs-btn--primary" href="<?php echo esc_url($h['btn_url']); ?>">
-						<?php echo esc_html($h['btn_text']); ?>
+					<h1 class="jvs-hero__title"><?php echo esc_html($hero_title); ?></h1>
+					<p class="jvs-hero__desc"><?php echo esc_html($hero_desc); ?></p>
+					<a class="jvs-btn jvs-btn--primary" href="<?php echo esc_url($hero_btn_url); ?>">
+						<?php echo esc_html($hero_btn_text); ?>
 					</a>
 				</div>
 			</div>

@@ -1775,3 +1775,19 @@ body.home [data-vertical-spacing] {
 .jvs-home--catalog-v2 .jvs-product-card__price :is(ins, del) {
   margin-inline: 0;
 }
+
+/* Gutenberg editor preview sync for JVS Home Dynamic Blocks */
+.editor-styles-wrapper .is-root-container:has(.jvs-home-block-editor) {
+  max-width: 1280px !important;
+  margin-inline: auto !important;
+}
+
+.editor-styles-wrapper .jvs-home-block-editor {
+  max-width: 100% !important;
+  width: 100%;
+}
+
+.editor-styles-wrapper .jvs-home-block-editor a,
+.editor-styles-wrapper .jvs-home-block-editor button {
+  pointer-events: none;
+}
