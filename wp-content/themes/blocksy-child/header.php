@@ -136,6 +136,8 @@ if (function_exists('wp_body_open')) {
 								$is_active = true;
 							} elseif ($item['slug'] === 'tin-tuc' && (is_page('tin-tuc') || is_singular('post') || (is_home() && !is_front_page()))) {
 								$is_active = true;
+							} elseif ($item['slug'] === 'du-an' && (is_page('du-an') || is_singular('jvs_project'))) {
+								$is_active = true;
 							} elseif (is_page($item['slug'])) {
 								$is_active = true;
 							}

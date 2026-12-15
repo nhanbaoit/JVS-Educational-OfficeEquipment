@@ -106,7 +106,7 @@ add_action('wp_enqueue_scripts', 'jvs_blocksy_child_enqueue_pdp_styles', 25);
  * Disable Blocksy default page hero/title on custom-headed JVS pages so our H1 is the sole H1.
  */
 add_filter('blocksy:hero:enabled', function ($enabled) {
-	if (is_front_page() || is_page(array('gioi-thieu', 'giai-phap', 'du-an')) || (function_exists('jvs_is_catalog_page') && jvs_is_catalog_page()) || (function_exists('is_product') && is_product())) {
+	if (is_front_page() || is_page(array('gioi-thieu', 'giai-phap', 'du-an')) || is_singular('jvs_project') || (function_exists('jvs_is_catalog_page') && jvs_is_catalog_page()) || (function_exists('is_product') && is_product())) {
 		return false;
 	}
 	return $enabled;
@@ -141,6 +141,7 @@ require_once get_stylesheet_directory() . '/inc/jvs-contact-form.php';
 require_once get_stylesheet_directory() . '/inc/jvs-shortcodes.php';
 require_once get_stylesheet_directory() . '/inc/jvs-catalog.php';
 require_once get_stylesheet_directory() . '/inc/jvs-pdp.php';
+require_once get_stylesheet_directory() . '/inc/jvs-projects.php';
 if (file_exists(get_stylesheet_directory() . '/inc/jvs-patterns.php')) {
 	require_once get_stylesheet_directory() . '/inc/jvs-patterns.php';
 }
@@ -152,7 +153,7 @@ add_action('wp_enqueue_scripts', function () {
 		$script = '/assets/js/jvs-contact.js';
 		wp_enqueue_script('jvs-contact', get_stylesheet_directory_uri() . $script, array('jquery'), filemtime(get_stylesheet_directory() . $script), true);
 	}
-	if (is_page(array('giai-phap', 'du-an'))) {
+	if (is_page(array('giai-phap', 'du-an')) || is_singular('jvs_project')) {
 		$file = '/assets/css/jvs-inner-pages.css';
 		wp_enqueue_style('jvs-inner-pages-style', get_stylesheet_directory_uri() . $file, array('jvs-layout-style'), filemtime(get_stylesheet_directory() . $file));
 	}
