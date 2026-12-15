@@ -383,6 +383,13 @@ function jvs_render_home_settings_page()
 			update_option('jvs_contact_map_url', esc_url_raw($post['jvs_contact_map_url'] ?? ''));
 			update_option('jvs_contact_form_heading', sanitize_text_field($post['jvs_contact_form_heading'] ?? ''));
 			update_option('jvs_contact_form_lead', sanitize_text_field($post['jvs_contact_form_lead'] ?? ''));
+			if (isset($post['jvs_news_layout'])) {
+				$allowed_news = array('editorial', 'hover_zoom', 'image_overlay');
+				$news_layout  = sanitize_key($post['jvs_news_layout']);
+				update_option('jvs_news_layout', in_array($news_layout, $allowed_news, true) ? $news_layout : 'editorial');
+				update_option('jvs_news_heading', sanitize_text_field($post['jvs_news_heading'] ?? ''));
+				update_option('jvs_news_lead', sanitize_text_field($post['jvs_news_lead'] ?? ''));
+			}
 		}
 
 		if (isset($post['contact_guide']) && is_array($post['contact_guide'])) {
@@ -653,6 +660,27 @@ function jvs_render_home_settings_page()
 							<th scope="row"><label for="jvs_contact_hours">Giờ làm việc</label></th>
 							<td><input id="jvs_contact_hours" name="jvs_contact_hours" type="text" class="large-text"
 									value="<?php echo esc_attr(get_option('jvs_contact_hours', '')); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="jvs_news_layout">Kiểu hiển thị trang Tin tức (/tin-tuc/)</label></th>
+							<td>
+								<?php $current_news_layout = get_option('jvs_news_layout', 'editorial'); ?>
+								<select id="jvs_news_layout" name="jvs_news_layout">
+									<option value="editorial" <?php selected($current_news_layout, 'editorial'); ?>>Mẫu 1: Editorial 3 cột (1 bài ảnh nổi bật + 2 cột danh sách)</option>
+									<option value="hover_zoom" <?php selected($current_news_layout, 'hover_zoom'); ?>>Mẫu 2: Lưới 2 cột Hover Zoom + gạch chân + nhãn chuyên mục</option>
+									<option value="image_overlay" <?php selected($current_news_layout, 'image_overlay'); ?>>Mẫu 3: Lưới 2 cột Image Overlay (tác giả + tiêu đề trên ảnh)</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="jvs_news_heading">Tiêu đề trang Tin tức</label></th>
+							<td><input id="jvs_news_heading" name="jvs_news_heading" type="text" class="regular-text"
+									value="<?php echo esc_attr(get_option('jvs_news_heading', 'Tin tức & Tư vấn')); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="jvs_news_lead">Mô tả trang Tin tức</label></th>
+							<td><input id="jvs_news_lead" name="jvs_news_lead" type="text" class="large-text"
+									value="<?php echo esc_attr(get_option('jvs_news_lead', 'Cập nhật xu hướng công nghệ giáo dục, giải pháp phòng họp thông minh và văn phòng số từ JVS.')); ?>"></td>
 						</tr>
 						<tr>
 							<th scope="row"><label for="jvs_contact_map_url">Link nhúng Google Maps</label></th>
