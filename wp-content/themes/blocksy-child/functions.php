@@ -139,6 +139,9 @@ add_filter('wp_kses_allowed_html', function ($tags, $context) {
 require_once get_stylesheet_directory() . '/inc/jvs-home-settings.php';
 require_once get_stylesheet_directory() . '/inc/jvs-contact-form.php';
 require_once get_stylesheet_directory() . '/inc/jvs-shortcodes.php';
+require_once get_stylesheet_directory() . '/inc/jvs-home-blocks.php';
+require_once get_stylesheet_directory() . '/inc/jvs-page-blocks.php';
+require_once get_stylesheet_directory() . '/inc/jvs-about-contact-blocks.php';
 require_once get_stylesheet_directory() . '/inc/jvs-catalog.php';
 require_once get_stylesheet_directory() . '/inc/jvs-pdp.php';
 require_once get_stylesheet_directory() . '/inc/jvs-projects.php';

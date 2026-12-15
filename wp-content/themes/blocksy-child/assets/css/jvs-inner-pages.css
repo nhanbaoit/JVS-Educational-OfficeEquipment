@@ -941,3 +941,21 @@
 		transform: none;
 	}
 }
+
+/* Gutenberg editor preview sync for JVS Page Dynamic Blocks */
+.editor-styles-wrapper .is-root-container:has(.jvs-page-block-editor) {
+	max-width: 1280px !important;
+	margin-inline: auto !important;
+}
+
+.editor-styles-wrapper .jvs-page-block-editor {
+	max-width: 100% !important;
+	width: 100%;
+}
+
+.editor-styles-wrapper .jvs-page-block-editor a,
+.editor-styles-wrapper .jvs-page-block-editor button,
+.editor-styles-wrapper .jvs-page-block-editor input,
+.editor-styles-wrapper .jvs-page-block-editor select {
+	pointer-events: none;
+}

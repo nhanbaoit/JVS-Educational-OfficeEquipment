@@ -564,7 +564,8 @@ function jvs_news_featured_list_shortcode($atts = array())
 						<a href="<?php echo esc_url($item['url']); ?>"><?php echo esc_html($item['title']); ?></a>
 					</h4>
 					<p class="jvs-news-featured-list__excerpt">
-						<?php echo esc_html(wp_trim_words($item['excerpt'], 18, '...')); ?></p>
+						<?php echo esc_html(wp_trim_words($item['excerpt'], 18, '...')); ?>
+					</p>
 				</article>
 			<?php endforeach; ?>
 		</div>
@@ -641,17 +642,17 @@ add_shortcode('jvs_news_follow_box', 'jvs_news_follow_box_shortcode');
 function jvs_news_by_category_shortcode($atts = array())
 {
 	$atts = shortcode_atts(array(
-		'category'  => '',
-		'title'     => '',
-		'count'     => 2,
-		'columns'   => 2,
+		'category' => '',
+		'title' => '',
+		'count' => 2,
+		'columns' => 2,
 		'show_more' => true,
 	), $atts, 'jvs_news_by_category');
 
 	$cat_slug = sanitize_title((string) $atts['category']);
-	$count    = max(1, (int) $atts['count']);
-	$columns  = max(1, min(3, (int) $atts['columns']));
-	$posts    = jvs_get_news_posts($count, $cat_slug);
+	$count = max(1, (int) $atts['count']);
+	$columns = max(1, min(3, (int) $atts['columns']));
+	$posts = jvs_get_news_posts($count, $cat_slug);
 
 	if (empty($posts)) {
 		return '<p class="jvs-news-empty">Chưa có bài viết nào trong chuyên mục này.</p>';
@@ -672,15 +673,17 @@ function jvs_news_by_category_shortcode($atts = array())
 	<section class="jvs-news-cat-section">
 		<div class="jvs-news-cat-section__head">
 			<h2 class="jvs-news-cat-section__title"><?php echo esc_html($heading); ?></h2>
-			<?php if ($show_more) : ?>
-				<a href="<?php echo esc_url($more_url); ?>" class="jvs-news-cat-section__more">Xem tất cả <span aria-hidden="true">&rsaquo;</span></a>
+			<?php if ($show_more): ?>
+				<a href="<?php echo esc_url($more_url); ?>" class="jvs-news-cat-section__more">Xem tất cả <span
+						aria-hidden="true">&rsaquo;</span></a>
 			<?php endif; ?>
 		</div>
 		<div class="jvs-news-cat-section__grid jvs-news-cat-section__grid--cols-<?php echo esc_attr((string) $columns); ?>">
-			<?php foreach ($posts as $item) : ?>
+			<?php foreach ($posts as $item): ?>
 				<article class="jvs-news-cat-card">
 					<a href="<?php echo esc_url($item['url']); ?>" class="jvs-news-cat-card__thumb">
-						<img src="<?php echo esc_url($item['image']); ?>" alt="<?php echo esc_attr($item['title']); ?>" loading="lazy">
+						<img src="<?php echo esc_url($item['image']); ?>" alt="<?php echo esc_attr($item['title']); ?>"
+							loading="lazy">
 					</a>
 					<div class="jvs-news-cat-card__cat"><?php echo esc_html(implode(' · ', $item['tags'])); ?></div>
 					<h3 class="jvs-news-cat-card__title">
@@ -706,22 +709,22 @@ add_shortcode('jvs_news_by_category', 'jvs_news_by_category_shortcode');
 function jvs_news_sidebar_category_shortcode($atts = array())
 {
 	$atts = shortcode_atts(array(
-		'title'    => 'Tin xem nhiều',
+		'title' => 'Tin xem nhiều',
 		'category' => '',
-		'count'    => 3,
-		'orderby'  => 'date',
+		'count' => 3,
+		'orderby' => 'date',
 	), $atts, 'jvs_news_sidebar_category');
 
 	$cat_slug = sanitize_title((string) $atts['category']);
-	$count    = max(1, (int) $atts['count']);
-	$orderby  = in_array($atts['orderby'], array('date', 'comment_count'), true) ? $atts['orderby'] : 'date';
+	$count = max(1, (int) $atts['count']);
+	$orderby = in_array($atts['orderby'], array('date', 'comment_count'), true) ? $atts['orderby'] : 'date';
 
 	$query_args = array(
-		'post_type'           => 'post',
-		'post_status'         => 'publish',
-		'posts_per_page'      => $count,
-		'orderby'             => $orderby,
-		'order'               => 'DESC',
+		'post_type' => 'post',
+		'post_status' => 'publish',
+		'posts_per_page' => $count,
+		'orderby' => $orderby,
+		'order' => 'DESC',
 		'ignore_sticky_posts' => true,
 	);
 	if ($cat_slug !== '') {
@@ -744,7 +747,7 @@ function jvs_news_sidebar_category_shortcode($atts = array())
 	<div class="jvs-news-widget">
 		<h3 class="jvs-news-widget__title"><?php echo esc_html((string) $atts['title']); ?></h3>
 		<div class="jvs-news-mini-list">
-			<?php foreach ($query->posts as $idx => $post) : ?>
+			<?php foreach ($query->posts as $idx => $post): ?>
 				<?php
 				$thumb = get_the_post_thumbnail_url($post->ID, 'thumbnail');
 				if (!$thumb) {
@@ -753,7 +756,8 @@ function jvs_news_sidebar_category_shortcode($atts = array())
 				?>
 				<a href="<?php echo esc_url(get_permalink($post->ID)); ?>" class="jvs-news-mini-item">
 					<div class="jvs-news-mini-item__thumb">
-						<img src="<?php echo esc_url($thumb); ?>" alt="<?php echo esc_attr(get_the_title($post)); ?>" loading="lazy">
+						<img src="<?php echo esc_url($thumb); ?>" alt="<?php echo esc_attr(get_the_title($post)); ?>"
+							loading="lazy">
 					</div>
 					<div class="jvs-news-mini-item__info">
 						<div class="jvs-news-mini-item__title"><?php echo esc_html(get_the_title($post)); ?></div>
@@ -778,36 +782,36 @@ add_shortcode('jvs_news_sidebar_category', 'jvs_news_sidebar_category_shortcode'
 function jvs_news_sidebar_products_shortcode($atts = array())
 {
 	$atts = shortcode_atts(array(
-		'title'  => 'Sản phẩm bán chạy',
-		'count'  => 4,
+		'title' => 'Sản phẩm bán chạy',
+		'count' => 4,
 		'source' => 'best_selling',
 	), $atts, 'jvs_news_sidebar_products');
 
-	$count  = max(1, (int) $atts['count']);
+	$count = max(1, (int) $atts['count']);
 	$source = (string) $atts['source'];
 
 	$query_args = array(
-		'post_type'           => 'product',
-		'post_status'         => 'publish',
-		'posts_per_page'      => $count,
+		'post_type' => 'product',
+		'post_status' => 'publish',
+		'posts_per_page' => $count,
 		'ignore_sticky_posts' => true,
 	);
 
 	if ($source === 'best_selling') {
 		$query_args['meta_key'] = 'total_sales';
-		$query_args['orderby']  = 'meta_value_num';
-		$query_args['order']    = 'DESC';
+		$query_args['orderby'] = 'meta_value_num';
+		$query_args['order'] = 'DESC';
 	} elseif ($source === 'featured') {
 		$query_args['tax_query'] = array(
 			array(
 				'taxonomy' => 'product_visibility',
-				'field'    => 'name',
-				'terms'    => 'featured',
+				'field' => 'name',
+				'terms' => 'featured',
 			),
 		);
 	} else {
 		$query_args['orderby'] = 'date';
-		$query_args['order']   = 'DESC';
+		$query_args['order'] = 'DESC';
 	}
 
 	$query = new WP_Query($query_args);
@@ -820,21 +824,23 @@ function jvs_news_sidebar_products_shortcode($atts = array())
 	<div class="jvs-news-widget">
 		<h3 class="jvs-news-widget__title"><?php echo esc_html((string) $atts['title']); ?></h3>
 		<div class="jvs-news-mini-list">
-			<?php foreach ($query->posts as $post) : ?>
+			<?php foreach ($query->posts as $post): ?>
 				<?php
 				$thumb = get_the_post_thumbnail_url($post->ID, 'thumbnail');
 				if (!$thumb) {
 					$thumb = function_exists('wc_placeholder_img_src') ? wc_placeholder_img_src('thumbnail') : '';
 				}
-				$terms    = get_the_terms($post->ID, 'product_cat');
+				$terms = get_the_terms($post->ID, 'product_cat');
 				$cat_name = (!is_wp_error($terms) && !empty($terms)) ? $terms[0]->name : 'Sản phẩm JVS';
-				$product  = function_exists('wc_get_product') ? wc_get_product($post->ID) : null;
-				$price    = ($product && $product->get_price() !== '') ? wp_strip_all_tags($product->get_price_html()) : 'Liên hệ';
+				$product = function_exists('wc_get_product') ? wc_get_product($post->ID) : null;
+				$price = ($product && $product->get_price() !== '') ? wp_strip_all_tags($product->get_price_html()) : 'Liên hệ';
 				?>
-				<a href="<?php echo esc_url(get_permalink($post->ID)); ?>" class="jvs-news-mini-item jvs-news-mini-item--product">
+				<a href="<?php echo esc_url(get_permalink($post->ID)); ?>"
+					class="jvs-news-mini-item jvs-news-mini-item--product">
 					<div class="jvs-news-mini-item__thumb jvs-news-mini-item__thumb--square">
-						<?php if ($thumb) : ?>
-							<img src="<?php echo esc_url($thumb); ?>" alt="<?php echo esc_attr(get_the_title($post)); ?>" loading="lazy">
+						<?php if ($thumb): ?>
+							<img src="<?php echo esc_url($thumb); ?>" alt="<?php echo esc_attr(get_the_title($post)); ?>"
+								loading="lazy">
 						<?php endif; ?>
 					</div>
 					<div class="jvs-news-mini-item__info">
@@ -896,10 +902,10 @@ function jvs_register_news_dynamic_blocks()
 		array('label' => '— Tất cả chuyên mục —', 'value' => ''),
 	);
 	$wp_cats = get_categories(array(
-		'taxonomy'   => 'category',
+		'taxonomy' => 'category',
 		'hide_empty' => false,
-		'orderby'    => 'name',
-		'order'      => 'ASC',
+		'orderby' => 'name',
+		'order' => 'ASC',
 	));
 	if (!is_wp_error($wp_cats)) {
 		foreach ($wp_cats as $cat) {
@@ -988,28 +994,28 @@ function jvs_register_news_dynamic_blocks()
 		),
 		'jvs/news-by-category' => array(
 			'render_callback' => 'jvs_news_by_category_shortcode',
-			'attributes'      => array(
-				'category'  => array('type' => 'string', 'default' => ''),
-				'title'     => array('type' => 'string', 'default' => ''),
-				'count'     => array('type' => 'number', 'default' => 2),
-				'columns'   => array('type' => 'number', 'default' => 2),
+			'attributes' => array(
+				'category' => array('type' => 'string', 'default' => ''),
+				'title' => array('type' => 'string', 'default' => ''),
+				'count' => array('type' => 'number', 'default' => 2),
+				'columns' => array('type' => 'number', 'default' => 2),
 				'show_more' => array('type' => 'boolean', 'default' => true),
 			),
 		),
 		'jvs/news-sidebar-category' => array(
 			'render_callback' => 'jvs_news_sidebar_category_shortcode',
-			'attributes'      => array(
-				'title'    => array('type' => 'string', 'default' => 'Tin xem nhiều'),
+			'attributes' => array(
+				'title' => array('type' => 'string', 'default' => 'Tin xem nhiều'),
 				'category' => array('type' => 'string', 'default' => ''),
-				'count'    => array('type' => 'number', 'default' => 3),
-				'orderby'  => array('type' => 'string', 'default' => 'date'),
+				'count' => array('type' => 'number', 'default' => 3),
+				'orderby' => array('type' => 'string', 'default' => 'date'),
 			),
 		),
 		'jvs/news-sidebar-products' => array(
 			'render_callback' => 'jvs_news_sidebar_products_shortcode',
-			'attributes'      => array(
-				'title'  => array('type' => 'string', 'default' => 'Sản phẩm bán chạy'),
-				'count'  => array('type' => 'number', 'default' => 4),
+			'attributes' => array(
+				'title' => array('type' => 'string', 'default' => 'Sản phẩm bán chạy'),
+				'count' => array('type' => 'number', 'default' => 4),
 				'source' => array('type' => 'string', 'default' => 'best_selling'),
 			),
 		),
@@ -1057,7 +1063,8 @@ add_action('add_meta_boxes_page', function ($post) {
 				- Tin tức</strong> để chọn trực quan các khối (có xem trước giao diện &amp; chỉnh số bài ở cột bên phải).</p>
 		<p style="margin:6px 0 0;font-size:12px;color:#475569">Gợi ý bố cục kiểu SOTA: Chèn block <strong>Columns
 				(66/33)</strong>, cột trái chọn <em>Danh sách bài viết + Phân trang</em>, cột phải kéo các block
-			<em>Sidebar</em>.</p>
+			<em>Sidebar</em>.
+		</p>
 		<?php
 		},
 		'page',

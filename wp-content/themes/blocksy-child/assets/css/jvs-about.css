@@ -645,3 +645,9 @@ a.jvs-about__more:hover {
 		font-size: 28px;
 	}
 }
+
+/* Gutenberg editor preview sync for JVS About Dynamic Blocks */
+.editor-styles-wrapper .jvs-about-contact-block-editor .jvs-about {
+	max-width: 100%;
+	width: 100%;
+}
