@@ -18,10 +18,6 @@ $page_title = $page_id ? trim((string) get_the_title($page_id)) : '';
 if ($page_title === '') {
 	$page_title = 'Tin tức & Tư vấn';
 }
-$page_lead = $page_id && has_excerpt($page_id) ? trim((string) get_the_excerpt($page_id)) : '';
-if ($page_lead === '') {
-	$page_lead = 'Cập nhật xu hướng công nghệ giáo dục, giải pháp phòng họp thông minh và văn phòng số từ JVS.';
-}
 
 $raw_content = $page_id ? trim((string) get_post_field('post_content', $page_id)) : '';
 
@@ -50,7 +46,6 @@ get_header();
 				<span aria-current="page">Tin tức</span>
 			</nav>
 			<h1 class="jvs-news-h1"><?php echo esc_html($page_title); ?></h1>
-			<p class="jvs-news-lead"><?php echo esc_html($page_lead); ?></p>
 		</div>
 	</section>
 

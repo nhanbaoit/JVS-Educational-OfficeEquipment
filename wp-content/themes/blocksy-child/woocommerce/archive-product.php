@@ -102,7 +102,6 @@ $active_filter_count = count($selected_cats) + count($selected_brands) + count($
 			</nav>
 
 			<h1 class="jvs-catalog-title"><?php echo esc_html($page_title); ?></h1>
-			<p class="jvs-catalog-lead"><?php echo esc_html($page_desc); ?></p>
 		</div>
 	</section>
 

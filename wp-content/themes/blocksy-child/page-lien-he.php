@@ -18,10 +18,6 @@ $page_title = $page_id ? trim((string) get_the_title($page_id)) : '';
 if ($page_title === '') {
 	$page_title = 'Liên hệ báo giá và tư vấn';
 }
-$page_lead = $page_id && has_excerpt($page_id) ? trim((string) get_the_excerpt($page_id)) : '';
-if ($page_lead === '') {
-	$page_lead = 'Cho JVS biết thiết bị anh chị đang tìm hoặc nhu cầu triển khai dự án.';
-}
 
 $raw_content        = $page_id ? (string) get_post_field('post_content', $page_id) : '';
 $uses_custom_blocks = (strpos($raw_content, '[jvs_contact_form]') !== false || strpos($raw_content, '[jvs_contact_map]') !== false);
@@ -37,7 +33,6 @@ get_header();
 				<span aria-current="page">Liên hệ</span>
 			</nav>
 			<h1><?php echo esc_html($page_title); ?></h1>
-			<p><?php echo esc_html($page_lead); ?></p>
 		</div>
 	</div>
 
