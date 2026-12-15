@@ -380,6 +380,9 @@ function jvs_render_home_settings_page()
 			$form = $form_id ? get_post($form_id) : null;
 			update_option('jvs_contact_form_id', $form && $form->post_type === 'wpforms' && $form->post_status === 'publish' ? $form_id : 0);
 			update_option('jvs_contact_hours', sanitize_text_field($post['jvs_contact_hours'] ?? ''));
+			update_option('jvs_contact_map_url', esc_url_raw($post['jvs_contact_map_url'] ?? ''));
+			update_option('jvs_contact_form_heading', sanitize_text_field($post['jvs_contact_form_heading'] ?? ''));
+			update_option('jvs_contact_form_lead', sanitize_text_field($post['jvs_contact_form_lead'] ?? ''));
 		}
 
 		if (isset($post['contact_guide']) && is_array($post['contact_guide'])) {
@@ -643,12 +646,32 @@ function jvs_render_home_settings_page()
 						<tr>
 							<th scope="row"><label for="jvs_address">Địa chỉ</label></th>
 							<td><input id="jvs_address" type="text" class="large-text" name="jvs_address"
-									value="<?php echo esc_attr(get_option('jvs_address', '')); ?>"></td>
+									value="<?php echo esc_attr(get_option('jvs_address', '24 Giải Phóng, Phường Tân Sơn Nhất, TP.HCM')); ?>"
+									placeholder="24 Giải Phóng, Phường Tân Sơn Nhất, TP.HCM"></td>
 						</tr>
 						<tr>
 							<th scope="row"><label for="jvs_contact_hours">Giờ làm việc</label></th>
 							<td><input id="jvs_contact_hours" name="jvs_contact_hours" type="text" class="large-text"
 									value="<?php echo esc_attr(get_option('jvs_contact_hours', '')); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="jvs_contact_map_url">Link nhúng Google Maps</label></th>
+							<td>
+								<input id="jvs_contact_map_url" name="jvs_contact_map_url" type="url" class="large-text"
+									value="<?php echo esc_attr(get_option('jvs_contact_map_url', '')); ?>"
+									placeholder="https://www.google.com/maps/embed?pb=...">
+								<p class="description">Dán URL thuộc tính <code>src</code> từ Google Maps &rarr; Chia sẻ &rarr; Nhúng bản đồ. Nếu để trống sẽ tự tạo bản đồ theo Địa chỉ ở trên.</p>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="jvs_contact_form_heading">Tiêu đề khối Form</label></th>
+							<td><input id="jvs_contact_form_heading" name="jvs_contact_form_heading" type="text" class="regular-text"
+									value="<?php echo esc_attr(get_option('jvs_contact_form_heading', 'Gửi yêu cầu tư vấn')); ?>"></td>
+						</tr>
+						<tr>
+							<th scope="row"><label for="jvs_contact_form_lead">Mô tả khối Form</label></th>
+							<td><input id="jvs_contact_form_lead" name="jvs_contact_form_lead" type="text" class="large-text"
+									value="<?php echo esc_attr(get_option('jvs_contact_form_lead', 'Để lại thông tin bên dưới, đội ngũ JVS sẽ liên hệ tư vấn và báo giá nhanh chóng.')); ?>"></td>
 						</tr>
 						<tr>
 							<th scope="row"><label for="jvs_contact_form_id">Biểu mẫu trang Liên hệ</label></th>
