@@ -4,8 +4,8 @@
  */
 
 .jvs-inner-page {
-	--jvs-ip-red: #C8102E;
-	--jvs-ip-red-hover: #A50D26;
+	--jvs-ip-red: var(--jvs-red, #D71920);
+	--jvs-ip-red-hover: var(--jvs-red-hover, #B01218);
 	--jvs-ip-red-tint: #FFF1F2;
 	--jvs-ip-ink: #111827;
 	--jvs-ip-muted: #4B5563;
@@ -131,13 +131,31 @@
 	align-items: center;
 	gap: 8px;
 	font-size: 13px;
+	line-height: 1.5;
 	color: var(--jvs-ip-muted);
 	margin-bottom: 10px;
+}
+
+.jvs-inner-page .jvs-breadcrumb a {
+	color: var(--jvs-ip-muted);
+	text-decoration: none;
+	transition: color 0.15s ease;
 }
 
 .jvs-inner-page .jvs-breadcrumb a:hover {
 	color: var(--jvs-ip-red);
 	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (max-width: 768px) {
+	.jvs-inner-page .jvs-page-head {
+		padding: 18px 0;
+	}
+
+	.jvs-inner-page .jvs-h1 {
+		font-size: 26px;
+	}
 }
 
 .jvs-inner-page .jvs-breadcrumb-current {

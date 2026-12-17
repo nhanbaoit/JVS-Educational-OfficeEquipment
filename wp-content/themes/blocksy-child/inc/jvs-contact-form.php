@@ -160,6 +160,7 @@ function jvs_contact_form_shortcode($atts = array())
 	return ob_get_clean();
 }
 add_shortcode('jvs_contact_form', 'jvs_contact_form_shortcode');
+add_shortcode('jvs_quote_form', 'jvs_contact_form_shortcode');
 
 /**
  * Shared contact settings helper for all contact shortcodes and templates.
