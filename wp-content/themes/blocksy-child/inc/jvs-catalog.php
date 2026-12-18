@@ -58,6 +58,16 @@ function jvs_catalog_excluded_cat_slugs()
 		'uncategorized',
 		'san-pham-noi-bat',
 		'san-pham-khuyen-mai',
+		'hien-thi-trang-chu',
+		'thuong-hieu',
+		'man-hinh',
+		'may-huy-tai-lieu-magitech',
+		'may-photocopy',
+		'nha-thong-minh',
+		'san-pham-dan-dung-khac',
+		'san-pham-khac',
+		'thiet-bi-summy',
+		'thiet-bi-van-phong',
 	);
 }
 
@@ -288,31 +298,63 @@ add_filter('posts_search', function ($search, $wp_query) {
  */
 function jvs_catalog_get_facets()
 {
-	$brand_slugs    = jvs_catalog_brand_slugs();
-	$excluded_slugs = jvs_catalog_excluded_cat_slugs();
+	$brand_slugs = jvs_catalog_brand_slugs();
+	$primary_cat_groups = array(
+		array('man-hinh-tuong-tac-2', 'man-hinh-tuong-tac'),
+		array('man-hinh-cuong-luc'),
+		array('hoi-nghi-truyen-hinh'),
+		array('may-huy-tai-lieu'),
+		array('camera-giam-sat'),
+		array('man-hinh-led', 'man-hinh-led-trong-nha'),
+		array('may-chieu'),
+		array('may-scan'),
+		array('may-in'),
+		array('tivi'),
+		array('linh-phu-kien'),
+		array('man-hinh-chuyen-dung'),
+		array('bang-day-hoc-thong-minh', 'bang-truot'),
+		array('man-hinh-quang-cao'),
+		array('phan-mem-ban-quyen'),
+	);
 
-	$all_terms = get_terms(array(
+	$primary_slugs = array();
+	foreach ($primary_cat_groups as $group) {
+		foreach ($group as $s) {
+			$primary_slugs[] = $s;
+		}
+	}
+
+	$cat_terms = get_terms(array(
 		'taxonomy'   => 'product_cat',
+		'slug'       => $primary_slugs,
+		'hide_empty' => true,
+	));
+	$cat_by_slug = array();
+	if (!is_wp_error($cat_terms) && !empty($cat_terms)) {
+		foreach ($cat_terms as $term) {
+			$cat_by_slug[$term->slug] = $term;
+		}
+	}
+
+	$categories = array();
+	foreach ($primary_cat_groups as $group) {
+		foreach ($group as $s) {
+			if (isset($cat_by_slug[$s])) {
+				$categories[] = $cat_by_slug[$s];
+				break;
+			}
+		}
+	}
+
+	$brand_terms = get_terms(array(
+		'taxonomy'   => 'product_cat',
+		'slug'       => $brand_slugs,
+		'parent'     => 0,
 		'hide_empty' => true,
 		'orderby'    => 'name',
 		'order'      => 'ASC',
 	));
-
-	$categories = array();
-	$brands     = array();
-
-	if (!is_wp_error($all_terms) && !empty($all_terms)) {
-		foreach ($all_terms as $term) {
-			if (in_array($term->slug, $excluded_slugs, true)) {
-				continue;
-			}
-			if (in_array($term->slug, $brand_slugs, true)) {
-				$brands[] = $term;
-			} else {
-				$categories[] = $term;
-			}
-		}
-	}
+	$brands = (!is_wp_error($brand_terms) && !empty($brand_terms)) ? $brand_terms : array();
 
 	// Compute consistent counts for each group given the other active filters.
 	$cat_counts   = jvs_catalog_count_terms_for_group('cat');
@@ -438,6 +480,32 @@ function jvs_catalog_count_terms_for_group($group)
 	}
 
 	$id_list = implode(',', $ids);
+	if ($group === 'cat') {
+		$parents = array();
+		$tax_rows = $wpdb->get_results("SELECT term_id, parent FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'product_cat'");
+		foreach ($tax_rows as $tr) {
+			$parents[(int) $tr->term_id] = (int) $tr->parent;
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rel_rows = $wpdb->get_results("SELECT tr.object_id, tt.term_id FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id WHERE tt.taxonomy = 'product_cat' AND tr.object_id IN ({$id_list})");
+		$seen = array();
+		foreach ($rel_rows as $row) {
+			$obj_id = (int) $row->object_id;
+			$tid    = (int) $row->term_id;
+			$depth  = 0;
+			while ($tid > 0 && $depth < 10) {
+				$seen[$tid][$obj_id] = true;
+				$tid = isset($parents[$tid]) ? $parents[$tid] : 0;
+				$depth++;
+			}
+		}
+		$counts = array();
+		foreach ($seen as $tid => $objs) {
+			$counts[$tid] = count($objs);
+		}
+		return $counts;
+	}
+
 	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$rows = $wpdb->get_results("SELECT tt.term_id, COUNT(DISTINCT tr.object_id) AS cnt FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id WHERE tt.taxonomy = 'product_cat' AND tr.object_id IN ({$id_list}) GROUP BY tt.term_id");
 

@@ -40,6 +40,7 @@ while (have_posts()) :
 	$stock_badge  = jvs_catalog_get_stock_badge($product);
 
 	$all_specs    = jvs_pdp_parse_specs($product);
+	$bullet_specs = empty($all_specs) ? jvs_pdp_parse_bullet_specs($product) : array();
 	$quick_specs  = jvs_pdp_get_quick_specs($all_specs, 4);
 	$linked_parts = jvs_pdp_get_linked_parts($product);
 	$docs         = jvs_pdp_get_documents($product);
@@ -61,9 +62,12 @@ while (have_posts()) :
 	$zalo_url      = 'https://zalo.me/' . $sales_digits;
 
 	// Split specs into 2 balanced groups for desktop 2-col display.
-	$spec_half    = !empty($all_specs) ? (int) ceil(count($all_specs) / 2) : 0;
-	$specs_left   = $spec_half > 0 ? array_slice($all_specs, 0, $spec_half) : array();
-	$specs_right  = $spec_half > 0 ? array_slice($all_specs, $spec_half) : array();
+	$spec_half     = !empty($all_specs) ? (int) ceil(count($all_specs) / 2) : 0;
+	$specs_left    = $spec_half > 0 ? array_slice($all_specs, 0, $spec_half) : array();
+	$specs_right   = $spec_half > 0 ? array_slice($all_specs, $spec_half) : array();
+	$bullet_half   = !empty($bullet_specs) ? (int) ceil(count($bullet_specs) / 2) : 0;
+	$bullets_left  = $bullet_half > 0 ? array_slice($bullet_specs, 0, $bullet_half) : array();
+	$bullets_right = $bullet_half > 0 ? array_slice($bullet_specs, $bullet_half) : array();
 	?>
 	<div id="product-<?php the_ID(); ?>" <?php wc_product_class('jvs-pdp', $product); ?>>
 		<div class="jvs-container" style="padding-top: 12px;">
@@ -256,6 +260,29 @@ while (have_posts()) :
 									</table>
 								<?php endif; ?>
 							</div>
+						<?php elseif (!empty($bullet_specs)) : ?>
+							<div class="jvs-specs-groups">
+								<table class="jvs-specs-table">
+									<tbody>
+										<?php foreach ($bullets_left as $item) : ?>
+											<tr>
+												<td><?php echo esc_html($item); ?></td>
+											</tr>
+										<?php endforeach; ?>
+									</tbody>
+								</table>
+								<?php if (!empty($bullets_right)) : ?>
+									<table class="jvs-specs-table">
+										<tbody>
+											<?php foreach ($bullets_right as $item) : ?>
+												<tr>
+													<td><?php echo esc_html($item); ?></td>
+												</tr>
+											<?php endforeach; ?>
+										</tbody>
+									</table>
+								<?php endif; ?>
+							</div>
 						<?php else : ?>
 							<div class="jvs-desc-card">
 								<?php echo wp_kses_post(wpautop($product->get_short_description())); ?>
@@ -268,7 +295,7 @@ while (have_posts()) :
 						<div class="jvs-desc-card">
 							<?php
 							$desc_html = apply_filters('the_content', get_the_content());
-							echo wp_kses_post(jvs_pdp_strip_emojis($desc_html));
+							echo wp_kses_post(jvs_pdp_format_description($desc_html, $product));
 							?>
 						</div>
 					</div>
@@ -352,6 +379,16 @@ while (have_posts()) :
 											<?php endforeach; ?>
 										</tbody>
 									</table>
+								<?php elseif (!empty($bullet_specs)) : ?>
+									<table class="jvs-specs-table">
+										<tbody>
+											<?php foreach ($bullet_specs as $item) : ?>
+												<tr>
+													<td><?php echo esc_html($item); ?></td>
+												</tr>
+											<?php endforeach; ?>
+										</tbody>
+									</table>
 								<?php else : ?>
 									<?php echo wp_kses_post(wpautop($product->get_short_description())); ?>
 								<?php endif; ?>
@@ -363,7 +400,7 @@ while (have_posts()) :
 							<div class="jvs-accordion-body">
 								<?php
 								$desc_html_mob = apply_filters('the_content', get_the_content());
-								echo wp_kses_post(jvs_pdp_strip_emojis($desc_html_mob));
+								echo wp_kses_post(jvs_pdp_format_description($desc_html_mob, $product));
 								?>
 							</div>
 						</details>
