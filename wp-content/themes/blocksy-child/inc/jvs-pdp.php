@@ -629,6 +629,126 @@ function jvs_sanitize_loaded_cart_quantities($cart)
 add_action('woocommerce_cart_loaded_from_session', 'jvs_sanitize_loaded_cart_quantities', 20);
 
 /**
+ * Resolve a fallback product image URL when WooCommerce attachment thumbnail is missing.
+ *
+ * @param WC_Product|null $product Product instance.
+ * @return string
+ */
+function jvs_get_fallback_product_image_url($product)
+{
+	if (!$product || !is_a($product, 'WC_Product') || !function_exists('jvs_catalog_get_product_image_url')) {
+		return '';
+	}
+
+	$image_id = (int) $product->get_image_id();
+	if ($image_id > 0 && wp_get_attachment_image_url($image_id, 'woocommerce_thumbnail')) {
+		return '';
+	}
+
+	$placeholder = function_exists('wc_placeholder_img_src') ? wc_placeholder_img_src('woocommerce_thumbnail') : '';
+	$url         = jvs_catalog_get_product_image_url($product);
+
+	if (($url === '' || $url === $placeholder) && $product->is_type('variation') && $product->get_parent_id()) {
+		$parent = wc_get_product($product->get_parent_id());
+		if ($parent) {
+			$url = jvs_catalog_get_product_image_url($parent);
+		}
+	}
+
+	if ($url === '' || ($placeholder !== '' && $url === $placeholder)) {
+		return '';
+	}
+
+	return $url;
+}
+
+/**
+ * Build an <img> tag for a resolved fallback product image URL.
+ *
+ * @param WC_Product           $product   Product instance.
+ * @param string               $image_url Resolved image URL.
+ * @param string               $size      Requested image size slug.
+ * @param array<string, mixed> $attr      Optional image attributes.
+ * @return string
+ */
+function jvs_build_fallback_product_img_tag($product, $image_url, $size = 'woocommerce_thumbnail', $attr = array())
+{
+	$alt      = !empty($attr['alt']) ? (string) $attr['alt'] : $product->get_name();
+	$class    = !empty($attr['class']) ? (string) $attr['class'] : ('attachment-' . $size . ' size-' . $size);
+	$loading  = !empty($attr['loading']) ? (string) $attr['loading'] : 'lazy';
+	$decoding = !empty($attr['decoding']) ? (string) $attr['decoding'] : 'async';
+
+	return sprintf(
+		'<img src="%s" alt="%s" class="%s" loading="%s" decoding="%s" />',
+		esc_url($image_url),
+		esc_attr($alt),
+		esc_attr($class),
+		esc_attr($loading),
+		esc_attr($decoding)
+	);
+}
+
+/**
+ * Fallback product image HTML when WC_Product::get_image() has no attachment ID.
+ * Covers mini-cart, order details, and WooCommerce templates using $product->get_image().
+ *
+ * @param string               $image       Default image HTML.
+ * @param WC_Product           $product     Product instance.
+ * @param string|array         $size        Image size.
+ * @param array<string, mixed> $attr        Image attributes.
+ * @param bool                 $placeholder Whether placeholder was requested.
+ * @return string
+ */
+function jvs_product_get_image_fallback($image, $product, $size, $attr, $placeholder = true)
+{
+	if (is_admin() && !wp_doing_ajax()) {
+		return $image;
+	}
+
+	$url = jvs_get_fallback_product_image_url($product);
+	if ($url === '') {
+		return $image;
+	}
+
+	$size_slug = is_string($size) && $size !== '' ? $size : 'woocommerce_thumbnail';
+	return jvs_build_fallback_product_img_tag($product, $url, $size_slug, is_array($attr) ? $attr : array());
+}
+add_filter('woocommerce_product_get_image', 'jvs_product_get_image_fallback', 20, 5);
+
+/**
+ * Fallback cart item thumbnail when Blocksy/WooCommerce renders a placeholder for
+ * products whose image is stored in _jvs_featured_image_url or model map.
+ *
+ * @param string               $thumbnail     Default thumbnail HTML.
+ * @param array<string, mixed> $cart_item     Cart item data.
+ * @param string               $cart_item_key Cart item key.
+ * @return string
+ */
+function jvs_cart_item_thumbnail_fallback($thumbnail, $cart_item, $cart_item_key)
+{
+	$product = null;
+	if (isset($cart_item['data']) && is_a($cart_item['data'], 'WC_Product')) {
+		$product = $cart_item['data'];
+	} elseif (!empty($cart_item['product_id'])) {
+		$product = wc_get_product((int) $cart_item['product_id']);
+	}
+
+	$url = jvs_get_fallback_product_image_url($product);
+	if ($url === '') {
+		return $thumbnail;
+	}
+
+	$img_html = jvs_build_fallback_product_img_tag($product, $url, 'woocommerce_thumbnail');
+
+	if (preg_match('/^(<a\b[^>]*>).*(<\/a>)$/is', trim((string) $thumbnail), $matches)) {
+		return $matches[1] . $img_html . $matches[2];
+	}
+
+	return $img_html;
+}
+add_filter('woocommerce_cart_item_thumbnail', 'jvs_cart_item_thumbnail_fallback', 20, 3);
+
+/**
  * Render product thumbnail next to product name in frontend Order Details.
  *
  * @param string                $name Product name HTML.
