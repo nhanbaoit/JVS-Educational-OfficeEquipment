@@ -280,6 +280,98 @@
 	background: #90121a;
 }
 
+.jvs-contact .wpforms-container .wpforms-submit-spinner {
+	display: none !important;
+}
+
+.jvs-contact .wpforms-confirmation-container-full,
+.jvs-contact div[class*="wpforms-confirmation-container"] {
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+
+.jvs-contact .jvs-contact__confirmation {
+	margin: 8px 0 0;
+	padding: 28px 16px 20px;
+	border-top: 1px solid #e2e8f0;
+	text-align: center;
+}
+
+.jvs-contact .jvs-contact__confirmation-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: 0 auto 14px;
+	border-radius: 50%;
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #16a34a;
+}
+
+.jvs-contact .jvs-contact__confirmation-title {
+	margin: 0 0 8px;
+	font-size: 19px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.jvs-contact .jvs-contact__confirmation-desc {
+	margin: 0 auto 22px;
+	max-width: 430px;
+	font-size: 14px;
+	line-height: 1.65;
+	color: #475569;
+}
+
+.jvs-contact .jvs-contact__confirmation-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 18px;
+	border-radius: 8px;
+	font-size: 13.5px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--primary,
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--primary:visited {
+	background: var(--jvs-red, #c8102e);
+	color: #ffffff;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--primary:hover {
+	background: #90121a;
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--ghost,
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--ghost:visited {
+	background: #ffffff;
+	color: #0f172a;
+	border: 1px solid #cbd5e1;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--ghost:hover {
+	border-color: #94a3b8;
+	background: #f8fafc;
+	color: #0f172a;
+	text-decoration: none;
+}
+
 @media (max-width: 960px) {
 	.jvs-contact__grid {
 		grid-template-columns: minmax(0, 1fr);
