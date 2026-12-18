@@ -37,8 +37,132 @@ function jvs_pdp_clean_spec_label($label)
 }
 
 /**
- * Parse "Label: Value" technical specs from product short description + WC attributes.
- * Handles both "Label: Value" on one line and "Label\n: Value" across two lines.
+ * Extract structured "Label: Value" rows from HTML or plain text.
+ *
+ * @param string $html Raw HTML or text.
+ * @return array<int, array{label: string, value: string}>
+ */
+function jvs_pdp_parse_label_value_lines($html)
+{
+	$specs = array();
+	$normalized = preg_replace('/<(?:br\s*\/?|\/(?:p|li|tr|div|h[1-6]))>/i', "\n", (string) $html);
+	$raw_text = html_entity_decode(wp_strip_all_tags($normalized), ENT_QUOTES, 'UTF-8');
+	$raw_text = str_replace(array("\r\n", "\r"), "\n", $raw_text);
+	$lines = explode("\n", $raw_text);
+
+	$merged_lines = array();
+	foreach ($lines as $line) {
+		$trimmed = trim($line);
+		if ($trimmed === '') {
+			continue;
+		}
+		// Handle "\n: Value" continuation (seen in Boxlight AYX402).
+		if (strpos($trimmed, ':') === 0 && !empty($merged_lines)) {
+			$merged_lines[count($merged_lines) - 1] .= ' ' . ltrim($trimmed);
+		} else {
+			$merged_lines[] = $trimmed;
+		}
+	}
+
+	foreach ($merged_lines as $entry) {
+		$pos = strpos($entry, ':');
+		if ($pos === false || $pos === 0 || substr($entry, $pos, 3) === '://') {
+			continue;
+		}
+		$label = jvs_pdp_clean_spec_label(substr($entry, 0, $pos));
+		$value = ltrim(trim(substr($entry, $pos + 1)), ': ');
+		if ($label !== '' && $value !== '' && mb_strlen($label) <= 60) {
+			$specs[] = array(
+				'label' => $label,
+				'value' => $value,
+			);
+		}
+	}
+
+	return $specs;
+}
+
+/**
+ * Extract 2-column key/value specification rows from HTML tables in product content.
+ *
+ * @param string $html Product description HTML.
+ * @return array<int, array{label: string, value: string}>
+ */
+function jvs_pdp_parse_table_specs($html)
+{
+	if (!class_exists('DOMDocument') || stripos((string) $html, '<table') === false) {
+		return array();
+	}
+
+	$specs = array();
+	$prev = libxml_use_internal_errors(true);
+	$dom = new DOMDocument();
+	$loaded = $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+	libxml_clear_errors();
+	libxml_use_internal_errors($prev);
+
+	if (!$loaded) {
+		return array();
+	}
+
+	$skip_labels = array('thông số', 'thông số kỹ thuật', 'chi tiết', 'stt', 'hạng mục');
+	$rows = $dom->getElementsByTagName('tr');
+	foreach ($rows as $row) {
+		$cells = array();
+		foreach ($row->childNodes as $child) {
+			if ($child->nodeType === XML_ELEMENT_NODE && in_array(strtolower($child->nodeName), array('td', 'th'), true)) {
+				$text = html_entity_decode($child->textContent, ENT_QUOTES, 'UTF-8');
+				$text = trim((string) preg_replace('/\s+/u', ' ', $text));
+				$cells[] = $text;
+			}
+		}
+		if (count($cells) < 2) {
+			continue;
+		}
+		$label = jvs_pdp_clean_spec_label($cells[0]);
+		$value = trim($cells[1]);
+		if ($label === '' || $value === '' || mb_strlen($label) > 80) {
+			continue;
+		}
+		if (in_array(mb_strtolower($label), $skip_labels, true)) {
+			continue;
+		}
+		$specs[] = array(
+			'label' => $label,
+			'value' => $value,
+		);
+	}
+
+	return $specs;
+}
+
+/**
+ * Extract plain bullet/line specs when a product has no structured Label: Value pairs.
+ *
+ * @param WC_Product $product Product instance.
+ * @return array<int, string>
+ */
+function jvs_pdp_parse_bullet_specs($product)
+{
+	$short_desc = (string) $product->get_short_description();
+	if (trim($short_desc) === '') {
+		return array();
+	}
+	$normalized = preg_replace('/<(?:br\s*\/?|\/(?:p|li|tr|div|h[1-6]))>/i', "\n", $short_desc);
+	$raw_text = html_entity_decode(wp_strip_all_tags($normalized), ENT_QUOTES, 'UTF-8');
+	$raw_text = str_replace(array("\r\n", "\r"), "\n", $raw_text);
+	$items = array();
+	foreach (explode("\n", $raw_text) as $line) {
+		$clean = jvs_pdp_clean_spec_label($line);
+		if ($clean !== '') {
+			$items[] = $clean;
+		}
+	}
+	return $items;
+}
+
+/**
+ * Parse technical specs from WC attributes, short description, or content tables.
  *
  * @param WC_Product $product Product instance.
  * @return array<int, array{label: string, value: string}>
@@ -65,36 +189,19 @@ function jvs_pdp_parse_specs($product)
 	}
 
 	// 2. Structured "Label: Value" lines in post_excerpt (short description).
-	$raw_excerpt = html_entity_decode(wp_strip_all_tags($product->get_short_description()), ENT_QUOTES, 'UTF-8');
-	$raw_excerpt = str_replace(array("\r\n", "\r"), "\n", $raw_excerpt);
-	$lines = explode("\n", $raw_excerpt);
+	$specs = array_merge($specs, jvs_pdp_parse_label_value_lines($product->get_short_description()));
 
-	$merged_lines = array();
-	foreach ($lines as $line) {
-		$trimmed = trim($line);
-		if ($trimmed === '') {
-			continue;
-		}
-		// Handle "\n: Value" continuation (seen in Boxlight AYX402).
-		if (strpos($trimmed, ':') === 0 && !empty($merged_lines)) {
-			$merged_lines[count($merged_lines) - 1] .= ' ' . ltrim($trimmed);
+	// 3. Fallback to HTML tables or structured "Label: Value" lines in post_content.
+	if (empty($specs)) {
+		$content = (string) $product->get_description();
+		$table_specs = jvs_pdp_parse_table_specs($content);
+		if (!empty($table_specs)) {
+			$specs = $table_specs;
 		} else {
-			$merged_lines[] = $trimmed;
-		}
-	}
-
-	foreach ($merged_lines as $entry) {
-		$pos = strpos($entry, ':');
-		if ($pos === false || $pos === 0) {
-			continue;
-		}
-		$label = jvs_pdp_clean_spec_label(substr($entry, 0, $pos));
-		$value = ltrim(trim(substr($entry, $pos + 1)), ': ');
-		if ($label !== '' && $value !== '' && mb_strlen($label) <= 60) {
-			$specs[] = array(
-				'label' => $label,
-				'value' => $value,
-			);
+			$line_specs = jvs_pdp_parse_label_value_lines($content);
+			if (count($line_specs) >= 2) {
+				$specs = $line_specs;
+			}
 		}
 	}
 
@@ -304,6 +411,47 @@ function jvs_pdp_strip_emojis($html)
 
 	// Remove Unicode emoji blocks & variation selectors / ZWJ.
 	$html = preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0E}\x{FE0F}\x{200D}]+/u', '', $html);
+
+	return $html;
+}
+
+/**
+ * Clean product description HTML by stripping emojis and removing duplicate spec tables
+ * that were already extracted into the Thông số kỹ thuật tab.
+ *
+ * @param string     $html    Rendered description HTML.
+ * @param WC_Product $product Product instance.
+ * @return string
+ */
+function jvs_pdp_format_description($html, $product)
+{
+	$html = jvs_pdp_strip_emojis((string) $html);
+	if ($html === '' || !$product) {
+		return $html;
+	}
+
+	$has_short_specs = !empty($product->get_attributes())
+		|| !empty(jvs_pdp_parse_label_value_lines($product->get_short_description()));
+
+	if (!$has_short_specs && !empty(jvs_pdp_parse_table_specs($product->get_description()))) {
+		$cleaned = preg_replace('/<table\b[^>]*>.*?<\/table>/is', '', $html);
+		$cleaned = preg_replace(
+			'/<(?:p|div|h[1-6])[^>]*>\s*(?:<(?:strong|b|span)[^>]*>\s*)?THÔNG SỐ KỸ THUẬT(?:\s*chi tiết)?\s*:?\s*(?:<\/(?:strong|b|span)>\s*)?<\/(?:p|div|h[1-6])>/iu',
+			'',
+			(string) $cleaned
+		);
+		$cleaned = preg_replace(
+			'/<(?:strong|b)[^>]*>\s*THÔNG SỐ KỸ THUẬT(?:\s*chi tiết)?\s*:?\s*<\/(?:strong|b)>/iu',
+			'',
+			(string) $cleaned
+		);
+
+		if (trim(wp_strip_all_tags($cleaned)) !== '' || stripos($cleaned, '<img') !== false) {
+			return trim($cleaned);
+		}
+
+		return '<p>Thông số kỹ thuật chi tiết đã được tổng hợp tại tab <strong>Thông số kỹ thuật</strong>.</p>';
+	}
 
 	return $html;
 }
