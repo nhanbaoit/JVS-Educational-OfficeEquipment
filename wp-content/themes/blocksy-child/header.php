@@ -77,7 +77,7 @@ $jvs_nav_items = array(
 							width="120" height="36">
 					</a>
 
-					<form class="jvs-header__search" role="search" method="get"
+					<form id="jvs-header-search" class="jvs-header__search" role="search" method="get"
 						action="<?php echo esc_url(home_url('/')); ?>">
 						<label class="jvs-sr-only" for="jvs-search-field">Tìm kiếm sản phẩm</label>
 						<input id="jvs-search-field" class="jvs-header__search-input" type="search" name="s"
@@ -108,6 +108,15 @@ $jvs_nav_items = array(
 							</span>
 						</a>
 
+						<button type="button" class="jvs-header__search-toggle" aria-expanded="false"
+							aria-controls="jvs-header-search" aria-label="Tìm kiếm sản phẩm">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<circle cx="11" cy="11" r="8"></circle>
+								<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+							</svg>
+						</button>
+
 						<a class="jvs-header__cart" href="<?php echo esc_url($jvs_cart_url); ?>" aria-label="Giỏ hàng">
 							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 								stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -123,8 +132,7 @@ $jvs_nav_items = array(
 						</a>
 
 						<button type="button" class="jvs-header__toggle" aria-expanded="false"
-							aria-controls="jvs-main-nav" aria-label="Mở menu điều hướng"
-							onclick="var nav=document.getElementById('jvs-main-nav');var open=nav.classList.toggle('is-open');this.setAttribute('aria-expanded',open?'true':'false');">
+							aria-controls="jvs-main-nav" aria-label="Mở menu điều hướng">
 							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 								stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 								<line x1="3" y1="12" x2="21" y2="12"></line>
@@ -136,7 +144,18 @@ $jvs_nav_items = array(
 				</div>
 			</div>
 
+			<div id="jvs-nav-backdrop" class="jvs-nav-backdrop" aria-hidden="true"></div>
 			<nav id="jvs-main-nav" class="jvs-header__nav-bar" aria-label="Menu chính">
+				<div class="jvs-nav-drawer-head">
+					<span class="jvs-nav-drawer-title">Menu</span>
+					<button type="button" class="jvs-nav-drawer-close" aria-label="Đóng menu">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<line x1="18" y1="6" x2="6" y2="18"></line>
+							<line x1="6" y1="6" x2="18" y2="18"></line>
+						</svg>
+					</button>
+				</div>
 				<div class="jvs-container">
 					<ul class="jvs-nav">
 						<?php
@@ -208,12 +227,67 @@ $jvs_nav_items = array(
 							</li>
 						<?php endforeach; ?>
 					</ul>
+					<div class="jvs-nav-drawer-cta">
+						<a class="jvs-nav-drawer-cta-btn" href="<?php echo esc_url($jvs_contact_url); ?>">
+							<?php echo esc_html($jvs_quote_text); ?>
+						</a>
+					</div>
 				</div>
 			</nav>
 			<script>
 				(function () {
+					var nav = document.getElementById('jvs-main-nav');
+					var toggle = document.querySelector('.jvs-header__toggle');
+					var closeBtn = nav ? nav.querySelector('.jvs-nav-drawer-close') : null;
+					var backdrop = document.getElementById('jvs-nav-backdrop');
+					var searchForm = document.getElementById('jvs-header-search');
+					var searchToggle = document.querySelector('.jvs-header__search-toggle');
+					var searchInput = document.getElementById('jvs-search-field');
+
+					function setSearchOpen(open) {
+						if (!searchForm) return;
+						searchForm.classList.toggle('is-open', open);
+						if (searchToggle) searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+						if (open && searchInput) {
+							setTimeout(function () { searchInput.focus(); }, 40);
+						}
+					}
+
+					function setDrawerOpen(open) {
+						if (!nav) return;
+						if (open) setSearchOpen(false);
+						nav.classList.toggle('is-open', open);
+						if (backdrop) backdrop.classList.toggle('is-open', open);
+						if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+						document.body.classList.toggle('jvs-nav-open', open);
+					}
+
+					if (searchToggle && searchForm) {
+						searchToggle.addEventListener('click', function (e) {
+							e.stopPropagation();
+							var next = !searchForm.classList.contains('is-open');
+							if (next) setDrawerOpen(false);
+							setSearchOpen(next);
+						});
+					}
+
+					if (toggle && nav) {
+						toggle.addEventListener('click', function () {
+							setDrawerOpen(!nav.classList.contains('is-open'));
+						});
+					}
+					if (closeBtn) {
+						closeBtn.addEventListener('click', function () {
+							setDrawerOpen(false);
+						});
+					}
+					if (backdrop) {
+						backdrop.addEventListener('click', function () {
+							setDrawerOpen(false);
+						});
+					}
+
 					var items = document.querySelectorAll('.jvs-nav__item--has-dropdown');
-					if (!items.length) return;
 					items.forEach(function (item) {
 						var btn = item.querySelector('.jvs-nav__caret');
 						if (!btn) return;
@@ -225,6 +299,11 @@ $jvs_nav_items = array(
 						});
 					});
 					document.addEventListener('click', function (e) {
+						if (searchForm && searchForm.classList.contains('is-open')) {
+							if (!searchForm.contains(e.target) && (!searchToggle || !searchToggle.contains(e.target))) {
+								setSearchOpen(false);
+							}
+						}
 						items.forEach(function (item) {
 							if (!item.contains(e.target)) {
 								item.classList.remove('is-open');
@@ -235,6 +314,8 @@ $jvs_nav_items = array(
 					});
 					document.addEventListener('keydown', function (e) {
 						if (e.key === 'Escape') {
+							setSearchOpen(false);
+							setDrawerOpen(false);
 							items.forEach(function (item) {
 								item.classList.remove('is-open');
 								var btn = item.querySelector('.jvs-nav__caret');
