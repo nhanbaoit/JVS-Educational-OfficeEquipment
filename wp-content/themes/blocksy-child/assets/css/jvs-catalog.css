@@ -46,6 +46,7 @@
 	align-items: center;
 	gap: 8px;
 	font-size: 13px;
+	line-height: 1.5;
 	color: var(--jvs-cat-muted);
 	margin-bottom: 10px;
 }
@@ -53,10 +54,13 @@
 .jvs-catalog .jvs-catalog-breadcrumb a {
 	color: var(--jvs-cat-muted);
 	text-decoration: none;
+	transition: color 0.15s ease;
 }
 
 .jvs-catalog .jvs-catalog-breadcrumb a:hover {
-	color: var(--jvs-cat-red);
+	color: var(--jvs-red, #D71920);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 .jvs-catalog .jvs-catalog-breadcrumb-current {

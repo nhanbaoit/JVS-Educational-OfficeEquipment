@@ -3,29 +3,57 @@
 }
 
 .jvs-news-head {
-	background: #f7f6f3;
-	border-bottom: 1px solid #dfe3ea;
-	padding-block: clamp(24px, 5vw, 52px);
+	background-color: #F8F9FB;
+	border-bottom: 1px solid #E5E7EB;
+	padding: 24px 0;
 }
 
 .jvs-news-breadcrumb {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	gap: 8px;
-	margin-bottom: 12px;
-	font-size: 14px;
+	margin-bottom: 10px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #4B5563;
 }
 
 .jvs-news-breadcrumb a {
-	color: #90121a;
+	color: #4B5563;
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+
+.jvs-news-breadcrumb a:hover {
+	color: var(--jvs-red, #D71920);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 }
 
+.jvs-news-breadcrumb [aria-current="page"] {
+	color: #111827;
+	font-weight: 600;
+}
+
 .jvs-news-h1 {
-	margin: 0 0 10px;
-	font-size: clamp(28px, 4vw, 44px);
-	line-height: 1.18;
-	color: #172337;
+	margin: 0;
+	font-family: var(--jvs-font, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: #111827;
+}
+
+@media (max-width: 768px) {
+	.jvs-news-head {
+		padding: 18px 0;
+	}
+
+	.jvs-news-h1 {
+		font-size: 26px;
+	}
 }
 
 .jvs-news-lead {

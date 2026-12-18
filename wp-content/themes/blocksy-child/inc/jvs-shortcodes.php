@@ -20,16 +20,24 @@ function jvs_upload_url($filename)
 /**
  * 4. Danh mục sản phẩm (WooCommerce product_cat, tối đa 5 cột desktop).
  */
-function jvs_shortcode_home_categories()
+function jvs_shortcode_home_categories($atts = array())
 {
 	if (!taxonomy_exists('product_cat')) {
 		return '';
 	}
 
+	$atts = shortcode_atts(array(
+		'title' => '',
+		'count' => 10,
+	), $atts, 'jvs_home_categories');
+
+	$heading = trim((string) $atts['title']) !== '' ? trim((string) $atts['title']) : 'Danh mục sản phẩm';
+	$number  = max(1, (int) $atts['count']);
+
 	$terms = get_terms(array(
 		'taxonomy' => 'product_cat',
 		'hide_empty' => false,
-		'number' => 10,
+		'number' => $number,
 		'exclude' => array((int) get_option('default_product_cat')),
 		'orderby' => 'term_id',
 		'order' => 'ASC',
@@ -53,7 +61,7 @@ function jvs_shortcode_home_categories()
 	<section class="jvs-section" aria-labelledby="jvs-cat-heading">
 		<div class="jvs-container">
 			<div class="jvs-section-head">
-				<h2 id="jvs-cat-heading" class="jvs-section-title">Danh mục sản phẩm</h2>
+				<h2 id="jvs-cat-heading" class="jvs-section-title"><?php echo esc_html($heading); ?></h2>
 				<a class="jvs-link-more" href="<?php echo esc_url(home_url('/san-pham/')); ?>">Xem tất cả &rarr;</a>
 			</div>
 
@@ -276,15 +284,19 @@ function jvs_render_home_product_card($product, $image_url)
 /**
  * 5. Sản phẩm nổi bật (B2B 2 hàng x 4 cột + bộ lọc Tab danh mục).
  */
-function jvs_shortcode_home_products()
+function jvs_shortcode_home_products($atts = array())
 {
 	if (!function_exists('wc_get_products')) {
 		return '';
 	}
 
+	$atts = shortcode_atts(array(
+		'title' => '',
+	), $atts, 'jvs_home_products');
+
 	$settings = jvs_get_home_settings();
 	$fp       = $settings['featured_products'] ?? array();
-	$heading  = !empty($fp['heading']) ? $fp['heading'] : 'Sản phẩm nổi bật';
+	$heading  = trim((string) $atts['title']) !== '' ? trim((string) $atts['title']) : (!empty($fp['heading']) ? $fp['heading'] : 'Sản phẩm nổi bật');
 	$cfg_tabs = isset($fp['tabs']) && is_array($fp['tabs']) ? $fp['tabs'] : array();
 
 	$tab_defs = array(
@@ -477,11 +489,16 @@ add_shortcode('jvs_home_products', 'jvs_shortcode_home_products');
 /**
  * 8. Dự án tiêu biểu (3 ảnh ngang từ thư viện JVS, tiêu đề sát đáy).
  */
-function jvs_shortcode_home_projects()
+function jvs_shortcode_home_projects($atts = array())
 {
+	$atts = shortcode_atts(array(
+		'title' => '',
+	), $atts, 'jvs_home_projects');
+
 	$settings     = jvs_get_home_settings();
 	$defaults_pr  = jvs_get_home_defaults()['projects']['items'];
 	$pr           = $settings['projects'];
+	$heading      = trim((string) $atts['title']) !== '' ? trim((string) $atts['title']) : $pr['heading'];
 	$projects     = $pr['items'];
 	$total        = count($projects);
 	$fallback_img = content_url('/uploads/2026/12/ricoh-always-current-technology.webp');
@@ -491,7 +508,7 @@ function jvs_shortcode_home_projects()
 	<section class="jvs-section" aria-labelledby="jvs-projects-heading">
 		<div class="jvs-container">
 			<div class="jvs-section-head">
-				<h2 id="jvs-projects-heading" class="jvs-section-title"><?php echo esc_html($pr['heading']); ?></h2>
+				<h2 id="jvs-projects-heading" class="jvs-section-title"><?php echo esc_html($heading); ?></h2>
 				<a class="jvs-link-more" href="<?php echo esc_url(home_url('/du-an/')); ?>">Xem tất cả dự án &rarr;</a>
 			</div>
 
@@ -538,8 +555,18 @@ add_shortcode('jvs_home_projects', 'jvs_shortcode_home_projects');
 /**
  * 9. Tin tức và tư vấn (3 thẻ bài viết từ WordPress).
  */
-function jvs_shortcode_home_news()
+function jvs_shortcode_home_news($atts = array())
 {
+	$atts = shortcode_atts(array(
+		'title'    => '',
+		'count'    => 3,
+		'category' => '',
+	), $atts, 'jvs_home_news');
+
+	$heading  = trim((string) $atts['title']) !== '' ? trim((string) $atts['title']) : 'Tin tức và tư vấn';
+	$count    = max(1, (int) $atts['count']);
+	$cat_slug = sanitize_title((string) $atts['category']);
+
 	$sample_posts = array();
 	foreach (array('hello-world', 'chao-moi-nguoi') as $slug) {
 		$post = get_page_by_path($slug, OBJECT, 'post');
@@ -548,13 +575,18 @@ function jvs_shortcode_home_news()
 		}
 	}
 
-	$query = new WP_Query(array(
+	$query_args = array(
 		'post_type' => 'post',
 		'post_status' => 'publish',
-		'posts_per_page' => 3,
+		'posts_per_page' => $count,
 		'ignore_sticky_posts' => true,
 		'post__not_in' => $sample_posts,
-	));
+	);
+	if ($cat_slug !== '') {
+		$query_args['category_name'] = $cat_slug;
+	}
+
+	$query = new WP_Query($query_args);
 
 	if (!$query->have_posts()) {
 		return '';
@@ -571,7 +603,7 @@ function jvs_shortcode_home_news()
 	<section class="jvs-section" aria-labelledby="jvs-news-heading">
 		<div class="jvs-container">
 			<div class="jvs-section-head">
-				<h2 id="jvs-news-heading" class="jvs-section-title">Tin tức và tư vấn</h2>
+				<h2 id="jvs-news-heading" class="jvs-section-title"><?php echo esc_html($heading); ?></h2>
 				<a class="jvs-link-more" href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Xem tất cả tin tức &rarr;</a>
 			</div>
 

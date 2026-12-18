@@ -30,6 +30,21 @@ function jvs_blocksy_child_enqueue_styles()
 		filemtime(get_stylesheet_directory() . '/assets/css/jvs-layout.css')
 	);
 
+	wp_enqueue_style(
+		'jvs-scroll-style',
+		get_stylesheet_directory_uri() . '/assets/css/jvs-scroll.css',
+		array('jvs-layout-style'),
+		filemtime(get_stylesheet_directory() . '/assets/css/jvs-scroll.css')
+	);
+
+	wp_enqueue_script(
+		'jvs-scroll-script',
+		get_stylesheet_directory_uri() . '/assets/js/jvs-scroll.js',
+		array(),
+		filemtime(get_stylesheet_directory() . '/assets/js/jvs-scroll.js'),
+		true
+	);
+
 	if (is_front_page()) {
 		wp_enqueue_style(
 			'jvs-home-style',
@@ -137,8 +152,12 @@ add_filter('wp_kses_allowed_html', function ($tags, $context) {
 }, 10, 2);
 
 require_once get_stylesheet_directory() . '/inc/jvs-home-settings.php';
+require_once get_stylesheet_directory() . '/inc/jvs-footer-customizer.php';
 require_once get_stylesheet_directory() . '/inc/jvs-contact-form.php';
 require_once get_stylesheet_directory() . '/inc/jvs-shortcodes.php';
+require_once get_stylesheet_directory() . '/inc/jvs-home-blocks.php';
+require_once get_stylesheet_directory() . '/inc/jvs-page-blocks.php';
+require_once get_stylesheet_directory() . '/inc/jvs-about-contact-blocks.php';
 require_once get_stylesheet_directory() . '/inc/jvs-catalog.php';
 require_once get_stylesheet_directory() . '/inc/jvs-pdp.php';
 require_once get_stylesheet_directory() . '/inc/jvs-projects.php';
@@ -148,7 +167,7 @@ if (file_exists(get_stylesheet_directory() . '/inc/jvs-patterns.php')) {
 }
 
 add_action('wp_enqueue_scripts', function () {
-	if (is_page('lien-he')) {
+	if (is_page(array('lien-he', 'yeu-cau-bao-gia'))) {
 		$file = '/assets/css/jvs-contact.css';
 		wp_enqueue_style('jvs-contact-style', get_stylesheet_directory_uri() . $file, array('jvs-layout-style'), filemtime(get_stylesheet_directory() . $file));
 		$script = '/assets/js/jvs-contact.js';

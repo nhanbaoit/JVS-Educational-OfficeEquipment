@@ -111,14 +111,20 @@ add_filter('wpforms_frontend_confirmation_message', 'jvs_contact_confirmation_me
  *
  * @return string
  */
-function jvs_contact_form_shortcode()
+function jvs_contact_form_shortcode($atts = array())
 {
+	$atts = shortcode_atts(array(
+		'heading' => '',
+		'lead'    => '',
+		'form_id' => 0,
+	), $atts, 'jvs_contact_form');
+
 	$page_id      = get_queried_object_id();
-	$form_id      = jvs_contact_form_id($page_id);
+	$form_id      = absint($atts['form_id']) > 0 ? absint($atts['form_id']) : jvs_contact_form_id($page_id);
 	$form         = $form_id ? get_post($form_id) : null;
 	$show_form    = shortcode_exists('wpforms') && $form && $form->post_type === 'wpforms' && $form->post_status === 'publish';
-	$form_heading = trim((string) get_option('jvs_contact_form_heading', ''));
-	$form_lead    = trim((string) get_option('jvs_contact_form_lead', ''));
+	$form_heading = trim((string) $atts['heading']) !== '' ? trim((string) $atts['heading']) : trim((string) get_option('jvs_contact_form_heading', ''));
+	$form_lead    = trim((string) $atts['lead']) !== '' ? trim((string) $atts['lead']) : trim((string) get_option('jvs_contact_form_lead', ''));
 
 	if ($form_heading === '') {
 		$form_heading = 'Gửi yêu cầu tư vấn';
@@ -154,6 +160,7 @@ function jvs_contact_form_shortcode()
 	return ob_get_clean();
 }
 add_shortcode('jvs_contact_form', 'jvs_contact_form_shortcode');
+add_shortcode('jvs_quote_form', 'jvs_contact_form_shortcode');
 
 /**
  * Shared contact settings helper for all contact shortcodes and templates.
@@ -199,9 +206,36 @@ function jvs_get_contact_data()
  *
  * @return string
  */
-function jvs_contact_map_shortcode()
+function jvs_contact_map_shortcode($atts = array())
 {
+	$atts = shortcode_atts(array(
+		'address' => '',
+		'hours'   => '',
+		'email'   => '',
+		'hotline' => '',
+		'map_url' => '',
+	), $atts, 'jvs_contact_map');
+
 	$d = jvs_get_contact_data();
+	if (trim((string) $atts['address']) !== '') {
+		$d['address'] = trim((string) $atts['address']);
+		if (trim((string) $atts['map_url']) === '') {
+			$d['map_url'] = 'https://www.google.com/maps?q=' . rawurlencode($d['address']) . '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+		}
+	}
+	if (trim((string) $atts['hours']) !== '') {
+		$d['hours'] = trim((string) $atts['hours']);
+	}
+	if (trim((string) $atts['email']) !== '') {
+		$d['email'] = sanitize_email((string) $atts['email']) ?: $d['email'];
+	}
+	if (trim((string) $atts['hotline']) !== '') {
+		$d['hotline'] = trim((string) $atts['hotline']);
+		$d['phone']   = preg_replace('/[^0-9+]/', '', $d['hotline']);
+	}
+	if (trim((string) $atts['map_url']) !== '') {
+		$d['map_url'] = trim((string) $atts['map_url']);
+	}
 
 	ob_start();
 	?>

@@ -6,24 +6,32 @@
  */
 
 .jvs-about {
-	--jvs-about-red: var(--jvs-red, #D71920);
-	--jvs-about-red-hover: var(--jvs-red-hover, #B01218);
-	--jvs-about-red-soft: #FFF1F2;
-	--jvs-about-ink: var(--jvs-ink, #111827);
-	--jvs-about-muted: #4B5563;
-	--jvs-about-border: var(--jvs-border, #E5E7EB);
-	--jvs-about-border-strong: #CBD5E1;
-	--jvs-about-low: #F8FAFC;
-	font-family: var(--jvs-font, 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
-	color: var(--jvs-about-ink);
-	font-size: 14px;
-	line-height: 1.6;
+  --jvs-about-red: var(--jvs-red, #d71920);
+  --jvs-about-red-hover: var(--jvs-red-hover, #b01218);
+  --jvs-about-red-soft: #fff1f2;
+  --jvs-about-ink: var(--jvs-ink, #111827);
+  --jvs-about-muted: #4b5563;
+  --jvs-about-border: var(--jvs-border, #e5e7eb);
+  --jvs-about-border-strong: #cbd5e1;
+  --jvs-about-low: #f8fafc;
+  font-family: var(
+    --jvs-font,
+    "Be Vietnam Pro",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif
+  );
+  color: var(--jvs-about-ink);
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .jvs-about *,
 .jvs-about *::before,
 .jvs-about *::after {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .jvs-about h1,
@@ -31,617 +39,645 @@
 .jvs-about h3,
 .jvs-about p,
 .jvs-about figure {
-	margin: 0;
+  margin: 0;
 }
 
 .jvs-about img {
-	display: block;
-	max-width: 100%;
-	height: auto;
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .jvs-about a {
-	color: inherit;
-	text-decoration: none;
+  color: inherit;
+  text-decoration: none;
 }
 
 /* ---------- Khung bố cục (Sections & Container) ---------- */
 .jvs-about__section {
-	padding: 52px 0;
+  padding: 52px 0;
 }
 
 .jvs-about__inner {
-	width: 100%;
-	max-width: 1240px;
-	margin: 0 auto;
-	padding: 0 24px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 .jvs-about__section--head {
-	padding: 24px 0 56px;
+  padding: 36px 0 60px;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 55%, #fff5f5 100%);
+  border-bottom: 1px solid var(--jvs-about-border);
 }
 
 .jvs-about__section--low {
-	background-color: var(--jvs-about-low);
+  background-color: var(--jvs-about-low);
 }
 
 .jvs-about__section--cta {
-	background-color: var(--jvs-about-red);
-	color: #FFFFFF;
-	padding: 40px 0;
+  background-color: var(--jvs-about-red);
+  color: #ffffff;
+  padding: 40px 0;
 }
 
 /* ---------- Kiểu chữ (Typography) ---------- */
 .jvs-about h1,
 .jvs-about h2,
 .jvs-about h3 {
-	font-family: var(--jvs-font, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
-	color: var(--jvs-about-ink);
-	font-weight: 700;
-	letter-spacing: -0.015em;
+  font-family: var(
+    --jvs-font,
+    "Be Vietnam Pro",
+    system-ui,
+    -apple-system,
+    sans-serif
+  );
+  color: var(--jvs-about-ink);
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .jvs-about h1 {
-	font-size: 38px;
-	line-height: 1.2;
-	letter-spacing: -0.02em;
-	text-wrap: balance;
+  font-size: 38px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .jvs-about h2 {
-	font-size: 26px;
-	line-height: 1.3;
-	text-wrap: balance;
+  font-size: 26px;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 .jvs-about h3 {
-	font-size: 18px;
-	line-height: 1.4;
-	font-weight: 600;
-	text-wrap: balance;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-wrap: balance;
 }
 
-.jvs-about__heading {
-	margin-bottom: 6px;
+.jvs-about .jvs-about__heading {
+  margin-bottom: 6px;
 }
 
 .jvs-about__sub {
-	font-size: 14px;
-	color: var(--jvs-about-muted);
-	text-wrap: pretty;
+  font-size: 14px;
+  color: var(--jvs-about-muted);
+  text-wrap: pretty;
 }
 
 .jvs-about__lead {
-	font-size: 15.5px;
-	line-height: 1.68;
-	color: #334155;
-	text-wrap: pretty;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #334155;
+  text-wrap: pretty;
 }
 
 .jvs-about__text {
-	font-size: 14px;
-	line-height: 1.6;
-	color: var(--jvs-about-muted);
-	text-wrap: pretty;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--jvs-about-muted);
+  text-wrap: pretty;
 }
 
 .jvs-about__section-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 16px;
-	margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
 /* ---------- Breadcrumb ---------- */
-.jvs-about__breadcrumb {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin-bottom: 20px;
-	font-size: 13px;
-	color: var(--jvs-about-muted);
+.jvs-about .jvs-about__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--jvs-about-muted);
 }
 
 .jvs-about__breadcrumb a {
-	color: var(--jvs-about-muted);
-	transition: color 0.15s ease;
+  color: var(--jvs-about-muted);
+  transition: color 0.15s ease;
 }
 
 .jvs-about__breadcrumb a:hover {
-	color: var(--jvs-about-red);
+  color: var(--jvs-about-red);
 }
 
 .jvs-about__breadcrumb strong {
-	color: var(--jvs-about-ink);
-	font-weight: 600;
+  color: var(--jvs-about-ink);
+  font-weight: 600;
 }
 
 /* ---------- 1. Hero 2 cột & Bento 2x2 con số năng lực ---------- */
 .jvs-about__hero {
-	display: grid;
-	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-	gap: 40px;
-	align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
 }
 
 .jvs-about__hero-copy {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }
 
 .jvs-about .wp-block-buttons,
 .jvs-about__hero-actions {
-	margin: 4px 0 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px;
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .jvs-about .wp-block-button {
-	margin: 0;
+  margin: 0;
 }
 
 .jvs-about__stats-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 28px 24px;
-	padding: 8px 0;
-	align-items: start;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  padding: 8px 0;
+  align-items: start;
 }
 
 .jvs-about__stat-card {
-	border-left: 3px solid var(--jvs-about-red);
-	padding: 4px 0 4px 18px;
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	align-self: start;
+  border-left: 3px solid var(--jvs-about-red);
+  padding: 4px 0 4px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: start;
 }
 
 .jvs-about__stat-card > * {
-	margin: 0 !important;
+  margin: 0 !important;
 }
 
 .jvs-about__stat-number {
-	font-size: 36px;
-	font-weight: 800;
-	line-height: 1.1;
-	letter-spacing: -0.02em;
-	color: var(--jvs-about-red);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--jvs-about-red);
 }
 
 .jvs-about__stat-label {
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--jvs-about-ink);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jvs-about-ink);
 }
 
 /* ---------- Nút bấm & Liên kết (hỗ trợ cả wp-block-button) ---------- */
 .jvs-about .wp-block-button.jvs-about__btn .wp-block-button__link,
 .jvs-about a.jvs-about__btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	min-height: 44px;
-	padding: 10px 22px;
-	border-radius: 8px;
-	background-color: var(--jvs-about-red);
-	background-image: none;
-	border: 1px solid var(--jvs-about-red);
-	color: #FFFFFF;
-	font-family: var(--jvs-font, 'Be Vietnam Pro', sans-serif);
-	font-size: 14px;
-	font-weight: 600;
-	line-height: 1.3;
-	box-shadow: none;
-	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background-color: var(--jvs-about-red);
+  background-image: none;
+  border: 1px solid var(--jvs-about-red);
+  color: #ffffff;
+  font-family: var(--jvs-font, "Be Vietnam Pro", sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .jvs-about .wp-block-button.jvs-about__btn .wp-block-button__link:hover,
 .jvs-about a.jvs-about__btn:hover {
-	background-color: var(--jvs-about-red-hover);
-	border-color: var(--jvs-about-red-hover);
-	color: #FFFFFF;
+  background-color: var(--jvs-about-red-hover);
+  border-color: var(--jvs-about-red-hover);
+  color: #ffffff;
 }
 
-.jvs-about .wp-block-button.jvs-about__btn.jvs-about__btn--outline .wp-block-button__link,
+.jvs-about
+  .wp-block-button.jvs-about__btn.jvs-about__btn--outline
+  .wp-block-button__link,
 .jvs-about a.jvs-about__btn--outline {
-	background-color: #FFFFFF;
-	border-color: var(--jvs-about-border-strong);
-	color: var(--jvs-about-ink);
+  background-color: #ffffff;
+  border-color: var(--jvs-about-border-strong);
+  color: var(--jvs-about-ink);
 }
 
-.jvs-about .wp-block-button.jvs-about__btn.jvs-about__btn--outline .wp-block-button__link:hover,
+.jvs-about
+  .wp-block-button.jvs-about__btn.jvs-about__btn--outline
+  .wp-block-button__link:hover,
 .jvs-about a.jvs-about__btn--outline:hover {
-	background-color: var(--jvs-about-low);
-	border-color: var(--jvs-about-ink);
-	color: var(--jvs-about-ink);
+  background-color: var(--jvs-about-low);
+  border-color: var(--jvs-about-ink);
+  color: var(--jvs-about-ink);
 }
 
-.jvs-about .wp-block-button.jvs-about__btn.jvs-about__btn--light .wp-block-button__link,
+.jvs-about
+  .wp-block-button.jvs-about__btn.jvs-about__btn--light
+  .wp-block-button__link,
 .jvs-about a.jvs-about__btn--light {
-	background-color: #FFFFFF;
-	border-color: #FFFFFF;
-	color: var(--jvs-about-red);
-	flex-shrink: 0;
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--jvs-about-red);
+  flex-shrink: 0;
 }
 
-.jvs-about .wp-block-button.jvs-about__btn.jvs-about__btn--light .wp-block-button__link:hover,
+.jvs-about
+  .wp-block-button.jvs-about__btn.jvs-about__btn--light
+  .wp-block-button__link:hover,
 .jvs-about a.jvs-about__btn--light:hover {
-	background-color: var(--jvs-about-red-soft);
-	border-color: var(--jvs-about-red-soft);
-	color: var(--jvs-about-red-hover);
+  background-color: var(--jvs-about-red-soft);
+  border-color: var(--jvs-about-red-soft);
+  color: var(--jvs-about-red-hover);
 }
 
 .jvs-about__more a,
 a.jvs-about__more {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--jvs-about-red);
-	flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jvs-about-red);
+  flex-shrink: 0;
 }
 
 .jvs-about__more a:hover,
 a.jvs-about__more:hover {
-	color: var(--jvs-about-red-hover);
-	text-decoration: underline;
+  color: var(--jvs-about-red-hover);
+  text-decoration: underline;
 }
 
 /* ---------- 2. Tầm nhìn - Sứ mệnh - Giá trị cốt lõi (3 cột) ---------- */
 .jvs-about__pillars {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .jvs-about__pillar-card {
-	border-top: 2px solid var(--jvs-about-red);
-	padding: 20px 0 0;
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
+  border-top: 2px solid var(--jvs-about-red);
+  padding: 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .jvs-about__pillar-card h3 {
-	display: flex;
-	align-items: center;
-	gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .jvs-about__pillar-card h3::before {
-	content: "";
-	width: 22px;
-	height: 22px;
-	flex-shrink: 0;
-	background-color: var(--jvs-about-red);
-	-webkit-mask-size: contain;
-	mask-size: contain;
-	-webkit-mask-repeat: no-repeat;
-	mask-repeat: no-repeat;
-	-webkit-mask-position: center;
-	mask-position: center;
+  content: "";
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background-color: var(--jvs-about-red);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 .jvs-about__pillar-card:nth-child(1) h3::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
 }
 
 .jvs-about__pillar-card:nth-child(2) h3::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
 }
 
 .jvs-about__pillar-card:nth-child(3) h3::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
 }
 
 /* ---------- 3. Năng lực cốt lõi & Lý do chọn JVS (Lưới 2x2) ---------- */
 .jvs-about__cap-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 32px 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 40px;
 }
 
 .jvs-about__cap-card {
-	border-top: 1px solid var(--jvs-about-border);
-	padding: 20px 0 0;
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
+  border-top: 1px solid var(--jvs-about-border);
+  padding: 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .jvs-about__cap-card h3 {
-	display: flex;
-	align-items: center;
-	gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .jvs-about__cap-card h3::before {
-	content: "";
-	width: 22px;
-	height: 22px;
-	flex-shrink: 0;
-	background-color: var(--jvs-about-red);
-	-webkit-mask-size: contain;
-	mask-size: contain;
-	-webkit-mask-repeat: no-repeat;
-	mask-repeat: no-repeat;
-	-webkit-mask-position: center;
-	mask-position: center;
+  content: "";
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background-color: var(--jvs-about-red);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 .jvs-about__cap-card:nth-child(1) h3::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E");
 }
 
 .jvs-about__cap-card:nth-child(2) h3::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
 }
 
 .jvs-about__cap-card:nth-child(3) h3::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E");
 }
 
 .jvs-about__cap-card:nth-child(4) h3::before {
-	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
-	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
 }
 
 .jvs-about__cap-card .jvs-about__more {
-	margin-top: 4px;
+  margin-top: 4px;
 }
 
 /* ---------- 4. Chứng nhận phân phối chính hãng (5 cột ngang) ---------- */
 .jvs-about__certs-grid {
-	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .jvs-about__cert-card {
-	background-color: #FFFFFF;
-	border: 1px solid var(--jvs-about-border);
-	border-radius: 12px;
-	padding: 0;
-	overflow: hidden;
-	display: flex;
-	flex-direction: column;
-	align-items: stretch;
-	cursor: pointer;
-	text-align: center;
-	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  background-color: #ffffff;
+  border: 1px solid var(--jvs-about-border);
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 
 .jvs-about__cert-card:hover {
-	border-color: var(--jvs-about-red);
-	box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
-	transform: translateY(-2px);
+  border-color: var(--jvs-about-red);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
+  transform: translateY(-2px);
 }
 
 .jvs-about__cert-card:focus-visible {
-	outline: 2px solid var(--jvs-about-red);
-	outline-offset: 2px;
+  outline: 2px solid var(--jvs-about-red);
+  outline-offset: 2px;
 }
 
 .jvs-about__cert-card .wp-block-image,
 .jvs-about__cert-card figure {
-	position: relative;
-	width: 100%;
-	aspect-ratio: 3 / 4;
-	background-color: var(--jvs-about-low);
-	border-bottom: 1px solid var(--jvs-about-border);
-	overflow: hidden;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 10px;
-	margin: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--jvs-about-low);
+  border-bottom: 1px solid var(--jvs-about-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin: 0;
 }
 
 .jvs-about__cert-card img {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	transition: transform 0.25s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
 }
 
 .jvs-about__cert-card:hover img {
-	transform: scale(1.03);
+  transform: scale(1.03);
 }
 
 .jvs-about__cert-title {
-	padding: 12px 10px;
-	font-size: 13px;
-	font-weight: 600;
-	line-height: 1.4;
-	color: var(--jvs-about-ink);
+  padding: 12px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--jvs-about-ink);
 }
 
 /* ---------- 5. Banner CTA cuối trang ---------- */
 .jvs-about__cta {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .jvs-about__cta-copy {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .jvs-about__cta h2 {
-	color: #FFFFFF;
+  color: #ffffff;
 }
 
 .jvs-about__cta p {
-	color: #FFF1F2;
-	font-size: 14px;
-	text-wrap: pretty;
+  color: #fff1f2;
+  font-size: 14px;
+  text-wrap: pretty;
 }
 
 /* ---------- Lightbox Modal cho Chứng nhận ---------- */
 .jvs-about__lightbox[hidden] {
-	display: none;
+  display: none;
 }
 
 .jvs-about__lightbox {
-	position: fixed;
-	inset: 0;
-	z-index: 9999;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 24px;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
 }
 
 .jvs-about__lightbox-backdrop {
-	position: absolute;
-	inset: 0;
-	background-color: rgba(17, 24, 39, 0.78);
-	backdrop-filter: blur(2px);
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 24, 39, 0.78);
+  backdrop-filter: blur(2px);
 }
 
 .jvs-about__lightbox-dialog {
-	position: relative;
-	z-index: 1;
-	background-color: #FFFFFF;
-	border-radius: 12px;
-	padding: 20px;
-	max-width: min(760px, 94vw);
-	max-height: 90vh;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 12px;
-	box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: min(760px, 94vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
 }
 
 .jvs-about__lightbox-dialog img {
-	max-height: calc(90vh - 110px);
-	width: auto;
-	object-fit: contain;
-	border-radius: 6px;
+  max-height: calc(90vh - 110px);
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
 .jvs-about__lightbox-caption {
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--jvs-about-ink);
-	text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jvs-about-ink);
+  text-align: center;
 }
 
 .jvs-about__lightbox-close {
-	position: absolute;
-	top: -12px;
-	right: -12px;
-	width: 36px;
-	height: 36px;
-	border-radius: 999px;
-	background-color: var(--jvs-about-ink);
-	color: #FFFFFF;
-	border: 2px solid #FFFFFF;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
-	transition: background-color 0.15s ease;
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background-color: var(--jvs-about-ink);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .jvs-about__lightbox-close:hover {
-	background-color: var(--jvs-about-red);
+  background-color: var(--jvs-about-red);
 }
 
 /* ---------- Tablet (<= 1024px) ---------- */
 @media (max-width: 1024px) {
-	.jvs-about__hero {
-		grid-template-columns: 1fr;
-		gap: 28px;
-	}
+  .jvs-about__hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 
-	.jvs-about__pillars {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
+  .jvs-about__pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-	.jvs-about__certs-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
+  .jvs-about__certs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Tablet dọc & Mobile (<= 768px) ---------- */
 @media (max-width: 768px) {
-	.jvs-about__inner {
-		padding: 0 16px;
-	}
+  .jvs-about__inner {
+    padding: 0 16px;
+  }
 
-	.jvs-about__section {
-		padding: 36px 0;
-	}
+  .jvs-about__section {
+    padding: 36px 0;
+  }
 
-	.jvs-about__section--head {
-		padding: 18px 0 36px;
-	}
+  .jvs-about__section--head {
+    padding: 18px 0 36px;
+  }
 
-	.jvs-about h1 {
-		font-size: 28px;
-	}
+  .jvs-about h1 {
+    font-size: 28px;
+  }
 
-	.jvs-about h2 {
-		font-size: 22px;
-	}
+  .jvs-about h2 {
+    font-size: 22px;
+  }
 
-	.jvs-about__pillars,
-	.jvs-about__cap-grid {
-		grid-template-columns: 1fr;
-	}
+  .jvs-about__pillars,
+  .jvs-about__cap-grid {
+    grid-template-columns: 1fr;
+  }
 
-	.jvs-about__certs-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 12px;
-	}
+  .jvs-about__certs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 
-	.jvs-about__cta {
-		flex-direction: column;
-		align-items: stretch;
-	}
+  .jvs-about__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-	.jvs-about__cta .wp-block-buttons {
-		flex-direction: column;
-		align-items: stretch;
-	}
+  .jvs-about__cta .wp-block-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-	.jvs-about__cta .wp-block-button,
-	.jvs-about__cta .wp-block-button.jvs-about__btn .wp-block-button__link,
-	.jvs-about__cta .jvs-about__btn {
-		width: 100%;
-	}
+  .jvs-about__cta .wp-block-button,
+  .jvs-about__cta .wp-block-button.jvs-about__btn .wp-block-button__link,
+  .jvs-about__cta .jvs-about__btn {
+    width: 100%;
+  }
 }
 
 /* ---------- Mobile nhỏ (<= 480px) ---------- */
 @media (max-width: 480px) {
-	.jvs-about__stats-grid {
-		gap: 16px;
-	}
+  .jvs-about__stats-grid {
+    gap: 16px;
+  }
 
-	.jvs-about__stat-card {
-		padding: 4px 0 4px 14px;
-	}
+  .jvs-about__stat-card {
+    padding: 4px 0 4px 14px;
+  }
 
-	.jvs-about__stat-number {
-		font-size: 28px;
-	}
+  .jvs-about__stat-number {
+    font-size: 28px;
+  }
+}
+
+/* Gutenberg editor preview sync for JVS About Dynamic Blocks */
+.editor-styles-wrapper .jvs-about-contact-block-editor .jvs-about {
+  max-width: 100%;
+  width: 100%;
 }

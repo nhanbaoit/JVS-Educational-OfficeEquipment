@@ -3,22 +3,57 @@
 }
 
 .jvs-contact__intro {
-	background: #f7f6f3;
-	border-bottom: 1px solid #dfe3ea;
-	padding-block: clamp(24px, 5vw, 56px);
+	background-color: #F8F9FB;
+	border-bottom: 1px solid #E5E7EB;
+	padding: 24px 0;
 }
 
-.jvs-contact__breadcrumb {
+.jvs-contact .jvs-contact__breadcrumb {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	gap: 8px;
-	margin-bottom: 12px;
-	font-size: 14px;
+	margin-bottom: 10px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #4B5563;
 }
 
-.jvs-contact h1 {
-	font-size: clamp(28px, 4vw, 48px);
-	line-height: 1.16;
-	margin: 0 0 12px;
+.jvs-contact .jvs-contact__breadcrumb a {
+	color: #4B5563;
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+
+.jvs-contact .jvs-contact__breadcrumb a:hover {
+	color: var(--jvs-red, #D71920);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.jvs-contact .jvs-contact__breadcrumb [aria-current="page"] {
+	color: #111827;
+	font-weight: 600;
+}
+
+.jvs-contact__intro h1 {
+	margin: 0;
+	font-family: var(--jvs-font, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: #111827;
+}
+
+@media (max-width: 768px) {
+	.jvs-contact__intro {
+		padding: 18px 0;
+	}
+
+	.jvs-contact__intro h1 {
+		font-size: 26px;
+	}
 }
 
 .jvs-contact :is(p, dt) {
@@ -259,4 +294,22 @@
 	.jvs-contact__map-card {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+/* Gutenberg editor preview sync for JVS Contact Dynamic Blocks */
+.editor-styles-wrapper .is-root-container:has(.jvs-about-contact-block-editor) {
+	max-width: 1280px !important;
+	margin-inline: auto !important;
+}
+
+.editor-styles-wrapper .jvs-about-contact-block-editor {
+	max-width: 100% !important;
+	width: 100%;
+}
+
+.editor-styles-wrapper .jvs-about-contact-block-editor a,
+.editor-styles-wrapper .jvs-about-contact-block-editor button,
+.editor-styles-wrapper .jvs-about-contact-block-editor input,
+.editor-styles-wrapper .jvs-about-contact-block-editor textarea {
+	pointer-events: none;
 }

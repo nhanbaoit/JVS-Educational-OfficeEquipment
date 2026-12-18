@@ -32,6 +32,7 @@ function jvs_get_home_defaults()
 			'side2_title' => 'Giải pháp phòng họp',
 			'side2_url' => $home . '/giai-phap/',
 			'side2_image' => $up . '/jvs-du-an-chubb-viet-nam.jpg',
+			'slides' => array(),
 		),
 		'commitments' => array(
 			array('title' => 'Phân phối chính hãng', 'desc' => 'Đầy đủ chứng từ CO/CQ'),
@@ -278,18 +279,32 @@ function jvs_render_home_settings_page()
 
 		if (isset($post['hero'])) {
 			$h = $post['hero'];
+			$extra_slides = array();
+			if (!empty($h['slides']) && is_array($h['slides'])) {
+				for ($i = 0; $i < 3; $i++) {
+					$sl = $h['slides'][$i] ?? array();
+					$extra_slides[] = array(
+						'title'    => sanitize_text_field($sl['title'] ?? ''),
+						'desc'     => sanitize_textarea_field($sl['desc'] ?? ''),
+						'btn_text' => sanitize_text_field($sl['btn_text'] ?? ''),
+						'btn_url'  => esc_url_raw($sl['btn_url'] ?? ''),
+						'image'    => esc_url_raw($sl['image'] ?? ''),
+					);
+				}
+			}
 			$current['hero'] = array(
-				'title' => sanitize_text_field($h['title'] ?? ''),
-				'desc' => sanitize_textarea_field($h['desc'] ?? ''),
-				'btn_text' => sanitize_text_field($h['btn_text'] ?? ''),
-				'btn_url' => esc_url_raw($h['btn_url'] ?? ''),
-				'image' => esc_url_raw($h['image'] ?? ''),
+				'title'       => sanitize_text_field($h['title'] ?? ''),
+				'desc'        => sanitize_textarea_field($h['desc'] ?? ''),
+				'btn_text'    => sanitize_text_field($h['btn_text'] ?? ''),
+				'btn_url'     => esc_url_raw($h['btn_url'] ?? ''),
+				'image'       => esc_url_raw($h['image'] ?? ''),
 				'side1_title' => sanitize_text_field($h['side1_title'] ?? ''),
-				'side1_url' => esc_url_raw($h['side1_url'] ?? ''),
+				'side1_url'   => esc_url_raw($h['side1_url'] ?? ''),
 				'side1_image' => esc_url_raw($h['side1_image'] ?? ''),
 				'side2_title' => sanitize_text_field($h['side2_title'] ?? ''),
-				'side2_url' => esc_url_raw($h['side2_url'] ?? ''),
+				'side2_url'   => esc_url_raw($h['side2_url'] ?? ''),
 				'side2_image' => esc_url_raw($h['side2_image'] ?? ''),
+				'slides'      => $extra_slides,
 			);
 		}
 		if (isset($post['solutions'])) {
@@ -469,7 +484,7 @@ function jvs_render_home_settings_page()
 			<div class="jvs-tab-panel<?php echo $active_tab === 'hero' ? ' is-active' : ''; ?>" data-tab="hero">
 				<?php if (true):
 					$h = $data['hero']; ?>
-					<h2>Banner chính (Bên trái)</h2>
+					<h2>Banner chính (Hero Trang chủ)</h2>
 					<table class="form-table">
 						<tr>
 							<th scope="row"><label for="hero_title">Tiêu đề chính (H1)</label></th>
@@ -491,34 +506,45 @@ function jvs_render_home_settings_page()
 							<td><input id="hero_btn_url" type="url" class="regular-text" name="hero[btn_url]"
 									value="<?php echo esc_url($h['btn_url']); ?>"></td>
 						</tr>
-						<?php jvs_admin_media_field('hero[image]', $h['image'], 'Ảnh thiết bị nổi bật'); ?>
+						<?php jvs_admin_media_field('hero[image]', $h['image'], 'Ảnh nền Banner'); ?>
 					</table>
 
-					<h2>2 Thẻ giải pháp bên phải</h2>
-					<table class="form-table">
-						<tr>
-							<th scope="row"><label>Thẻ 1 - Tiêu đề</label></th>
-							<td><input type="text" class="regular-text" name="hero[side1_title]"
-									value="<?php echo esc_attr($h['side1_title']); ?>"></td>
-						</tr>
-						<tr>
-							<th scope="row"><label>Thẻ 1 - Đường dẫn</label></th>
-							<td><input type="url" class="regular-text" name="hero[side1_url]"
-									value="<?php echo esc_url($h['side1_url']); ?>"></td>
-						</tr>
-						<?php jvs_admin_media_field('hero[side1_image]', $h['side1_image'], 'Thẻ 1 - Ảnh'); ?>
-						<tr>
-							<th scope="row"><label>Thẻ 2 - Tiêu đề</label></th>
-							<td><input type="text" class="regular-text" name="hero[side2_title]"
-									value="<?php echo esc_attr($h['side2_title']); ?>"></td>
-						</tr>
-						<tr>
-							<th scope="row"><label>Thẻ 2 - Đường dẫn</label></th>
-							<td><input type="url" class="regular-text" name="hero[side2_url]"
-									value="<?php echo esc_url($h['side2_url']); ?>"></td>
-						</tr>
-						<?php jvs_admin_media_field('hero[side2_image]', $h['side2_image'], 'Thẻ 2 - Ảnh'); ?>
-					</table>
+					<h2>Các slide bổ sung (Tùy chọn — bỏ trống nếu không dùng)</h2>
+					<p class="description">Khi nhập từ 2 slide trở lên, Banner trang chủ sẽ tự động chạy dạng Slider kèm nút chuyển trái/phải và chấm tròn.</p>
+					<?php
+					$extra_slides = isset($h['slides']) && is_array($h['slides']) ? $h['slides'] : array();
+					for ($i = 0; $i < 3; $i++):
+						$sl = wp_parse_args(
+							$extra_slides[$i] ?? array(),
+							array('title' => '', 'desc' => '', 'btn_text' => '', 'btn_url' => '', 'image' => '')
+						);
+						$is_filled = ($sl['title'] !== '' || $sl['image'] !== '');
+						?>
+						<details style="margin: 14px 0; padding: 12px 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 6px;"<?php echo $is_filled ? ' open' : ''; ?>>
+							<summary style="cursor: pointer; font-weight: 600; font-size: 14px;">
+								Slide <?php echo (int) ($i + 2); ?><?php echo $sl['title'] !== '' ? ' — ' . esc_html($sl['title']) : ' (Chưa kích hoạt)'; ?>
+							</summary>
+							<table class="form-table" style="margin-top: 8px;">
+								<tr>
+									<th scope="row"><label>Tiêu đề</label></th>
+									<td><input type="text" class="large-text" name="hero[slides][<?php echo (int) $i; ?>][title]" value="<?php echo esc_attr($sl['title']); ?>" placeholder="Ví dụ: Giải pháp phòng học thông minh..."></td>
+								</tr>
+								<tr>
+									<th scope="row"><label>Mô tả ngắn</label></th>
+									<td><textarea class="large-text" rows="2" name="hero[slides][<?php echo (int) $i; ?>][desc]"><?php echo esc_textarea($sl['desc']); ?></textarea></td>
+								</tr>
+								<tr>
+									<th scope="row"><label>Chữ trên nút</label></th>
+									<td><input type="text" class="regular-text" name="hero[slides][<?php echo (int) $i; ?>][btn_text]" value="<?php echo esc_attr($sl['btn_text']); ?>" placeholder="Xem giải pháp"></td>
+								</tr>
+								<tr>
+									<th scope="row"><label>Đường dẫn nút</label></th>
+									<td><input type="url" class="regular-text" name="hero[slides][<?php echo (int) $i; ?>][btn_url]" value="<?php echo esc_url($sl['btn_url']); ?>" placeholder="<?php echo esc_attr(home_url('/giai-phap/')); ?>"></td>
+								</tr>
+								<?php jvs_admin_media_field('hero[slides][' . $i . '][image]', $sl['image'], 'Ảnh nền Slide ' . ($i + 2)); ?>
+							</table>
+						</details>
+					<?php endfor; ?>
 
 				<?php endif; ?>
 			</div>
